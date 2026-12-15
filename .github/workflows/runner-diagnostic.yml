@@ -1,0 +1,21 @@
+name: Runner diagnostic (timing)
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Time one cell
+        run: |
+          nproc; grep -m1 "model name" /proc/cpuinfo; free -m | head -2
+          python3 - <<'PY'
+          import json
+          cells=json.load(open('experiments/no-three-in-line/full-recompute-actions/archive_cells.json'))
+          want=[c for c in cells if c['tile'] in ([0,1048576,65536],[327680,1048576,65536])]
+          json.dump(want, open('experiments/no-three-in-line/full-recompute-actions/archive_cells.json','w'))
+          print('diag cells', [c['tile'] for c in want])
+          PY
+          time python3 experiments/no-three-in-line/full-recompute-actions/shard.py --shard 0 --shards 1 --workers 2 --workdir "$RUNNER_TEMP/diag-work"
+          cat experiments/no-three-in-line/full-recompute-actions/results-shard-0/shard-summary.json
