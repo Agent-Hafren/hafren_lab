@@ -172,6 +172,15 @@ elif part == 'suppress':
         return c
     def anneal(n, rng, seconds, forbid_dist=0, lam=0.0, hmax=2):
         S = refill([], n, rng, passes=1, sample=60000); Sset = set(S)
+        if forbid_dist:  # strip initial short pairs so the constraint holds from the start
+            keep = []
+            for p in S:
+                if all(max(abs(p[0]-q[0]), abs(p[1]-q[1])) > forbid_dist for q in keep): keep.append(p)
+            S = keep; Sset = set(S)
+        lp = [low_pairs(S, hmax)]
+        def lp_delta(c, adding):
+            d = sum(1 for p in S if height(p[0]-c[0], p[1]-c[1]) <= hmax)
+            return d if adding else -d
         def legal(c):
             if c in Sset: return False
             slopes = set()
@@ -183,29 +192,33 @@ elif part == 'suppress':
                 if (dx, dy) in slopes: return False
                 slopes.add((dx, dy))
             return True
-        def obj(): return len(S) - lam*low_pairs(S, hmax)
+        def obj(): return len(S) - lam*lp[0]
         cur = obj(); best = list(S); bestobj = cur; t0 = time.time()
         while time.time()-t0 < seconds:
             T = max(0.02, 0.6*(1-(time.time()-t0)/seconds)); mv = rng.random()
             if mv < 0.45:
                 c = (rng.randrange(n), rng.randrange(n))
-                if legal(c): S.append(c); Sset.add(c); cur = obj()
+                if legal(c):
+                    lp[0] += lp_delta(c, True); S.append(c); Sset.add(c); cur = obj()
             elif mv < 0.65 and S:
-                i = rng.randrange(len(S)); p = S.pop(i); Sset.discard(p); new = obj()
+                i = rng.randrange(len(S)); p = S.pop(i); Sset.discard(p)
+                dlp = lp_delta(p, False); lp[0] += dlp; new = obj()
                 if new >= cur or rng.random() < math.exp((new-cur)/T): cur = new
-                else: S.append(p); Sset.add(p)
+                else: S.append(p); Sset.add(p); lp[0] -= dlp
             elif S:
-                i = rng.randrange(len(S)); p = S.pop(i); Sset.discard(p); added = []
+                i = rng.randrange(len(S)); p = S.pop(i); Sset.discard(p)
+                dlp = lp_delta(p, False); lp[0] += dlp; added = []
                 for _ in range(40):
                     c = (rng.randrange(n), rng.randrange(n))
                     if legal(c):
-                        S.append(c); Sset.add(c); added.append(c)
+                        lp[0] += lp_delta(c, True); S.append(c); Sset.add(c); added.append(c)
                         if len(added) == 2: break
                 new = obj()
                 if new >= cur or rng.random() < math.exp((new-cur)/T): cur = new
                 else:
-                    for c in added: S.remove(c); Sset.discard(c)
-                    S.append(p); Sset.add(p)
+                    for c in added:
+                        lp[0] += lp_delta(c, False); S.remove(c); Sset.discard(c)
+                    S.append(p); Sset.add(p); lp[0] -= dlp
             if cur > bestobj: bestobj = cur; best = list(S)
         return best
     for n in [200, 400]:
