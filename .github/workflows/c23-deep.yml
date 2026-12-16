@@ -1,0 +1,50 @@
+name: C23 deep check w=320000
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arm: "square", n: 400, seed: 1 }
+          - { arm: "square", n: 400, seed: 2 }
+          - { arm: "square", n: 400, seed: 3 }
+          - { arm: "brow05", n: 400, seed: 1 }
+          - { arm: "brow05", n: 400, seed: 2 }
+          - { arm: "brow05", n: 400, seed: 3 }
+          - { arm: "brow10", n: 400, seed: 1 }
+          - { arm: "brow10", n: 400, seed: 2 }
+          - { arm: "brow10", n: 400, seed: 3 }
+          - { arm: "randrow10", n: 400, seed: 1 }
+          - { arm: "randrow10", n: 400, seed: 2 }
+          - { arm: "randrow10", n: 400, seed: 3 }
+          - { arm: "rrow10", n: 400, seed: 1 }
+          - { arm: "rrow10", n: 400, seed: 2 }
+          - { arm: "rrow10", n: 400, seed: 3 }
+          - { arm: "modelset", n: 400, seed: 1 }
+          - { arm: "modelset", n: 400, seed: 2 }
+          - { arm: "modelset", n: 400, seed: 3 }
+          - { arm: "bseed", n: 400, seed: 1 }
+          - { arm: "bseed", n: 400, seed: 2 }
+          - { arm: "bseed", n: 400, seed: 3 }
+          - { arm: "brow10cap1", n: 400, seed: 1 }
+          - { arm: "brow10cap1", n: 400, seed: 2 }
+          - { arm: "brow10cap1", n: 400, seed: 3 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build miner
+        working-directory: experiments/no-three-in-line/campaign/c23
+        run: gcc -O2 -o wander_mask wander_mask.c -lm
+      - name: Run deep
+        working-directory: experiments/no-three-in-line/campaign/c23
+        run: python3 run_one.py ${{ matrix.arm }} ${{ matrix.n }} ${{ matrix.seed }} 320000
+      - name: Upload set
+        uses: actions/upload-artifact@v4
+        with:
+          name: c23deep-${{ matrix.arm }}-n${{ matrix.n }}-s${{ matrix.seed }}
+          path: experiments/no-three-in-line/campaign/c23/sets/${{ matrix.arm }}_n${{ matrix.n }}_s${{ matrix.seed }}.json
