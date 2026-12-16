@@ -113,6 +113,7 @@ def brute(pts, n):
 
 def main():
     arm, n, seed, wmax = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+    os.makedirs(os.path.join(HERE, 'sets'), exist_ok=True)
     outpath = os.path.join(HERE, f"sets/{arm}_n{n}_s{seed}.json")
     if os.path.exists(outpath):
         print('cached', outpath); return
