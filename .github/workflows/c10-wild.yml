@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [tile, product, select, suppress]
+        part: [tile, product, select, suppress, minforb]
     steps:
       - uses: actions/checkout@v4
       - name: Run C10 part
