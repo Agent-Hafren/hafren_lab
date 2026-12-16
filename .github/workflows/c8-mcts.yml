@@ -1,0 +1,56 @@
+name: C8 MCTS miner (no-three-in-line)
+
+# Stone C8 Track 1: proper MCTS miner at n=122 (calibration), 200, 300, 400.
+# Standard runners only; public repo, standard minutes free.
+# Each matrix job compiles the miner and runs one (variant, n, seed) with a
+# wall-clock budget, uploading the exact-verified JSON set as an artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "Per-job budget seconds"
+        default: "14400"
+
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: rowmcts, n: 122, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 122, seed: 12, rowmode: 0, cbase: "1.2" }
+          - { variant: rowmcts, n: 122, seed: 13, rowmode: 2, cbase: "2.0" }
+          - { variant: mcts,    n: 122, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 200, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 200, seed: 12, rowmode: 2, cbase: "1.2" }
+          - { variant: mcts,    n: 200, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 300, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 300, seed: 12, rowmode: 2, cbase: "1.2" }
+          - { variant: mcts,    n: 300, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 400, seed: 11, rowmode: 0, cbase: "2.0" }
+          - { variant: rowmcts, n: 400, seed: 12, rowmode: 2, cbase: "1.2" }
+          - { variant: mcts,    n: 400, seed: 11, rowmode: 0, cbase: "2.0" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run miner
+        working-directory: experiments/no-three-in-line/campaign/c8
+        run: |
+          gcc -O3 -march=native -o ${{ matrix.variant }} ${{ matrix.variant }}.c -lm
+          if [ "${{ matrix.variant }}" = "rowmcts" ]; then
+            ./${{ matrix.variant }} ${{ matrix.n }} ${{ matrix.seed }} ${{ inputs.budget }} gha_${{ matrix.variant }} 0 ${{ matrix.cbase }} 0.25 ${{ matrix.rowmode }} 1.0 1.5 > run_${{ matrix.variant }}_n${{ matrix.n }}_s${{ matrix.seed }}.log 2>&1
+          else
+            ./${{ matrix.variant }} ${{ matrix.n }} ${{ matrix.seed }} ${{ inputs.budget }} gha_${{ matrix.variant }} 0 ${{ matrix.cbase }} 0.25 1.0 1.5 > run_${{ matrix.variant }}_n${{ matrix.n }}_s${{ matrix.seed }}.log 2>&1
+          fi
+          python3 verify.py gha_${{ matrix.variant }}_n${{ matrix.n }}_s${{ matrix.seed }}.json
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c8-${{ matrix.variant }}-n${{ matrix.n }}-s${{ matrix.seed }}
+          path: |
+            experiments/no-three-in-line/campaign/c8/gha_${{ matrix.variant }}_n${{ matrix.n }}_s${{ matrix.seed }}.json
+            experiments/no-three-in-line/campaign/c8/run_${{ matrix.variant }}_n${{ matrix.n }}_s${{ matrix.seed }}.log
+          if-no-files-found: warn
