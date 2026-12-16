@@ -233,8 +233,16 @@ static void undo_to(int *stack,int *sp,int target){
    Records added cells on stack; caller undoes. Updates anytime best. */
 static int roll_K=32; static double roll_eps=0.12, roll_batchp=1.0; static double dmg_alpha=1.5;
 static long rollouts_done=0;
+static const char *out_prefix_glob="out";
+static void dump_best(void){
+    char fn[512]; snprintf(fn,sizeof fn,"%s_best.json",out_prefix_glob);
+    FILE *f=fopen(fn,"w"); if(!f) return;
+    fprintf(f,"{\"n\": %d, \"points\": %d, \"ratio\": %.6f, \"set\": [",n,bestm,(double)bestm/n);
+    for(int i=0;i<bestm;i++) fprintf(f,"%s[%d,%d]",i?",":"",bestx[i],besty[i]);
+    fprintf(f,"]}\n"); fclose(f);
+}
 static void snapshot_best(void){
-    if(m>bestm){ bestm=m; memcpy(bestx,px,m*sizeof(int)); memcpy(besty,py,m*sizeof(int)); }
+    if(m>bestm){ bestm=m; memcpy(bestx,px,m*sizeof(int)); memcpy(besty,py,m*sizeof(int)); dump_best(); }
 }
 /* exact damage: feasible cells that adding cell would block */
 static int exact_damage(int cell){
@@ -513,7 +521,7 @@ static void praw_add(int x,int y){ if(m==mcap){ mcap*=2; px=realloc(px,mcap*size
 static void praw_del(int i){ occ[py[i]*n+px[i]]=0; m--; px[i]=px[m]; py[i]=py[m]; tcnt[i]=tcnt[m]; }
 static void pdo_add(int x,int y){ praw_add(x,y); tcnt_after_addition(x,y,m-1); Tglob+=tcnt[m-1]; }
 static void pdo_del(int i){ tcnt_after_removal(px[i],py[i],i); Tglob-=tcnt[i]; praw_del(i); }
-static void psnapshot(void){ if(Tglob==0&&m>bestm){ bestm=m; memcpy(bestx,px,m*sizeof(int)); memcpy(besty,py,m*sizeof(int)); } }
+static void psnapshot(void){ if(Tglob==0&&m>bestm){ bestm=m; memcpy(bestx,px,m*sizeof(int)); memcpy(besty,py,m*sizeof(int)); dump_best(); } }
 static void pload_best(void){ memset(occ,0,N); m=0; for(int i=0;i<bestm;i++) praw_add(bestx[i],besty[i]); recompute_tcnt(); }
 static void prepair_refill(void){
     while(Tglob>0){
@@ -724,7 +732,7 @@ static void load_set_to_state(void){ /* load bestx/besty into MCTS state */
 
 int main(int argc,char**argv){
     n=atoi(argv[1]); long seed=atol(argv[2]);
-    double budget=atof(argv[3]); const char *prefix=argv[4];
+    double budget=atof(argv[3]); const char *prefix=argv[4]; out_prefix_glob=prefix;
     int iters_pd = argc>5?atoi(argv[5]):0;
     double Cbase = argc>6?atof(argv[6]):2.0;
     double polish_frac = argc>7?atof(argv[7]):0.25;
@@ -738,6 +746,17 @@ int main(int argc,char**argv){
     feas=malloc(N*sizeof(int)); fpos=malloc(N*sizeof(int)); pidx=malloc(N*sizeof(int));
     mcap=4*n+16; px=malloc(mcap*sizeof(int)); py=malloc(mcap*sizeof(int));
     bestx=malloc(mcap*sizeof(int)); besty=malloc(mcap*sizeof(int)); bestm=0;
+    if(argc>10){
+        FILE *wf=fopen(argv[10],"r");
+        if(wf){
+            char *buf=malloc(1<<22); size_t len=fread(buf,1,(1<<22)-1,wf); buf[len]=0; fclose(wf);
+            char *p=strstr(buf,"\"set\":");
+            int cnt=0;
+            if(p){ p+=6; while(*p && cnt<mcap){ int x,y; if(sscanf(p,"[%d,%d]",&x,&y)==2){ bestx[cnt]=x; besty[cnt]=y; cnt++; char *q=strchr(p,']'); if(!q) break; p=q+1; } else p++; } }
+            if(cnt>0){ bestm=cnt; printf("warm start: %d points from %s\n",cnt,argv[10]); fflush(stdout); }
+            free(buf);
+        }
+    }
     tcnt=malloc(mcap*sizeof(int));
     path_cap=4*n+4096; path_stack=malloc(path_cap*sizeof(int));
     snap_occ=malloc(N); snap_bc=malloc(N*sizeof(int16_t));
@@ -783,14 +802,7 @@ int main(int argc,char**argv){
             /* iterations this decision: shrink if time is short */
             double remain=mcts_budget-elapsed();
             int expect_dec=(2*n-m)>0?(2*n-m):1;
-            int ipd=iters_pd;
-            if(decision>1 && total_iters>0){
-                double rate=(double)total_iters/elapsed();
-                int rem_dec=(int)(1.85*n)-m; if(rem_dec<5) rem_dec=5;
-                ipd=(int)(rate*remain/rem_dec);
-                if(ipd<30) ipd=30;
-                if(ipd>iters_pd*4) ipd=iters_pd*4;
-            }
+            int ipd=iters_pd; /* fixed iterations per decision (matched-budget mode) */
             if(remain<10) ipd=iters_pd/4+10;
             (void)expect_dec;
             for(int it=0;it<ipd;it++){
