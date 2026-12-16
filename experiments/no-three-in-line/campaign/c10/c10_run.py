@@ -233,5 +233,39 @@ elif part == 'suppress':
             results.append(rec); print(rec, flush=True)
             save(f"supp_n{n}_d{cfg['forbid_dist']}_l{cfg['lam']}.json", n, S)
 
+elif part == 'minforb':
+    def new_forbidden(c, S, n, Sset):
+        forb = set()
+        for p in S:
+            dx, dy = p[0]-c[0], p[1]-c[1]; g = math.gcd(dx, dy); dx//=g; dy//=g
+            x, y = c[0]+dx, c[1]+dy
+            while 0 <= x < n and 0 <= y < n: forb.add((x, y)); x += dx; y += dy
+            x, y = c[0]-dx, c[1]-dy
+            while 0 <= x < n and 0 <= y < n: forb.add((x, y)); x -= dx; y -= dy
+        return len(forb-Sset-{c})
+    def greedy_sat(n, rng, sample=250):
+        S = []; Sset = set()
+        while True:
+            cands = [(rng.randrange(n), rng.randrange(n)) for _ in range(sample)]
+            legal = [c for c in cands if legal_add(c, S, Sset)]
+            if not legal:
+                cells = [(x, y) for x in range(n) for y in range(n) if (x, y) not in Sset]
+                rng.shuffle(cells)
+                legal = [c for c in cells[:6000] if legal_add(c, S, Sset)]
+                if not legal: break
+            c = min(legal, key=lambda c: new_forbidden(c, S, n, Sset))
+            S.append(c); Sset.add(c)
+        return S
+    for n in [200, 400, 600]:
+        for seed in [1, 2]:
+            rng = random.Random(seed*1000+n)
+            S = greedy_sat(n, rng)
+            assert verify(S)
+            S2 = improve_swaps(S, n, rng, rounds=30)
+            assert verify(S2)
+            rec = dict(n=n, seed=seed, greedy_pts=len(S), greedy_ratio=len(S)/n,
+                       final=len(S2), ratio=len(S2)/n)
+            results.append(rec); print(rec, flush=True); save(f'minforb_n{n}_s{seed}.json', n, S2)
+
 json.dump(results, open(f'results_{part}.json', 'w'), indent=1)
 print('DONE', part)
