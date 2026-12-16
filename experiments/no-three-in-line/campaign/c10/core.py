@@ -117,6 +117,34 @@ def forbidden_cells(S, n):
                 forb.add((x, y)); x -= dx; y -= dy
     return forb - Sset
 
+def repair_batch(S, rng=None, frac=0.05):
+    """Memory-light repair for large sets: per-point triple counts via slope
+    grouping (O(N^2) time, O(N) memory), delete top-frac offenders per round."""
+    S = [tuple(p) for p in S]; deleted = 0
+    while True:
+        counts = []
+        total = 0
+        for i, p in enumerate(S):
+            slopes = {}
+            for j, q in enumerate(S):
+                if i == j: continue
+                dx, dy = q[0]-p[0], q[1]-p[1]
+                g = math.gcd(dx, dy); dx//=g; dy//=g
+                if dx < 0 or (dx == 0 and dy < 0): dx, dy = -dx, -dy
+                slopes[(dx, dy)] = slopes.get((dx, dy), 0) + 1
+            c = sum(k*(k-1)//2 for k in slopes.values() if k >= 2)
+            counts.append(c); total += c
+        if total == 0: break
+        order = sorted(range(len(S)), key=lambda i: -counts[i])
+        k = max(1, int(frac*len(S)))
+        kill = set(order[:k])
+        # only kill points actually in triples
+        kill = {i for i in kill if counts[i] > 0}
+        if not kill: break
+        S = [p for i, p in enumerate(S) if i not in kill]
+        deleted += len(kill)
+    return S, deleted
+
 def legal_add(c, S, Sset):
     if c in Sset: return False
     slopes = set()
