@@ -189,12 +189,18 @@ def improve_swaps(S, n, rng, rounds=200):
                 g = math.gcd(dx, dy); dx//=g; dy//=g
                 if dx < 0 or (dx == 0 and dy < 0): dx, dy = -dx, -dy
                 byslope[(dx, dy)].append(p)
-            blockers = [p for ps in byslope.values() if len(ps) >= 2 for p in ps]
-            if not blockers: continue
-            # try removing one blocker, add c, then refill greedily 2 cells
-            rng.shuffle(blockers)
-            for b in blockers[:2]:
-                S2 = [p for p in S if p != b] + [c]
+            groups = [ps for ps in byslope.values() if len(ps) >= 2]
+            if not groups: continue
+            # c becomes legal only after removing all-but-one point from EVERY
+            # slope group with >=2 points. Try two removal choices.
+            for trial in range(2):
+                removals = set()
+                for ps in groups:
+                    ps2 = list(ps); rng.shuffle(ps2)
+                    removals.update(ps2[1:])  # keep one per group
+                S2 = [p for p in S if p not in removals] + [c]
+                if not legal_add(c, [p for p in S if p not in removals], set()):
+                    continue
                 S2 = refill(S2, n, rng, passes=1, sample=3000)
                 if len(S2) > len(S):
                     S = S2; improved = True; break
