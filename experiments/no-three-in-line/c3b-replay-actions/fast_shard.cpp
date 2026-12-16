@@ -301,12 +301,15 @@ int main(int argc,char**argv){
     int d=argc>=4?atoi(argv[3]):8;
     int n=argc>=5?atoi(argv[4]):640;
     int last=argc>=6?atoi(argv[5]):8192;
-    require(nt>=1&&nt<=64&&d>=1&&d<=64&&n>=16&&n<=4096&&last>=d&&last<=8192);
+    bool shardMode=(argc>=11&&string(argv[6])=="shard");
+    // Shard mode addresses a single level directly, so d/n take the level's
+    // values (d up to 512, n up to 16384) rather than a start level's.
+    require(nt>=1&&nt<=64&&d>=1&&d<=(shardMode?8192:64)&&n>=16&&n<=(shardMode?16384:4096)&&last>=d&&last<=8192);
     // Hafren replay patch v3 (2026-12-15): shard mode for parallel replay.
     // Usage: check density.dat threads D N 8192 shard jobsfile start end outfile
     // Evaluates scores[start..end) of the level's job list (Solver::eval untouched)
     // and writes them in scores.ckpt chunk format. Merge recomputes digest/next jobs.
-    if(argc>=11&&string(argv[6])=="shard"){
+    if(shardMode){
         ifstream jf(argv[7]); require(bool(jf),"jobsfile");
         int jd,jn; long long jcount; jf>>jd>>jn>>jcount;
         require(jd==d&&jn==n&&jcount>0,"jobs header");
