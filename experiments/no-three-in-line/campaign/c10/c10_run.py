@@ -12,7 +12,11 @@ assert verify(B122)
 
 def pipeline(S, n, rng, swap_rounds=10):
     tri = count_triples(S)
-    S2, dele = repair_delete(S, rng)
+    if len(S) > 1500:
+        S2, dele = repair_batch(S, rng)
+        S2, dele2 = repair_delete(S2, rng); dele += dele2
+    else:
+        S2, dele = repair_delete(S, rng)
     assert verify(S2)
     S3 = refill(S2, n, rng, passes=3, sample=60000)
     assert verify(S3)
