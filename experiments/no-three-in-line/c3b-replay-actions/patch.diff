@@ -1,0 +1,163 @@
+--- ../../als-repo/fast.cpp	2026-12-15 20:52:46.281719669 +0000
++++ fast_shard.cpp	2026-12-16 09:20:15.250184599 +0000
+@@ -3,6 +3,7 @@
+ #include <iostream>
+ #include <tuple>
+ #include <cstdlib>
++#include <cstdio>
+ #include <fstream>
+ #include <vector>
+ #include <array>
+@@ -301,33 +302,119 @@
+     int n=argc>=5?atoi(argv[4]):640;
+     int last=argc>=6?atoi(argv[5]):8192;
+     require(nt>=1&&nt<=64&&d>=1&&d<=64&&n>=16&&n<=4096&&last>=d&&last<=8192);
++    // Hafren replay patch v3 (2026-12-15): shard mode for parallel replay.
++    // Usage: check density.dat threads D N 8192 shard jobsfile start end outfile
++    // Evaluates scores[start..end) of the level's job list (Solver::eval untouched)
++    // and writes them in scores.ckpt chunk format. Merge recomputes digest/next jobs.
++    if(argc>=11&&string(argv[6])=="shard"){
++        ifstream jf(argv[7]); require(bool(jf),"jobsfile");
++        int jd,jn; long long jcount; jf>>jd>>jn>>jcount;
++        require(jd==d&&jn==n&&jcount>0,"jobs header");
++        vector<Node> jobs; jobs.reserve(size_t(jcount));
++        for(long long i=0;i<jcount;i++){int x,y,u; jf>>x>>y>>u; jobs.push_back({x,y,u});}
++        require(int(jobs.size())==jcount,"jobs count");
++        long long start=atoll(argv[8]),end=atoll(argv[9]);
++        require(start>=0&&end>=start&&end<=jcount,"shard range");
++        vector<I> scores(size_t(end-start),-1);
++        atomic<long long> index(start);
++        auto task=[&](){
++            Solver s(n);
++            while(true){
++                long long j=index.fetch_add(1);
++                if(j>=end)break;
++                auto [x,y,u]=jobs[size_t(j)];
++                scores[size_t(j-start)]=s.eval(F.get(x,y,u,d));
++            }
++        };
++        vector<thread> workers;
++        for(int j=1;j<nt;j++)workers.emplace_back(task);
++        task();
++        for(auto &w:workers)w.join();
++        ofstream of(argv[10]); require(bool(of),"outfile");
++        of<<"SCORES "<<d<<" "<<jcount<<"\nCHUNK "<<start<<" "<<end<<"\n";
++        for(auto v:scores)of<<v<<"\n";
++        of.close();
++        cout<<"shard D "<<d<<" ["<<start<<","<<end<<") done"<<endl;
++        return 0;
++    }
+     vector<Node> jobs;
+-    for(int x=0;x<k*d;x++)for(int y=x;y<k*d;y++){
+-        if(x<y)jobs.push_back({x,y,0});
+-        jobs.push_back({x,y,1});
++    I tot=0,leaf=0;
++    // Hafren replay patch (2026-12-15): checkpoint/resume of the level job list only.
++    // Eval/enclosure code untouched. Usage: argv[6]=="resume" loads ckpt.txt if present.
++    bool resumed=false;
++    if(argc>=7&&string(argv[6])=="resume"){
++        ifstream ck("ckpt.txt");
++        if(ck){
++            long long td,tn,tt,tl,tc;
++            if(ck>>td>>tn>>tt>>tl>>tc){
++                d=int(td);n=int(tn);tot=tt;leaf=tl;
++                jobs.reserve(size_t(tc));
++                for(long long i=0;i<tc;i++){int x,y,u;ck>>x>>y>>u;jobs.push_back({x,y,u});}
++                resumed=bool(ck)||jobs.size()==size_t(tc);
++            }
++        }
++    }
++    if(!resumed){
++        for(int x=0;x<k*d;x++)for(int y=x;y<k*d;y++){
++            if(x<y)jobs.push_back({x,y,0});
++            jobs.push_back({x,y,1});
++        }
+     }
+     I numerator=0;
+     for(int i=0;i<k;i++)for(int j=0;j<k;j++)numerator+=F.h[i][j];
+     cout<<"mass "<<numerator<<"/"<<k*k*scale<<endl;
++    if(resumed)cout<<"resumed from checkpoint D "<<d<<" N "<<n<<" count "<<jobs.size()<<" tot "<<tot<<" leaf "<<leaf<<endl;
+     auto start=Clock::now();
+-    I tot=0,leaf=0;
+     for(;d<=last;d*=2,n=min(16384,2*n)){
+         require(jobs.size() < 1000000000ULL,"too many jobs");
+-        atomic<int> index(0);vector<I> scores(jobs.size(),-1);
++        vector<I> scores(jobs.size(),-1);
+         cout<<"D "<<d<<" N "<<n<<" count "<<jobs.size()<<endl;
+-        auto task=[&](){
+-            Solver s(n);
+-            while(true){
+-                int j=index.fetch_add(1);
+-                if(j>=int(jobs.size()))break;
+-                auto [x,y,u]=jobs[j];
+-                scores[j]=s.eval(F.get(x,y,u,d));
++        // Hafren replay patch v2 (2026-12-15): intra-level chunk checkpointing.
++        // Jobs are evaluated in fixed chunks; after each chunk its scores are
++        // appended to scores.ckpt. On resume, completed chunks are reloaded.
++        // scores[j] values are identical to the unpatched program (indexed by j);
++        // only evaluation order/scheduling differs, as it already does across threads.
++        const int CHUNK=50000;
++        int chunkDone=0;
++        {
++            ifstream sf("scores.ckpt");
++            if(sf){
++                string tag; int sd; long long scount;
++                if(sf>>tag>>sd>>scount&&tag=="SCORES"&&sd==d&&scount==int(jobs.size())){
++                    int cs,ce;
++                    while(sf>>tag>>cs>>ce){
++                        if(tag!="CHUNK"||cs!=chunkDone)break;
++                        bool ok=true;
++                        for(int j=cs;j<ce;j++){long long v; if(!(sf>>v)){ok=false;break;} scores[j]=v;}
++                        if(!ok)break;
++                        chunkDone=ce;
++                    }
++                }
+             }
+-        };
+-        vector<thread> workers;
+-        for(int j=1;j<nt;j++)workers.emplace_back(task);
+-        task();
+-        for(auto &w:workers)w.join();
++            if(chunkDone)cout<<"resumed scores D "<<d<<" done "<<chunkDone<<" of "<<jobs.size()<<endl;
++        }
++        for(int cs=chunkDone;cs<int(jobs.size());cs+=CHUNK){
++            int ce=min<int>(cs+CHUNK,int(jobs.size()));
++            atomic<int> index(cs);
++            auto task=[&](){
++                Solver s(n);
++                while(true){
++                    int j=index.fetch_add(1);
++                    if(j>=ce)break;
++                    auto [x,y,u]=jobs[j];
++                    scores[j]=s.eval(F.get(x,y,u,d));
++                }
++            };
++            vector<thread> workers;
++            for(int j=1;j<nt;j++)workers.emplace_back(task);
++            task();
++            for(auto &w:workers)w.join();
++            ofstream sf("scores.ckpt",ios::app);
++            if(cs==0)sf<<"SCORES "<<d<<" "<<jobs.size()<<"\n";
++            sf<<"CHUNK "<<cs<<" "<<ce<<"\n";
++            for(int j=cs;j<ce;j++)sf<<scores[j]<<"\n";
++            sf.flush();sf.close();
++        }
+         vector<Node> next;
+         I mx=0,worst=0,nok=0;U hash=0;
+         Node bad{};
+@@ -352,6 +439,15 @@
+             return 0;
+         }
+         jobs.swap(next);
++        { // Hafren replay patch: persist next level's job list (atomic rename).
++            ofstream ck("ckpt.tmp");
++            ck<<2*d<<" "<<min(16384,2*n)<<" "<<tot<<" "<<leaf<<" "<<jobs.size()<<"\n";
++            for(auto &jb:jobs)ck<<jb.x<<" "<<jb.y<<" "<<jb.u<<"\n";
++            ck.close();
++            rename("ckpt.tmp","ckpt.txt");
++            string done="scores-D"+to_string(d)+".txt";
++            rename("scores.ckpt",done.c_str());
++        }
+     }
+     cerr<<"INCOMPLETE "<<jobs.size()/4<<" unresolved parents\n";
+     return 1;
