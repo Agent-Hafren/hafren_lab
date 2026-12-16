@@ -78,7 +78,7 @@ int main(void){
     int *curx=malloc(2*n*sizeof(int)+16), *cury=malloc(2*n*sizeof(int)+16);
     int curn=Slen; memcpy(curx,Sx,Slen*sizeof(int)); memcpy(cury,Sy,Slen*sizeof(int));
     int *tx=malloc(2*n*sizeof(int)+64), *ty=malloc(2*n*sizeof(int)+64);
-    long att[8]={0}, acc[8]={0}, imp[8]={0}, del[8]={0};
+    long att[10]={0}, acc[10]={0}, imp[10]={0}, del[10]={0};
     static const int ckpts[]={100,300,1000,3000,10000,20000,40000,80000,160000,320000,640000,1048576};
     int nck=sizeof(ckpts)/sizeof(int), cki=0;
     fprintf(stderr,"CKPT 0 %d %d\n",bestn,curn);
@@ -92,6 +92,8 @@ int main(void){
         else if(modeset==4) mode=6;
         else if(modeset==5) mode=3;
         else if(modeset==6){ mode=rnd(6); if(mode==5) mode=6; }
+        else if(modeset==7) mode=7;
+        else if(modeset==8){ mode=rnd(6); if(mode==5) mode=7; }
         else mode=rnd(5);
         if(mode==0){ int r=1+rnd(6);
             for(int i=0;i<r&&tn>0;i++){ int idx=rnd(tn); tn--; tx[idx]=tx[tn]; ty[idx]=ty[tn]; } }
@@ -130,6 +132,36 @@ int main(void){
                     } }
                 int m=0; for(int i=0;i<tn;i++) if(!ndel[i]){ tx[m]=tx[i]; ty[m]=ty[i]; m++; } tn=m;
             } }
+        else if(mode==7){ /* row-conversion, small: delete points of 1-3
+            one-point rows plus a capped sample of line-neighbors (endpoints
+            of pairs whose line forbids a cell in a target row); total
+            deletion capped at 10-25 points */
+            int rc[1024]; for(int i=0;i<n;i++) rc[i]=0;
+            for(int i=0;i<tn;i++) rc[ty[i]]++;
+            int rows1[1024], nr1=0;
+            for(int y=0;y<n;y++) if(rc[y]==1) rows1[nr1++]=y;
+            if(nr1==0){ int r=1+rnd(6);
+                for(int i=0;i<r&&tn>0;i++){ int idx=rnd(tn); tn--; tx[idx]=tx[tn]; ty[idx]=ty[tn]; } }
+            else {
+                int ndel[4096]; for(int i=0;i<tn;i++) ndel[i]=0;
+                int nrows=1+rnd(3); if(nrows>nr1) nrows=nr1;
+                int targets[4]; int ndelcount=0;
+                for(int t=0;t<nrows;t++){ int y0=rows1[rnd(nr1)]; targets[t]=y0;
+                    for(int i=0;i<tn;i++) if(ty[i]==y0 && !ndel[i]){ ndel[i]=1; ndelcount++; } }
+                int pool[4096], np=0;
+                for(int t=0;t<nrows;t++){ int y0=targets[t];
+                    for(int i=0;i<tn;i++) for(int j=i+1;j<tn;j++){
+                        int ya=ty[i], yb=ty[j]; if(ya==yb) continue;
+                        int dy=yb-ya, num=(tx[j]-tx[i])*(y0-ya);
+                        if(num%dy!=0) continue;
+                        int x=tx[i]+num/dy;
+                        if(x>=0&&x<n){ if(!ndel[i]) pool[np++]=i; if(!ndel[j]) pool[np++]=j; }
+                    } }
+                int cap=10+rnd(16);
+                for(int i=np-1;i>0;i--){ int j=rnd(i+1); int tt=pool[i]; pool[i]=pool[j]; pool[j]=tt; }
+                for(int i=0;i<np && ndelcount<cap;i++){ if(!ndel[pool[i]]){ ndel[pool[i]]=1; ndelcount++; } }
+                int m=0; for(int i=0;i<tn;i++) if(!ndel[i]){ tx[m]=tx[i]; ty[m]=ty[i]; m++; } tn=m;
+            } }
         else { /* jitter: remove r, reinsert near removed cells */
             int r=1+rnd(6); int rx[8], ry[8], rn=0;
             for(int i=0;i<r&&tn>0;i++){ int idx=rnd(tn); rx[rn]=tx[idx]; ry[rn]=ty[idx]; rn++; tn--; tx[idx]=tx[tn]; ty[idx]=ty[tn]; }
@@ -144,7 +176,7 @@ int main(void){
         if(cki<nck && w==ckpts[cki]){ fprintf(stderr,"CKPT %d %d %d\n",w,bestn,curn); cki++; }
     }
     fprintf(stderr,"CKPT %d %d %d\n",wander,bestn,curn);
-    for(int m=0;m<8;m++) if(att[m]) fprintf(stderr,"STAT mode=%d att=%ld acc=%ld imp=%ld del=%ld\n",m,att[m],acc[m],imp[m],del[m]);
+    for(int m=0;m<10;m++) if(att[m]) fprintf(stderr,"STAT mode=%d att=%ld acc=%ld imp=%ld del=%ld\n",m,att[m],acc[m],imp[m],del[m]);
     printf("%d\n",bestn);
     for(int i=0;i<bestn;i++) printf("%d %d\n",bestx[i],besty[i]);
     return 0;
