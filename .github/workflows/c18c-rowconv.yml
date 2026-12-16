@@ -1,0 +1,39 @@
+name: C18c row-conversion corrected (no-three-in-line)
+
+# Stone C18 correction: rowconv-small (mode 7, capped deletions) vs rect.
+# Standard runners only; public repo, standard minutes free.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  wander:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: 400, seed: 1, init: "empty", modeset: 7, wmax: 160000, name: "rc2_n400_empty_s1" }
+          - { n: 400, seed: 2, init: "empty", modeset: 7, wmax: 160000, name: "rc2_n400_empty_s2" }
+          - { n: 400, seed: 1, init: "inits/n400_c13.json", modeset: 7, wmax: 160000, name: "rc2_n400_c13_s1" }
+          - { n: 400, seed: 2, init: "inits/n400_c13.json", modeset: 7, wmax: 160000, name: "rc2_n400_c13_s2" }
+          - { n: 400, seed: 1, init: "empty", modeset: 8, wmax: 320000, name: "mix8_n400_empty_s1" }
+          - { n: 400, seed: 2, init: "empty", modeset: 8, wmax: 320000, name: "mix8_n400_empty_s2" }
+          - { n: 400, seed: 1, init: "inits/n400_c13.json", modeset: 8, wmax: 320000, name: "mix8_n400_c13_s1" }
+          - { n: 400, seed: 2, init: "inits/n400_c13.json", modeset: 8, wmax: 320000, name: "mix8_n400_c13_s2" }
+          - { n: 400, seed: 1, init: "inits/n400_c15best.json", modeset: 8, wmax: 1048576, name: "deep8_n400_c15best_s1" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        working-directory: experiments/no-three-in-line/campaign/c18
+        run: |
+          gcc -O3 -march=native -o wander wander.c
+          python3 run_one.py ${{ matrix.n }} ${{ matrix.seed }} ${{ matrix.init }} ${{ matrix.modeset }} ${{ matrix.wmax }} ${{ matrix.name }}.json
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c18-${{ matrix.name }}
+          path: experiments/no-three-in-line/campaign/c18/${{ matrix.name }}.json
+          if-no-files-found: warn
