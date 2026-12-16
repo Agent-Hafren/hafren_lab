@@ -1,0 +1,30 @@
+name: C20 fast enclosure components
+
+# Stone C20: global angular enclosure components (fast.cpp) for the hollow
+# candidate, sharded across standard runners. Public repo, standard minutes.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        comp: [main_T, main_mT, A1_T, A1_mT, late_T]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run
+        run: |
+          g++ -O3 -std=c++17 -pthread -ftrapv experiments/no-three-in-line/c20-fast/fast.cpp -o fast19
+          ./fast19 experiments/no-three-in-line/c20-fast/fast_c20_${{ matrix.comp }}.dat 4 8 640 2048 > fast_c20_${{ matrix.comp }}.out 2>&1 || true
+          tail -5 fast_c20_${{ matrix.comp }}.out
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c20-fast-${{ matrix.comp }}
+          path: fast_c20_${{ matrix.comp }}.out
+          if-no-files-found: warn
