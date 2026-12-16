@@ -1,0 +1,38 @@
+name: C8 C4 toggle (no-three-in-line)
+
+# C12 follow-up: C4 batch-transition toggle at MCTS strength.
+# Matched iterations: fixed iters-per-decision, same seed, batchp 1.0 vs 0.0.
+# Standard runners only.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  toggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: 300, ipd: 300, batchp: "1.0", tag: c4on }
+          - { n: 300, ipd: 300, batchp: "0.0", tag: c4off }
+          - { n: 400, ipd: 200, batchp: "1.0", tag: c4on }
+          - { n: 400, ipd: 200, batchp: "0.0", tag: c4off }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run toggle arm
+        working-directory: experiments/no-three-in-line/campaign/c8
+        run: |
+          gcc -O3 -march=native -o mcts mcts.c -lm
+          ./mcts ${{ matrix.n }} 31 18000 ${{ matrix.tag }} ${{ matrix.ipd }} 2.0 0.1 ${{ matrix.batchp }} 1.5 > run_${{ matrix.tag }}_n${{ matrix.n }}.log 2>&1
+          python3 verify.py ${{ matrix.tag }}_n${{ matrix.n }}_s31.json
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c8-${{ matrix.tag }}-n${{ matrix.n }}
+          path: |
+            experiments/no-three-in-line/campaign/c8/${{ matrix.tag }}_n${{ matrix.n }}_s31.json
+            experiments/no-three-in-line/campaign/c8/run_${{ matrix.tag }}_n${{ matrix.n }}.log
+          if-no-files-found: warn
