@@ -1,0 +1,306 @@
+name: Gu2026 angular certificate fresh replay (C3b)
+
+# Fresh replay of Als2026 fast.cpp angular certificate for Gu2026's
+# 1.5680058536 bound, sharded across standard runners by level and job
+# range. Eval code is claimant's (pinned commit, hash-verified); the only
+# patches are checkpoint/shard job partitioning (see fast_shard.cpp header
+# comments and patch.diff). Merge recomputes digest/acceptance/next jobs
+# exactly as fast.cpp's main loop. Standard runners only (public repo).
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate D16 job list
+        run: |
+          python3 experiments/no-three-in-line/c3b-replay-actions/merge.py genjobs 16 2560 jobs-D16.txt
+          echo '{"tot":0,"leaf":0}' > state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-D16
+          path: |
+            jobs-D16.txt
+            state.json
+
+  level16:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D16
+      - name: Run shard
+        run: bash experiments/no-three-in-line/c3b-replay-actions/run_shard.sh jobs-D16.txt ${{ matrix.shard }} 150000 scores-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores-D16-${{ matrix.shard }}
+          path: scores-${{ matrix.shard }}.txt
+          if-no-files-found: warn
+
+  merge16:
+    needs: level16
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D16
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-D16-*
+          path: scores-in
+      - name: Merge D16
+        run: python3 experiments/no-three-in-line/c3b-replay-actions/merge.py merge jobs-D16.txt scores-in frag-D16.txt jobs-D32.txt state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-D32
+          path: |
+            jobs-D32.txt
+            state.json
+            frag-D16.txt
+
+  level32:
+    needs: merge16
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D32
+      - name: Run shard
+        run: bash experiments/no-three-in-line/c3b-replay-actions/run_shard.sh jobs-D32.txt ${{ matrix.shard }} 150000 scores-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores-D32-${{ matrix.shard }}
+          path: scores-${{ matrix.shard }}.txt
+          if-no-files-found: warn
+
+  merge32:
+    needs: level32
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D32
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-D32-*
+          path: scores-in
+      - name: Merge D32
+        run: python3 experiments/no-three-in-line/c3b-replay-actions/merge.py merge jobs-D32.txt scores-in frag-D32.txt jobs-D64.txt state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-D64
+          path: |
+            jobs-D64.txt
+            state.json
+            frag-D32.txt
+
+  level64:
+    needs: merge32
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D64
+      - name: Run shard
+        run: bash experiments/no-three-in-line/c3b-replay-actions/run_shard.sh jobs-D64.txt ${{ matrix.shard }} 150000 scores-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores-D64-${{ matrix.shard }}
+          path: scores-${{ matrix.shard }}.txt
+          if-no-files-found: warn
+
+  merge64:
+    needs: level64
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D64
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-D64-*
+          path: scores-in
+      - name: Merge D64
+        run: python3 experiments/no-three-in-line/c3b-replay-actions/merge.py merge jobs-D64.txt scores-in frag-D64.txt jobs-D128.txt state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-D128
+          path: |
+            jobs-D128.txt
+            state.json
+            frag-D64.txt
+
+  level128:
+    needs: merge64
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D128
+      - name: Run shard
+        run: bash experiments/no-three-in-line/c3b-replay-actions/run_shard.sh jobs-D128.txt ${{ matrix.shard }} 75000 scores-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores-D128-${{ matrix.shard }}
+          path: scores-${{ matrix.shard }}.txt
+          if-no-files-found: warn
+
+  merge128:
+    needs: level128
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D128
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-D128-*
+          path: scores-in
+      - name: Merge D128
+        run: python3 experiments/no-three-in-line/c3b-replay-actions/merge.py merge jobs-D128.txt scores-in frag-D128.txt jobs-D256.txt state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-D256
+          path: |
+            jobs-D256.txt
+            state.json
+            frag-D128.txt
+
+  level256:
+    needs: merge128
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D256
+      - name: Run shard
+        run: bash experiments/no-three-in-line/c3b-replay-actions/run_shard.sh jobs-D256.txt 0 150000 scores-0.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores-D256-0
+          path: scores-0.txt
+          if-no-files-found: warn
+
+  merge256:
+    needs: level256
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D256
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-D256-*
+          path: scores-in
+      - name: Merge D256
+        run: python3 experiments/no-three-in-line/c3b-replay-actions/merge.py merge jobs-D256.txt scores-in frag-D256.txt jobs-D512.txt state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-D512
+          path: |
+            jobs-D512.txt
+            state.json
+            frag-D256.txt
+
+  level512:
+    needs: merge256
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D512
+      - name: Run shard
+        run: bash experiments/no-three-in-line/c3b-replay-actions/run_shard.sh jobs-D512.txt 0 150000 scores-0.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores-D512-0
+          path: scores-0.txt
+          if-no-files-found: warn
+
+  final:
+    needs: level512
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs-D512
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-D512-*
+          path: scores-in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jobs-D*
+          path: frags-in
+      - name: Merge D512 and assemble transcript
+        run: |
+          python3 experiments/no-three-in-line/c3b-replay-actions/merge.py merge jobs-D512.txt scores-in frag-D512.txt jobs-D1024.txt state.json
+          echo "mass 1445069063/921600000" > transcript.txt
+          for d in 16 32 64 128 256; do cat frags-in/jobs-D$((d*2))/frag-D$d.txt >> transcript.txt; done
+          cat frag-D512.txt >> transcript.txt
+          cat transcript.txt
+      - name: Compare against archived transcript
+        run: |
+          git clone --quiet https://github.com/Alswek123/no-three-in-line-ordered-sweeps als
+          git -C als checkout --quiet 6f3ba42d80ff699ed89c235f805bc44698fad0d1
+          echo "634789bae66fb1c5b20808104fa7f43250bcee2a0db3c408c2441659d3086e3c  als/angular96.txt" | sha256sum -c -
+          diff transcript.txt als/angular96.txt && echo "TRANSCRIPT MATCH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c3b-replay-transcript
+          path: |
+            transcript.txt
+            frag-D512.txt
+            state.json
