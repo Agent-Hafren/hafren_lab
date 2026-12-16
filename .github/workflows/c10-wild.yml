@@ -1,0 +1,26 @@
+name: C10 wild constructions (no-three-in-line)
+
+# Stone C10: gluing, products, carrier selection, suppression-by-design.
+# Standard runners only; public repo, standard minutes free.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tile, product, select, suppress]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run C10 part
+        working-directory: experiments/no-three-in-line/campaign/c10
+        run: python3 c10_run.py ${{ matrix.part }}
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10-${{ matrix.part }}
+          path: experiments/no-three-in-line/campaign/c10/*.json
