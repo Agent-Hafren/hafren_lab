@@ -148,14 +148,14 @@ int main(void){
                 int targets[4]; int ndelcount=0;
                 for(int t=0;t<nrows;t++){ int y0=rows1[rnd(nr1)]; targets[t]=y0;
                     for(int i=0;i<tn;i++) if(ty[i]==y0 && !ndel[i]){ ndel[i]=1; ndelcount++; } }
-                int pool[4096], np=0;
+                int pool[4096], np=0; int inpool[4096]; for(int i=0;i<tn;i++) inpool[i]=0;
                 for(int t=0;t<nrows;t++){ int y0=targets[t];
                     for(int i=0;i<tn;i++) for(int j=i+1;j<tn;j++){
                         int ya=ty[i], yb=ty[j]; if(ya==yb) continue;
                         int dy=yb-ya, num=(tx[j]-tx[i])*(y0-ya);
                         if(num%dy!=0) continue;
                         int x=tx[i]+num/dy;
-                        if(x>=0&&x<n){ if(!ndel[i]) pool[np++]=i; if(!ndel[j]) pool[np++]=j; }
+                        if(x>=0&&x<n){ if(!ndel[i]&&!inpool[i]){ inpool[i]=1; pool[np++]=i; } if(!ndel[j]&&!inpool[j]){ inpool[j]=1; pool[np++]=j; } }
                     } }
                 int cap=10+rnd(16);
                 for(int i=np-1;i>0;i--){ int j=rnd(i+1); int tt=pool[i]; pool[i]=pool[j]; pool[j]=tt; }
