@@ -125,11 +125,12 @@ def main():
     else:
         d = json.load(open(os.path.join(HERE, f"inits/b0_n{n}_s{seed}{seed}_K256.json")))
         pts = [tuple(p) for p in d['set']]
+    # C input order: header, rowcap, colcap, k, points, mask lines
     inp = f"{n} {wmax} {seed} 6\n"
     inp += " ".join(map(str, rowcap)) + "\n"
     inp += " ".join(map(str, colcap)) + "\n"
-    inp += "\n".join("".join(str(b) for b in row) for row in allowed) + "\n"
     inp += f"{len(pts)}\n" + "\n".join(f"{x} {y}" for x, y in pts) + "\n"
+    inp += "\n".join("".join(str(b) for b in row) for row in allowed) + "\n"
     t0 = time.time()
     r = subprocess.run([os.path.join(HERE, 'wander_mask')], input=inp,
                        capture_output=True, text=True)
