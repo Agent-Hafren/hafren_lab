@@ -1,0 +1,172 @@
+name: C24 primes (no-three-in-line)
+
+# Stone C24: Arm 0 Post-142 LP sweep; Arm 1 two-prime union carriers;
+# Arm 2 phase-shift layers + controls; Arm 3 exchange-graph tau.
+# Standard runners only.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  arm0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [19, 43, 67, 103, 127, 163, 223]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install scipy
+        run: pip install -q scipy
+      - name: Arm 0 LP sweep
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: python3 arm0_lp.py ${{ matrix.p }} | tee arm0_p${{ matrix.p }}_summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c24-arm0-p${{ matrix.p }}
+          path: |
+            experiments/no-three-in-line/campaign/c24/arm0_p${{ matrix.p }}_summary.json
+            experiments/no-three-in-line/campaign/c24/arm0_p${{ matrix.p }}.jsonl
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arm: "crt15", n: 200, seed: 1 }
+          - { arm: "crt15", n: 200, seed: 2 }
+          - { arm: "crt15", n: 200, seed: 3 }
+          - { arm: "crt15", n: 300, seed: 1 }
+          - { arm: "crt15", n: 300, seed: 2 }
+          - { arm: "crt15", n: 300, seed: 3 }
+          - { arm: "crt15", n: 400, seed: 1 }
+          - { arm: "crt15", n: 400, seed: 2 }
+          - { arm: "crt15", n: 400, seed: 3 }
+          - { arm: "crt20", n: 200, seed: 1 }
+          - { arm: "crt20", n: 200, seed: 2 }
+          - { arm: "crt20", n: 200, seed: 3 }
+          - { arm: "crt20", n: 300, seed: 1 }
+          - { arm: "crt20", n: 300, seed: 2 }
+          - { arm: "crt20", n: 300, seed: 3 }
+          - { arm: "crt20", n: 400, seed: 1 }
+          - { arm: "crt20", n: 400, seed: 2 }
+          - { arm: "crt20", n: 400, seed: 3 }
+          - { arm: "crt25", n: 200, seed: 1 }
+          - { arm: "crt25", n: 200, seed: 2 }
+          - { arm: "crt25", n: 200, seed: 3 }
+          - { arm: "crt25", n: 300, seed: 1 }
+          - { arm: "crt25", n: 300, seed: 2 }
+          - { arm: "crt25", n: 300, seed: 3 }
+          - { arm: "crt25", n: 400, seed: 1 }
+          - { arm: "crt25", n: 400, seed: 2 }
+          - { arm: "crt25", n: 400, seed: 3 }
+          - { arm: "crthyp", n: 200, seed: 1 }
+          - { arm: "crthyp", n: 200, seed: 2 }
+          - { arm: "crthyp", n: 200, seed: 3 }
+          - { arm: "crthyp", n: 300, seed: 1 }
+          - { arm: "crthyp", n: 300, seed: 2 }
+          - { arm: "crthyp", n: 300, seed: 3 }
+          - { arm: "crthyp", n: 400, seed: 1 }
+          - { arm: "crthyp", n: 400, seed: 2 }
+          - { arm: "crthyp", n: 400, seed: 3 }
+          - { arm: "ctrl1p", n: 200, seed: 1 }
+          - { arm: "ctrl1p", n: 200, seed: 2 }
+          - { arm: "ctrl1p", n: 200, seed: 3 }
+          - { arm: "ctrl1p", n: 300, seed: 1 }
+          - { arm: "ctrl1p", n: 300, seed: 2 }
+          - { arm: "ctrl1p", n: 300, seed: 3 }
+          - { arm: "ctrl1p", n: 400, seed: 1 }
+          - { arm: "ctrl1p", n: 400, seed: 2 }
+          - { arm: "ctrl1p", n: 400, seed: 3 }
+          - { arm: "lay2", n: 200, seed: 1 }
+          - { arm: "lay2", n: 200, seed: 2 }
+          - { arm: "lay2", n: 200, seed: 3 }
+          - { arm: "lay2", n: 300, seed: 1 }
+          - { arm: "lay2", n: 300, seed: 2 }
+          - { arm: "lay2", n: 300, seed: 3 }
+          - { arm: "lay2", n: 400, seed: 1 }
+          - { arm: "lay2", n: 400, seed: 2 }
+          - { arm: "lay2", n: 400, seed: 3 }
+          - { arm: "lay3", n: 200, seed: 1 }
+          - { arm: "lay3", n: 200, seed: 2 }
+          - { arm: "lay3", n: 200, seed: 3 }
+          - { arm: "lay3", n: 300, seed: 1 }
+          - { arm: "lay3", n: 300, seed: 2 }
+          - { arm: "lay3", n: 300, seed: 3 }
+          - { arm: "lay3", n: 400, seed: 1 }
+          - { arm: "lay3", n: 400, seed: 2 }
+          - { arm: "lay3", n: 400, seed: 3 }
+          - { arm: "lay4", n: 200, seed: 1 }
+          - { arm: "lay4", n: 200, seed: 2 }
+          - { arm: "lay4", n: 200, seed: 3 }
+          - { arm: "lay4", n: 300, seed: 1 }
+          - { arm: "lay4", n: 300, seed: 2 }
+          - { arm: "lay4", n: 300, seed: 3 }
+          - { arm: "lay4", n: 400, seed: 1 }
+          - { arm: "lay4", n: 400, seed: 2 }
+          - { arm: "lay4", n: 400, seed: 3 }
+          - { arm: "lay5", n: 200, seed: 1 }
+          - { arm: "lay5", n: 200, seed: 2 }
+          - { arm: "lay5", n: 200, seed: 3 }
+          - { arm: "lay5", n: 300, seed: 1 }
+          - { arm: "lay5", n: 300, seed: 2 }
+          - { arm: "lay5", n: 300, seed: 3 }
+          - { arm: "lay5", n: 400, seed: 1 }
+          - { arm: "lay5", n: 400, seed: 2 }
+          - { arm: "lay5", n: 400, seed: 3 }
+          - { arm: "layrandtrans3", n: 200, seed: 1 }
+          - { arm: "layrandtrans3", n: 200, seed: 2 }
+          - { arm: "layrandtrans3", n: 200, seed: 3 }
+          - { arm: "layrandtrans3", n: 300, seed: 1 }
+          - { arm: "layrandtrans3", n: 300, seed: 2 }
+          - { arm: "layrandtrans3", n: 300, seed: 3 }
+          - { arm: "layrandtrans3", n: 400, seed: 1 }
+          - { arm: "layrandtrans3", n: 400, seed: 2 }
+          - { arm: "layrandtrans3", n: 400, seed: 3 }
+          - { arm: "layrandperm3", n: 200, seed: 1 }
+          - { arm: "layrandperm3", n: 200, seed: 2 }
+          - { arm: "layrandperm3", n: 200, seed: 3 }
+          - { arm: "layrandperm3", n: 300, seed: 1 }
+          - { arm: "layrandperm3", n: 300, seed: 2 }
+          - { arm: "layrandperm3", n: 300, seed: 3 }
+          - { arm: "layrandperm3", n: 400, seed: 1 }
+          - { arm: "layrandperm3", n: 400, seed: 2 }
+          - { arm: "layrandperm3", n: 400, seed: 3 }
+          - { arm: "square", n: 400, seed: 1 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build miner
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: gcc -O2 -o wander_mask wander_mask.c -lm
+      - name: Run one
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: python3 run_one.py ${{ matrix.arm }} ${{ matrix.n }} ${{ matrix.seed }} 40000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c24-${{ matrix.arm }}-n${{ matrix.n }}-s${{ matrix.seed }}
+          path: experiments/no-three-in-line/campaign/c24/sets/${{ matrix.arm }}_n${{ matrix.n }}_s${{ matrix.seed }}_w40000.json
+  arm3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { p: 29, maxa: 28 }
+          - { p: 53, maxa: 52 }
+          - { p: 61, maxa: 60 }
+          - { p: 101, maxa: 60 }
+          - { p: 199, maxa: 40 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install scipy
+        run: pip install -q scipy
+      - name: Arm 3 tau
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: python3 arm3_tau.py ${{ matrix.p }} ${{ matrix.maxa }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c24-arm3-p${{ matrix.p }}
+          path: experiments/no-three-in-line/campaign/c24/arm3_p${{ matrix.p }}.json
