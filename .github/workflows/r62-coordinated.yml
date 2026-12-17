@@ -145,8 +145,8 @@ jobs:
         if: matrix.batch == inputs.batch
         run: |
           mkdir -p out
-          gcc -O2 -Wall -o r62 r62/r62.c -lm 2> out/build.log; echo gcc_exit=$? >> out/build.log
-          ./r62 ${{ matrix.n }} ${{ matrix.k }} ${{ matrix.arm }} ${{ matrix.seed }} 0.5 ${{ matrix.polish }} out/r62_${{ matrix.arm }}_n${{ matrix.n }}_k${{ matrix.k }}_s${{ matrix.seed }}_p${{ matrix.polish }}.json > out/stdout.json 2> out/run.err; echo run_exit=$? >> out/run.err
+          gcc -O2 -Wall -o r62bin r62/r62.c -lm 2> out/build.log; echo gcc_exit=$? >> out/build.log
+          ./r62bin ${{ matrix.n }} ${{ matrix.k }} ${{ matrix.arm }} ${{ matrix.seed }} 0.5 ${{ matrix.polish }} out/r62_${{ matrix.arm }}_n${{ matrix.n }}_k${{ matrix.k }}_s${{ matrix.seed }}_p${{ matrix.polish }}.json > out/stdout.json 2> out/run.err; echo run_exit=$? >> out/run.err
           cat out/build.log out/stdout.json out/run.err
       - name: Upload
         if: always() && matrix.batch == inputs.batch
