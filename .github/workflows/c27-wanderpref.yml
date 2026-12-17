@@ -1,0 +1,54 @@
+name: C27 deep wander polish
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tag: "prefempty", seedfile: "c27/seeds/empty.json", wseed: 1, n: 400, wander: 160000, modeset: 10 }
+          - { tag: "prefbdirK2", seedfile: "c27/seeds/n400_bdirK2_s1.json", wseed: 1, n: 400, wander: 160000, modeset: 10 }
+          - { tag: "prefempty", seedfile: "c27/seeds/empty.json", wseed: 2, n: 400, wander: 160000, modeset: 10 }
+          - { tag: "prefbdirK2", seedfile: "c27/seeds/n400_bdirK2_s1.json", wseed: 2, n: 400, wander: 160000, modeset: 10 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run wander
+        run: |
+          mkdir -p out
+          gcc -O3 -o wanderbin c27/wander2.c -lm 2> out/build.log; echo gcc_exit=$? >> out/build.log
+          python3 - <<'PY'
+          import json
+          d = json.load(open("${{ matrix.seedfile }}"))
+          pts = d["set"] if isinstance(d, dict) else d
+          with open("seed.txt", "w") as f:
+              f.write(f"${{ matrix.n }} ${{ matrix.wander }} ${{ matrix.wseed }} 0\n{len(pts)}\n")
+              for x, y in pts: f.write(f"{x} {y}\n")
+          PY
+          time ./wanderbin < seed.txt > out/wander_out.txt 2> out/ckpt.log; echo run_exit=$? >> out/ckpt.log
+          python3 - <<'PY'
+          import json
+          lines = open("out/wander_out.txt").read().split()
+          k = int(lines[0]); nums = list(map(int, lines[1:]))
+          pts = [[nums[i], nums[i+1]] for i in range(0, 2*k, 2)]
+          ck = []
+          for line in open("out/ckpt.log"):
+              p = line.split()
+              if len(p) == 4 and p[0] == "CKPT": ck.append([int(p[1]), int(p[2]), int(p[3])])
+          json.dump({"n": ${{ matrix.n }}, "tag": "${{ matrix.tag }}", "wseed": ${{ matrix.wseed }},
+                     "wander": ${{ matrix.wander }}, "P": k, "ratio": k/${{ matrix.n }},
+                     "ckpts": ck, "set": pts},
+                    open("out/c27w_${{ matrix.tag }}_n${{ matrix.n }}_ws${{ matrix.wseed }}.json", "w"))
+          print("P", k, "ratio", k/${{ matrix.n }})
+          PY
+          cat out/build.log; tail -5 out/ckpt.log
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c27w-${{ matrix.tag }}-n${{ matrix.n }}-ws${{ matrix.wseed }}
+          path: out/
