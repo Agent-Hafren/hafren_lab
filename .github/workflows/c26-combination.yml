@@ -1,0 +1,128 @@
+name: C26 combination
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "batch id (b1=n400 deep, b2=scaling, b3=n600 gate, b4=modelset)"
+        required: true
+        default: "b1"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ---- batch b1: n=400 w=320000 ----
+          - { batch: "b1", arm: "base", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "base", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "base", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "softB05", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "softB05", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "softB05", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "softB09", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "softB09", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "softB09", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "softR09", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "softR09", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "softR09", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "softP09", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "softP09", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "softP09", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "vtx1", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "vtx1", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "vtx1", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "vtx2", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "vtx2", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "vtx2", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "vtxR", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "vtxR", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "vtxR", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "combo", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "combo", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "combo", n: 400, seed: 3, w: 320000 }
+          - { batch: "b1", arm: "comboOct", n: 400, seed: 1, w: 320000 }
+          - { batch: "b1", arm: "comboOct", n: 400, seed: 2, w: 320000 }
+          - { batch: "b1", arm: "comboOct", n: 400, seed: 3, w: 320000 }
+          # ---- batch b2: scaling n=200/300 w=40000 (all b1 arms) ----
+          - { batch: "b2", arm: "base", n: 200, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "base", n: 200, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "base", n: 200, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "base", n: 300, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "base", n: 300, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "base", n: 300, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "softB09", n: 200, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "softB09", n: 200, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "softB09", n: 200, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "softB09", n: 300, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "softB09", n: 300, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "softB09", n: 300, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "softR09", n: 200, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "softR09", n: 200, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "softR09", n: 200, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "softR09", n: 300, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "softR09", n: 300, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "softR09", n: 300, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "vtx1", n: 200, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "vtx1", n: 200, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "vtx1", n: 200, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "vtx1", n: 300, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "vtx1", n: 300, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "vtx1", n: 300, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "vtxR", n: 200, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "vtxR", n: 200, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "vtxR", n: 200, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "vtxR", n: 300, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "vtxR", n: 300, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "vtxR", n: 300, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "combo", n: 200, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "combo", n: 200, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "combo", n: 200, seed: 3, w: 40000 }
+          - { batch: "b2", arm: "combo", n: 300, seed: 1, w: 40000 }
+          - { batch: "b2", arm: "combo", n: 300, seed: 2, w: 40000 }
+          - { batch: "b2", arm: "combo", n: 300, seed: 3, w: 40000 }
+          # ---- batch b3: n=600 gate w=320000 ----
+          - { batch: "b3", arm: "base", n: 600, seed: 1, w: 320000 }
+          - { batch: "b3", arm: "base", n: 600, seed: 2, w: 320000 }
+          - { batch: "b3", arm: "base", n: 600, seed: 3, w: 320000 }
+          - { batch: "b3", arm: "combo", n: 600, seed: 1, w: 320000 }
+          - { batch: "b3", arm: "combo", n: 600, seed: 2, w: 320000 }
+          - { batch: "b3", arm: "combo", n: 600, seed: 3, w: 320000 }
+          - { batch: "b3", arm: "softB09", n: 600, seed: 1, w: 320000 }
+          - { batch: "b3", arm: "softB09", n: 600, seed: 2, w: 320000 }
+          - { batch: "b3", arm: "softB09", n: 600, seed: 3, w: 320000 }
+          - { batch: "b3", arm: "vtx1", n: 600, seed: 1, w: 320000 }
+          - { batch: "b3", arm: "vtx1", n: 600, seed: 2, w: 320000 }
+          - { batch: "b3", arm: "vtx1", n: 600, seed: 3, w: 320000 }
+          # ---- batch b4: modelset reserve n=400 w=320000 ----
+          - { batch: "b4", arm: "msB", n: 400, seed: 1, w: 320000 }
+          - { batch: "b4", arm: "msB", n: 400, seed: 2, w: 320000 }
+          - { batch: "b4", arm: "msB", n: 400, seed: 3, w: 320000 }
+          - { batch: "b4", arm: "msV", n: 400, seed: 1, w: 320000 }
+          - { batch: "b4", arm: "msV", n: 400, seed: 2, w: 320000 }
+          - { batch: "b4", arm: "msV", n: 400, seed: 3, w: 320000 }
+          - { batch: "b4", arm: "msCombo", n: 400, seed: 1, w: 320000 }
+          - { batch: "b4", arm: "msCombo", n: 400, seed: 2, w: 320000 }
+          - { batch: "b4", arm: "msCombo", n: 400, seed: 3, w: 320000 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip non-batch
+        if: matrix.batch != inputs.batch
+        run: echo "skip ${{ matrix.batch }} != ${{ inputs.batch }}"
+      - name: Build miner
+        if: matrix.batch == inputs.batch
+        working-directory: experiments/no-three-in-line/campaign/c26
+        run: gcc -O2 -o wander_c26 wander_c26.c -lm
+      - name: Run
+        if: matrix.batch == inputs.batch
+        working-directory: experiments/no-three-in-line/campaign/c26
+        run: python3 run_one26.py ${{ matrix.arm }} ${{ matrix.n }} ${{ matrix.seed }} ${{ matrix.w }}
+      - name: Upload set
+        if: matrix.batch == inputs.batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: c26-${{ matrix.arm }}-n${{ matrix.n }}-s${{ matrix.seed }}-w${{ matrix.w }}
+          path: experiments/no-three-in-line/campaign/c26/sets/${{ matrix.arm }}_n${{ matrix.n }}_s${{ matrix.seed }}_w${{ matrix.w }}.json
