@@ -1,0 +1,104 @@
+name: R6.3 deepen coordinated-insertion discount
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "batch id (b1=n400 variants, b2=n600 variants)"
+        required: true
+        default: "b1"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ---- b1: n=400, k=5 ----
+          - { batch: "b1", tag: "lam0",     arm: "coord", n: 400, k: 5, seed: 1, lambda: "0",    mode: "std" }
+          - { batch: "b1", tag: "lam0",     arm: "coord", n: 400, k: 5, seed: 2, lambda: "0",    mode: "std" }
+          - { batch: "b1", tag: "lam0",     arm: "coord", n: 400, k: 5, seed: 3, lambda: "0",    mode: "std" }
+          - { batch: "b1", tag: "lam025",   arm: "coord", n: 400, k: 5, seed: 1, lambda: "0.25", mode: "std" }
+          - { batch: "b1", tag: "lam025",   arm: "coord", n: 400, k: 5, seed: 2, lambda: "0.25", mode: "std" }
+          - { batch: "b1", tag: "lam025",   arm: "coord", n: 400, k: 5, seed: 3, lambda: "0.25", mode: "std" }
+          - { batch: "b1", tag: "lam05",    arm: "coord", n: 400, k: 5, seed: 1, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "lam05",    arm: "coord", n: 400, k: 5, seed: 2, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "lam05",    arm: "coord", n: 400, k: 5, seed: 3, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "lam1",     arm: "coord", n: 400, k: 5, seed: 1, lambda: "1",    mode: "std" }
+          - { batch: "b1", tag: "lam1",     arm: "coord", n: 400, k: 5, seed: 2, lambda: "1",    mode: "std" }
+          - { batch: "b1", tag: "lam1",     arm: "coord", n: 400, k: 5, seed: 3, lambda: "1",    mode: "std" }
+          - { batch: "b1", tag: "lam2",     arm: "coord", n: 400, k: 5, seed: 1, lambda: "2",    mode: "std" }
+          - { batch: "b1", tag: "lam2",     arm: "coord", n: 400, k: 5, seed: 2, lambda: "2",    mode: "std" }
+          - { batch: "b1", tag: "lam2",     arm: "coord", n: 400, k: 5, seed: 3, lambda: "2",    mode: "std" }
+          - { batch: "b1", tag: "live05",   arm: "coord", n: 400, k: 5, seed: 1, lambda: "0.5",  mode: "live" }
+          - { batch: "b1", tag: "live05",   arm: "coord", n: 400, k: 5, seed: 2, lambda: "0.5",  mode: "live" }
+          - { batch: "b1", tag: "live05",   arm: "coord", n: 400, k: 5, seed: 3, lambda: "0.5",  mode: "live" }
+          - { batch: "b1", tag: "live0",    arm: "coord", n: 400, k: 5, seed: 1, lambda: "0",    mode: "live" }
+          - { batch: "b1", tag: "live0",    arm: "coord", n: 400, k: 5, seed: 2, lambda: "0",    mode: "live" }
+          - { batch: "b1", tag: "live0",    arm: "coord", n: 400, k: 5, seed: 3, lambda: "0",    mode: "live" }
+          - { batch: "b1", tag: "qw05",     arm: "coord", n: 400, k: 5, seed: 1, lambda: "0.5",  mode: "qw" }
+          - { batch: "b1", tag: "qw05",     arm: "coord", n: 400, k: 5, seed: 2, lambda: "0.5",  mode: "qw" }
+          - { batch: "b1", tag: "qw05",     arm: "coord", n: 400, k: 5, seed: 3, lambda: "0.5",  mode: "qw" }
+          - { batch: "b1", tag: "qw0",      arm: "coord", n: 400, k: 5, seed: 1, lambda: "0",    mode: "qw" }
+          - { batch: "b1", tag: "qw0",      arm: "coord", n: 400, k: 5, seed: 2, lambda: "0",    mode: "qw" }
+          - { batch: "b1", tag: "qw0",      arm: "coord", n: 400, k: 5, seed: 3, lambda: "0",    mode: "qw" }
+          - { batch: "b1", tag: "liveqw05", arm: "coord", n: 400, k: 5, seed: 1, lambda: "0.5",  mode: "liveqw" }
+          - { batch: "b1", tag: "liveqw05", arm: "coord", n: 400, k: 5, seed: 2, lambda: "0.5",  mode: "liveqw" }
+          - { batch: "b1", tag: "liveqw05", arm: "coord", n: 400, k: 5, seed: 3, lambda: "0.5",  mode: "liveqw" }
+          - { batch: "b1", tag: "indep",    arm: "indep", n: 400, k: 5, seed: 1, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "indep",    arm: "indep", n: 400, k: 5, seed: 2, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "indep",    arm: "indep", n: 400, k: 5, seed: 3, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "mono",     arm: "mono",  n: 400, k: 1, seed: 1, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "mono",     arm: "mono",  n: 400, k: 1, seed: 2, lambda: "0.5",  mode: "std" }
+          - { batch: "b1", tag: "mono",     arm: "mono",  n: 400, k: 1, seed: 3, lambda: "0.5",  mode: "std" }
+          # ---- b2: n=600, k=5 ----
+          - { batch: "b2", tag: "lam0",     arm: "coord", n: 600, k: 5, seed: 1, lambda: "0",    mode: "std" }
+          - { batch: "b2", tag: "lam0",     arm: "coord", n: 600, k: 5, seed: 2, lambda: "0",    mode: "std" }
+          - { batch: "b2", tag: "lam0",     arm: "coord", n: 600, k: 5, seed: 3, lambda: "0",    mode: "std" }
+          - { batch: "b2", tag: "lam025",   arm: "coord", n: 600, k: 5, seed: 1, lambda: "0.25", mode: "std" }
+          - { batch: "b2", tag: "lam025",   arm: "coord", n: 600, k: 5, seed: 2, lambda: "0.25", mode: "std" }
+          - { batch: "b2", tag: "lam025",   arm: "coord", n: 600, k: 5, seed: 3, lambda: "0.25", mode: "std" }
+          - { batch: "b2", tag: "lam05",    arm: "coord", n: 600, k: 5, seed: 1, lambda: "0.5",  mode: "std" }
+          - { batch: "b2", tag: "lam05",    arm: "coord", n: 600, k: 5, seed: 2, lambda: "0.5",  mode: "std" }
+          - { batch: "b2", tag: "lam05",    arm: "coord", n: 600, k: 5, seed: 3, lambda: "0.5",  mode: "std" }
+          - { batch: "b2", tag: "lam1",     arm: "coord", n: 600, k: 5, seed: 1, lambda: "1",    mode: "std" }
+          - { batch: "b2", tag: "lam1",     arm: "coord", n: 600, k: 5, seed: 2, lambda: "1",    mode: "std" }
+          - { batch: "b2", tag: "lam1",     arm: "coord", n: 600, k: 5, seed: 3, lambda: "1",    mode: "std" }
+          - { batch: "b2", tag: "lam2",     arm: "coord", n: 600, k: 5, seed: 1, lambda: "2",    mode: "std" }
+          - { batch: "b2", tag: "lam2",     arm: "coord", n: 600, k: 5, seed: 2, lambda: "2",    mode: "std" }
+          - { batch: "b2", tag: "lam2",     arm: "coord", n: 600, k: 5, seed: 3, lambda: "2",    mode: "std" }
+          - { batch: "b2", tag: "live05",   arm: "coord", n: 600, k: 5, seed: 1, lambda: "0.5",  mode: "live" }
+          - { batch: "b2", tag: "live05",   arm: "coord", n: 600, k: 5, seed: 2, lambda: "0.5",  mode: "live" }
+          - { batch: "b2", tag: "live05",   arm: "coord", n: 600, k: 5, seed: 3, lambda: "0.5",  mode: "live" }
+          - { batch: "b2", tag: "live0",    arm: "coord", n: 600, k: 5, seed: 1, lambda: "0",    mode: "live" }
+          - { batch: "b2", tag: "live0",    arm: "coord", n: 600, k: 5, seed: 2, lambda: "0",    mode: "live" }
+          - { batch: "b2", tag: "live0",    arm: "coord", n: 600, k: 5, seed: 3, lambda: "0",    mode: "live" }
+          - { batch: "b2", tag: "qw05",     arm: "coord", n: 600, k: 5, seed: 1, lambda: "0.5",  mode: "qw" }
+          - { batch: "b2", tag: "qw05",     arm: "coord", n: 600, k: 5, seed: 2, lambda: "0.5",  mode: "qw" }
+          - { batch: "b2", tag: "qw05",     arm: "coord", n: 600, k: 5, seed: 3, lambda: "0.5",  mode: "qw" }
+          - { batch: "b2", tag: "qw0",      arm: "coord", n: 600, k: 5, seed: 1, lambda: "0",    mode: "qw" }
+          - { batch: "b2", tag: "qw0",      arm: "coord", n: 600, k: 5, seed: 2, lambda: "0",    mode: "qw" }
+          - { batch: "b2", tag: "qw0",      arm: "coord", n: 600, k: 5, seed: 3, lambda: "0",    mode: "qw" }
+          - { batch: "b2", tag: "liveqw05", arm: "coord", n: 600, k: 5, seed: 1, lambda: "0.5",  mode: "liveqw" }
+          - { batch: "b2", tag: "liveqw05", arm: "coord", n: 600, k: 5, seed: 2, lambda: "0.5",  mode: "liveqw" }
+          - { batch: "b2", tag: "liveqw05", arm: "coord", n: 600, k: 5, seed: 3, lambda: "0.5",  mode: "liveqw" }
+          - { batch: "b2", tag: "indep",    arm: "indep", n: 600, k: 5, seed: 1, lambda: "0.5",  mode: "std" }
+          - { batch: "b2", tag: "indep",    arm: "indep", n: 600, k: 5, seed: 2, lambda: "0.5",  mode: "std" }
+          - { batch: "b2", tag: "indep",    arm: "indep", n: 600, k: 5, seed: 3, lambda: "0.5",  mode: "std" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        if: matrix.batch == inputs.batch
+        run: |
+          mkdir -p out
+          gcc -O2 -Wall -o r63bin r63/r63.c -lm 2> out/build.log; echo gcc_exit=$? >> out/build.log
+          time ./r63bin ${{ matrix.n }} ${{ matrix.k }} ${{ matrix.arm }} ${{ matrix.seed }} ${{ matrix.lambda }} ${{ matrix.mode }} 0 out/r63_${{ matrix.tag }}_n${{ matrix.n }}_k${{ matrix.k }}_s${{ matrix.seed }}.json > out/stdout.json 2> out/run.err; echo run_exit=$? >> out/run.err
+          cat out/build.log out/stdout.json out/run.err
+      - name: Upload
+        if: always() && matrix.batch == inputs.batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: r63-${{ matrix.tag }}-n${{ matrix.n }}-k${{ matrix.k }}-s${{ matrix.seed }}
+          path: out/
