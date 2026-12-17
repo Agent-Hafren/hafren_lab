@@ -1,0 +1,155 @@
+name: R6.2 coordinated block insertion
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "batch id (b1=insertion matrix, b2=polish, b3=n600 gate)"
+        required: true
+        default: "b1"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ---- b1: insertion matrix, polish=0 ----
+          - { batch: "b1", arm: "coord", n: 200, k: 4, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 4, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 4, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 8, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 8, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 200, k: 8, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "price", n: 200, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "price", n: 200, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "price", n: 200, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 200, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 200, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 200, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 4, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 4, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 4, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 8, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 8, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 200, k: 8, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 200, k: 1, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 200, k: 1, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 200, k: 1, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 6, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 6, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 6, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 10, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 10, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 300, k: 10, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "price", n: 300, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "price", n: 300, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "price", n: 300, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 300, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 300, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 300, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 6, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 6, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 6, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 10, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 10, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 300, k: 10, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 300, k: 1, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 300, k: 1, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 300, k: 1, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 4, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 4, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 4, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 8, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 8, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 8, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 10, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 10, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "coord", n: 400, k: 10, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "price", n: 400, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "price", n: 400, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "price", n: 400, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 400, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 400, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "quota", n: 400, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 4, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 4, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 4, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 5, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 5, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 5, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 8, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 8, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 8, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 10, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 10, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "indep", n: 400, k: 10, seed: 3, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 400, k: 1, seed: 1, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 400, k: 1, seed: 2, polish: 0 }
+          - { batch: "b1", arm: "mono", n: 400, k: 1, seed: 3, polish: 0 }
+          # ---- b2: polish ----
+          - { batch: "b2", arm: "coord", n: 400, k: 5, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "coord", n: 400, k: 5, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "coord", n: 400, k: 5, seed: 3, polish: 800 }
+          - { batch: "b2", arm: "price", n: 400, k: 5, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "price", n: 400, k: 5, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "price", n: 400, k: 5, seed: 3, polish: 800 }
+          - { batch: "b2", arm: "indep", n: 400, k: 5, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "indep", n: 400, k: 5, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "indep", n: 400, k: 5, seed: 3, polish: 800 }
+          - { batch: "b2", arm: "mono", n: 400, k: 1, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "mono", n: 400, k: 1, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "mono", n: 400, k: 1, seed: 3, polish: 800 }
+          - { batch: "b2", arm: "coord", n: 300, k: 5, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "coord", n: 300, k: 5, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "coord", n: 300, k: 5, seed: 3, polish: 800 }
+          - { batch: "b2", arm: "indep", n: 300, k: 5, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "indep", n: 300, k: 5, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "indep", n: 300, k: 5, seed: 3, polish: 800 }
+          - { batch: "b2", arm: "mono", n: 300, k: 1, seed: 1, polish: 800 }
+          - { batch: "b2", arm: "mono", n: 300, k: 1, seed: 2, polish: 800 }
+          - { batch: "b2", arm: "mono", n: 300, k: 1, seed: 3, polish: 800 }
+          # ---- b3: n=600 gate ----
+          - { batch: "b3", arm: "coord", n: 600, k: 5, seed: 1, polish: 0 }
+          - { batch: "b3", arm: "coord", n: 600, k: 5, seed: 2, polish: 0 }
+          - { batch: "b3", arm: "coord", n: 600, k: 10, seed: 1, polish: 0 }
+          - { batch: "b3", arm: "coord", n: 600, k: 10, seed: 2, polish: 0 }
+          - { batch: "b3", arm: "indep", n: 600, k: 5, seed: 1, polish: 0 }
+          - { batch: "b3", arm: "indep", n: 600, k: 5, seed: 2, polish: 0 }
+          - { batch: "b3", arm: "indep", n: 600, k: 10, seed: 1, polish: 0 }
+          - { batch: "b3", arm: "indep", n: 600, k: 10, seed: 2, polish: 0 }
+          - { batch: "b3", arm: "mono", n: 600, k: 1, seed: 1, polish: 0 }
+          - { batch: "b3", arm: "mono", n: 600, k: 1, seed: 2, polish: 0 }
+          - { batch: "b3", arm: "coord", n: 600, k: 5, seed: 1, polish: 400 }
+          - { batch: "b3", arm: "indep", n: 600, k: 5, seed: 1, polish: 400 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        if: matrix.batch == inputs.batch
+        run: |
+          gcc -O2 -o r62 r62/r62.c -lm
+          mkdir -p out
+          ./r62 ${{ matrix.n }} ${{ matrix.k }} ${{ matrix.arm }} ${{ matrix.seed }} 0.5 ${{ matrix.polish }} out/r62_${{ matrix.arm }}_n${{ matrix.n }}_k${{ matrix.k }}_s${{ matrix.seed }}_p${{ matrix.polish }}.json | tee out/stdout.json
+      - name: Upload
+        if: matrix.batch == inputs.batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: r62-${{ matrix.arm }}-n${{ matrix.n }}-k${{ matrix.k }}-s${{ matrix.seed }}-p${{ matrix.polish }}
+          path: out/
