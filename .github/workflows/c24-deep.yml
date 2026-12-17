@@ -1,0 +1,29 @@
+name: C24 deep check (no-three-in-line)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arm: "lay5", n: 400, seed: 1 }
+          - { arm: "lay5", n: 400, seed: 2 }
+          - { arm: "crt25", n: 400, seed: 1 }
+          - { arm: "crthyp", n: 400, seed: 1 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build miner
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: gcc -O2 -o wander_mask wander_mask.c -lm
+      - name: Deep run w=320000
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: python3 run_one.py ${{ matrix.arm }} ${{ matrix.n }} ${{ matrix.seed }} 320000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c24deep-${{ matrix.arm }}-n${{ matrix.n }}-s${{ matrix.seed }}
+          path: experiments/no-three-in-line/campaign/c24/sets/${{ matrix.arm }}_n${{ matrix.n }}_s${{ matrix.seed }}_w320000.json
