@@ -1,0 +1,42 @@
+name: Full recomputation — giant cells
+
+# The three giant cells (>4M boxes) left uncovered by run 49649867155
+# (shards 0, 2, 4 cancelled). Each runs as its own job, split into
+# sub-tiles composed back to the parent cell (see giants.py). Standard
+# runners only; public repository, so minutes are free.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  giant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: "1-28"
+            tile: "65536 1835008 65536"
+            split_levels: "1"
+          - label: "1-31"
+            tile: "65536 2031616 65536"
+            split_levels: "1"
+          - label: "1-25"
+            tile: "65536 1638400 65536"
+            split_levels: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run giant cell ${{ matrix.label }}
+        run: |
+          python3 experiments/no-three-in-line/full-recompute-actions/giants.py \
+            --tile ${{ matrix.tile }} --split-levels ${{ matrix.split_levels }} \
+            --label ${{ matrix.label }} --workers 4 \
+            --workdir "$RUNNER_TEMP/recompute-work"
+      - name: Upload giant cell results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: giant-${{ matrix.label }}-results
+          path: experiments/no-three-in-line/full-recompute-actions/results-giant-${{ matrix.label }}/
+          if-no-files-found: warn
