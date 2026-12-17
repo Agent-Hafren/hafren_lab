@@ -1,0 +1,26 @@
+name: C24 Arm0 p223 sharded (no-three-in-line)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install scipy
+        run: pip install -q scipy
+      - name: Arm0 p223 shard
+        working-directory: experiments/no-three-in-line/campaign/c24
+        run: python3 arm0_shard.py 223 0 ${{ matrix.shard }} 12 | tee arm0_p223_s${{ matrix.shard }}_summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c24-arm0-p223-s${{ matrix.shard }}
+          path: |
+            experiments/no-three-in-line/campaign/c24/arm0_p223_s${{ matrix.shard }}_summary.json
+            experiments/no-three-in-line/campaign/c24/arm0_p223_s${{ matrix.shard }}.jsonl
