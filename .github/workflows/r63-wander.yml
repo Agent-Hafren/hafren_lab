@@ -1,0 +1,79 @@
+name: R6.3 priced seed + deep wander
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "batch id (w1=n400 w=1M, w2=n600 w=320k)"
+        required: true
+        default: "w1"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ---- w1: n=400, w=1048576, modeset 0 ----
+          - { batch: "w1", tag: "coordbest", seedfile: "r63/seeds/n400_coordbest_s1.json", wseed: 1, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "coordbest", seedfile: "r63/seeds/n400_coordbest_s2.json", wseed: 2, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "coordbest", seedfile: "r63/seeds/n400_coordbest_s3.json", wseed: 3, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "lam05", seedfile: "r63/seeds/n400_lam05_s1.json", wseed: 1, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "lam05", seedfile: "r63/seeds/n400_lam05_s2.json", wseed: 2, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "lam05", seedfile: "r63/seeds/n400_lam05_s3.json", wseed: 3, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "indep", seedfile: "r63/seeds/n400_indep_s1.json", wseed: 1, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "indep", seedfile: "r63/seeds/n400_indep_s2.json", wseed: 2, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "indep", seedfile: "r63/seeds/n400_indep_s3.json", wseed: 3, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "c15best", seedfile: "r63/seeds/n400_c15best.json", wseed: 1, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "c15best", seedfile: "r63/seeds/n400_c15best.json", wseed: 2, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "c15best", seedfile: "r63/seeds/n400_c15best.json", wseed: 3, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "empty", seedfile: "r63/seeds/empty.json", wseed: 1, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "empty", seedfile: "r63/seeds/empty.json", wseed: 2, n: 400, wander: 1048576 }
+          - { batch: "w1", tag: "empty", seedfile: "r63/seeds/empty.json", wseed: 3, n: 400, wander: 1048576 }
+          # ---- w2: n=600, w=320000 ----
+          - { batch: "w2", tag: "coordbest", seedfile: "r63/seeds/n600_coordbest_s1.json", wseed: 1, n: 600, wander: 320000 }
+          - { batch: "w2", tag: "coordbest", seedfile: "r63/seeds/n600_coordbest_s1.json", wseed: 2, n: 600, wander: 320000 }
+          - { batch: "w2", tag: "indep", seedfile: "r63/seeds/n600_indep_s1.json", wseed: 1, n: 600, wander: 320000 }
+          - { batch: "w2", tag: "indep", seedfile: "r63/seeds/n600_indep_s1.json", wseed: 2, n: 600, wander: 320000 }
+          - { batch: "w2", tag: "empty", seedfile: "r63/seeds/empty.json", wseed: 1, n: 600, wander: 320000 }
+          - { batch: "w2", tag: "empty", seedfile: "r63/seeds/empty.json", wseed: 2, n: 600, wander: 320000 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run wander
+        if: matrix.batch == inputs.batch
+        run: |
+          mkdir -p out
+          gcc -O2 -Wall -o wanderbin r63/wander.c -lm 2> out/build.log; echo gcc_exit=$? >> out/build.log
+          python3 - <<'PY'
+          import json
+          d = json.load(open("${{ matrix.seedfile }}"))
+          pts = d["set"] if isinstance(d, dict) else d
+          with open("seed.txt", "w") as f:
+              f.write(f"${{ matrix.n }} ${{ matrix.wander }} ${{ matrix.wseed }} 0\n{len(pts)}\n")
+              for x, y in pts: f.write(f"{x} {y}\n")
+          PY
+          time ./wanderbin < seed.txt > out/wander_out.txt 2> out/ckpt.log; echo run_exit=$? >> out/ckpt.log
+          python3 - <<'PY'
+          import json
+          lines = open("out/wander_out.txt").read().split()
+          k = int(lines[0]); nums = list(map(int, lines[1:]))
+          pts = [[nums[i], nums[i+1]] for i in range(0, 2*k, 2)]
+          ck = {}
+          for line in open("out/ckpt.log"):
+              p = line.split()
+              if len(p) == 4 and p[0] == "CKPT": ck[int(p[1])] = int(p[2])
+          json.dump({"n": ${{ matrix.n }}, "tag": "${{ matrix.tag }}", "wseed": ${{ matrix.wseed }},
+                     "wander": ${{ matrix.wander }}, "P": k, "ratio": k/${{ matrix.n }},
+                     "ckpts": ck, "set": pts},
+                    open("out/r63w_${{ matrix.tag }}_n${{ matrix.n }}_ws${{ matrix.wseed }}.json", "w"))
+          print("P", k, "ratio", k/${{ matrix.n }})
+          PY
+          cat out/build.log; tail -5 out/ckpt.log
+      - name: Upload
+        if: always() && matrix.batch == inputs.batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: r63w-${{ matrix.tag }}-n${{ matrix.n }}-ws${{ matrix.wseed }}
+          path: out/
