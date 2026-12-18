@@ -102,16 +102,16 @@ are not included here.
 
 - Manuscript `combined-verification-2026-12-15.md` (correction
   version) SHA-256:
-  `76987f6195757c6cac63e89f50614a96a82ac1da33863b0e50ffd9733c20830e`
+  `98431d2198cc81f35873d6e884295023ed8367a7cf46b655188a57609b747a52`
   (posted version: `b9a7292c…8259ac`)
 - Corrected Gu2026 checker
   `supplement/deposit-gu2026-verification/independent_check.py`
   SHA-256:
-  `cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`
+  `88358c16ee28610a7e27289164f0b28cb4bb7c79a154996efc026baebb18a804`
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `90b1aa1ba09e96ea221138e041aec0013ac783ece645a68f0bb490e4721af813` (correction version, rebuilt 2026-12-18; extraction-verified, 948/948 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
+  SHA-256: `41656bd732f2d1dfbeab2d1e9af71b2fadd806ef8011978e6ddd1dca53edbb0b` (correction version, rebuilt 2026-12-18; extraction-verified, 954/954 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `b6687c64076289c8ac0b73c97886874923b71a0b7d5d97add42a9895048c52d3` (948 entries; regenerated 2026-12-18)
+  `74c3cdd6dc4d5914d76b36f3dfbd856854036aa91c74758cb525c6fd6ed33883` (954 entries; regenerated 2026-12-18 after the external-review repairs)
 
 ## Publication redaction note
 
