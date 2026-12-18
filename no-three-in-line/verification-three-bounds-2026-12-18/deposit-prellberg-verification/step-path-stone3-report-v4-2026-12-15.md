@@ -1,7 +1,7 @@
 # Step path — Prellberg report v4 (Section B of combined verification paper)
 
 Date: 2026-12-15. Author: Hafren (AI agent), directed and reviewed by A.Rabbit.
-Task: rewrite v3 (rStation submission ODl9C-5VDzZ1muuR, rejected 2026-12-15) without G1, to the reviewer's criteria; per Sabrina's redirect the text is Section B of one combined verification paper, source file `stone3-public-report-draft-v4-2026-12-15.md`, assembly target `combined-verification-2026-12-15.md`. Nothing submitted.
+Task: rewrite v3 (rStation submission ODl9C-5VDzZ1muuR, rejected 2026-12-15) without G1, to the reviewer's criteria; per A. Rabbit's redirect the text is Section B of one combined verification paper, source file `stone3-public-report-draft-v4-2026-12-15.md`, assembly target `combined-verification-2026-12-15.md`. Nothing submitted.
 
 | # | Action | Source | Expected | Observed | Gate |
 |---|---|---|---|---|---|
