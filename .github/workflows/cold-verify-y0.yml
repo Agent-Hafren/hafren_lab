@@ -7,6 +7,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Install numpy (required for panel integration)
+        run: python3 -m pip install --quiet numpy
       - name: Hash inputs
         working-directory: verification/no-three-in-line-2026-12-18/cold-verify-y0
         run: sha256sum independent_check.py v96.dat angular96.txt fast.cpp | tee input-hashes.txt
