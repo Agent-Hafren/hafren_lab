@@ -1,0 +1,63 @@
+name: external-review-replay
+on:
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install numpy (required for panel integration)
+        run: python3 -m pip install --quiet numpy
+      - name: Hash inputs
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: sha256sum independent_check.py v96.dat angular96.txt | tee input-hashes.txt
+      - name: Capacity (C.2.1) cold
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: |
+          set -o pipefail
+          python3 independent_check.py capacity --json > capacity.json 2> capacity.err.log
+          echo "capacity exit ok"
+      - name: Corners (C.2.2) cold
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: |
+          set -o pipefail
+          /usr/bin/time -v python3 independent_check.py corners --json > corners.json 2> corners.err.log
+          echo "corners exit ok"
+      - name: Kernel (C.2.2) cold
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: |
+          set -o pipefail
+          python3 independent_check.py kernel --json > kernel.json 2> kernel.err.log
+          echo "kernel exit ok"
+      - name: Bernstein (C.2.3) cold
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: |
+          set -o pipefail
+          python3 independent_check.py bernstein 2>&1 | tee bernstein.log
+      - name: Controls cold
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: |
+          set -o pipefail
+          python3 independent_check.py controls 2>&1 | tee controls.log
+      - name: Y0 angular spot-check (C.2.4) full replay
+        working-directory: verification/no-three-in-line-2026-12-18/external-review-replay
+        run: |
+          set -o pipefail
+          /usr/bin/time -v python3 independent_check.py y0 --grid361 2>&1 | tee y0-run.log
+      - name: Upload replay outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-review-replay-outputs
+          path: |
+            verification/no-three-in-line-2026-12-18/external-review-replay/input-hashes.txt
+            verification/no-three-in-line-2026-12-18/external-review-replay/capacity.json
+            verification/no-three-in-line-2026-12-18/external-review-replay/corners.json
+            verification/no-three-in-line-2026-12-18/external-review-replay/kernel.json
+            verification/no-three-in-line-2026-12-18/external-review-replay/bernstein_stage.json
+            verification/no-three-in-line-2026-12-18/external-review-replay/bernstein.log
+            verification/no-three-in-line-2026-12-18/external-review-replay/controls.log
+            verification/no-three-in-line-2026-12-18/external-review-replay/y0-results.json
+            verification/no-three-in-line-2026-12-18/external-review-replay/y0-run.log
+            verification/no-three-in-line-2026-12-18/external-review-replay/*.err.log
