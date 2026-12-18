@@ -1,32 +1,106 @@
 {
  "Kstar": 3.2898632684697997,
+ "Kstar_fraction": "8422049967282687/2560000000000000",
  "top": [
   [
-   3.2853352331404,
-   0.55,
-   0.55
-  ],
-  [
-   3.285588774491451,
+   3.2855956802572197,
    0.75,
    0.75
   ],
   [
-   3.2854081056996725,
-   0.75,
-   0.45
+   3.285586703506085,
+   0.5,
+   0.5
   ],
   [
-   3.2854081056996725,
-   0.45,
+   3.2855836565891874,
+   0.8,
+   0.8
+  ],
+  [
+   3.285567680339845,
+   0.75,
+   0.5
+  ],
+  [
+   3.285567680339828,
+   0.5,
    0.75
-  ],
-  [
-   3.2854471866615307,
-   0.75,
-   0.55
   ]
  ],
- "max_ratio": 0.9987007077104646,
- "n": 155
+ "max_ratio": 0.9987028068146537,
+ "max_I": 3.2855956802572197,
+ "argmax": [
+  0.75,
+  0.75
+ ],
+ "N_at_argmax": 0.9987013298814404,
+ "n": 155,
+ "point_set": "155 points (i/20,j/20), 1<=i,j<=19, largest tau(p), ties lexicographic by (x,y); original stage-D list not deposited",
+ "quadrature_error_estimate": "split-panel + GL16 spread at leading 5 (see y0-results.json); estimate, not a certified bound",
+ "negative_controls": {
+  "old_midpoint_on_S155_max_abs_diff": 0.0037507915713685946,
+  "old_midpoint_on_own_224": {
+   "n": 224,
+   "max_I": 3.295003411402242,
+   "argmax": [
+    0.9583333333333334,
+    0.9583333333333334
+   ],
+   "ratio": 1.0015624184086025
+  },
+  "tau_perturbation": "T[48][48]+1000 moves I(0.5,0.5) by +1.5416e-2 and I(0.75,0.75) by exactly 0 (locality); T[72][72]+1000 moves I(0.75,0.75) by +1.2535e-2",
+  "brute_force_max_abs_diff": 8.752734045325283e-07,
+  "rational_vs_float_maxdiff": 7.771561172376096e-16
+ },
+ "stageD_top5_comparison": [
+  {
+   "p": [
+    0.55,
+    0.55
+   ],
+   "stageD_value": 3.2853352331404,
+   "panel_value": 3.2853313471710703,
+   "diff": -3.885969329875394e-06
+  },
+  {
+   "p": [
+    0.75,
+    0.75
+   ],
+   "stageD_value": 3.285588774491451,
+   "panel_value": 3.2855956802572197,
+   "diff": 6.905765768561167e-06
+  },
+  {
+   "p": [
+    0.75,
+    0.45
+   ],
+   "stageD_value": 3.2854081056996725,
+   "panel_value": 3.2854274509399914,
+   "diff": 1.9345240318990875e-05
+  },
+  {
+   "p": [
+    0.45,
+    0.75
+   ],
+   "stageD_value": 3.2854081056996725,
+   "panel_value": 3.285427450939984,
+   "diff": 1.934524031144136e-05
+  },
+  {
+   "p": [
+    0.75,
+    0.55
+   ],
+   "stageD_value": 3.2854471866615307,
+   "panel_value": 3.2854520884237868,
+   "diff": 4.901762256093178e-06
+  }
+ ],
+ "_generated_by": "python3 independent_check.py y0 --grid361 (repair R3 integrated); full record y0-results.json",
+ "_superseded": "c3b-stageD_superseded_2026-12-15.json (rejected deposit's stage-D record; point list and chart code not deposited, unrecoverable; its 3.285589 carried ~1e-5 quadrature error)",
+ "tier": "floating-point point estimates, corroboration only; no certified error bound"
 }

@@ -1,0 +1,67 @@
+Gu2026 capacity checker -- REPAIR R1 (manuscript section C.2.1)
+Definition: (principal-coordinate chord integral of rho over the
+unit square)/q, rho=h/U on open cells, 0 on boundaries/outside;
+maximum over intercepts at critical knots qy-rx; axis by strips.
+
+== Inputs ==
+symmetric h: True   symmetric T: True
+height sum = 1445069063  [MATCH vs manuscript 1445069063]
+max height = 795012  [MATCH]
+h[90][90] = 28  [MATCH]
+every clock triangle nonconstant: True
+max cell-time spread = 149833 at cell (0, 44) [MATCH; <= 150000: True]
+strip-90 sum = 14513974  [MATCH]
+
+== Coefficient norm and accumulator (Appendix A.5) ==
+max |C|_1 over thresholds = 103688156 at threshold time 2078470 [MATCH; < 300000000: True]
+accumulator bound = 7730941132800000000 + 1163687804616400896 = 8894628937416400896 [MATCH; < 2^63=9223372036854775808: True]
+
+== Line capacities (exact maxima over knots) ==
+height 1: max = 2398399/1200000 = 1.998665833333... [MATCH vs manuscript 2398399/1200000; < 8/5: False; < 2: True]
+  axis: max strip = 2398399/1200000 (row 29, col 29; row/col equal by symmetry: True)
+  r=-1: max = 19187179/9600000 at l = 45
+  r=+1: max = 2048653/1920000 at l = -18
+height 2: max = 9179173/6400000 = 1.434245781250... [MATCH vs manuscript 9179173/6400000; < 8/5: True; < 2: True]
+  r=-1: max = 9179173/6400000 at l = 58
+  r=+1: max = 872159/1200000 at l = 3
+height 3: max = 59736211/57600000 = 1.037086996527... [MATCH vs manuscript 59736211/57600000; < 8/5: True; < 2: True]
+  r=-2: max = 59736211/57600000 at l = 108
+  r=-1: max = 24792109/28800000 at l = 81
+  r=+1: max = 15631063/28800000 at l = 24
+  r=+2: max = 4177199/9600000 at l = -17
+height 4: max = 4276467/6400000 = 0.668197968750... [MATCH vs manuscript 4276467/6400000; < 8/5: True; < 2: True]
+  r=-3: max = 4276467/6400000 at l = 147
+  r=-1: max = 8056527/12800000 at l = 89
+  r=+1: max = 138721/320000 at l = 49
+  r=+3: max = 8925161/28800000 at l = -24
+tail (q>=5): max_rho/5 = 198753/125000 = 1.590024000000 [MATCH; < 8/5: True]
+
+== Height-1 lines through P ==
+  diagonal r=+1, l=-1: height sum = 9448805, value = 1889761/1920000
+  diagonal r=+1, l=0: height sum = 9470731, value = 9470731/9600000
+  diagonal r=+1, l=1: height sum = 9448805, value = 1889761/1920000
+  diagonal r=-1, l=181: height sum = 1926086, value = 963043/4800000
+  diagonal r=-1, l=182: height sum = 1936298, value = 968149/4800000
+diagonal max height sum = 9470731 [MATCH vs manuscript 9470731]
+strip-90 value = 7256987/4800000 = 1.511872291666...
+height-1-through-P max = 7256987/4800000 (< 8/5: True)
+
+== A_l margins (PROOF Section 4) ==
+P-contribution bound (12/5)(20/6144) = 1/128
+height-1 margin 2 - lambda*h1max = 159924916873/120000000000000 = 0.001332707640...
+height>=2 margin 2 - lambda*(8/5) - (12/5)(20/6144) = 98046583/250000000 = 0.392186332000
+binding margin = 159924916873/120000000000000 = 0.001332707640... (> eps=1/1000000000: True)
+A_l <= 2 - eps for eps=10^-9 (large n): True
+
+== Exact arithmetic (C.2.1) ==
+mass eq.(1) = 2312118711540664051/1474560000000000000 = 1.568005853638... [eq claim: True; > 1.5680058536: True]
+raw mass = 1445069063/921600000 = 1.568000285373...
+Als2026 scaled = 963379857023021/614400000000000 = 1.568001069373...
+K* = 8422049967282687/2560000000000000 [first row is max: True]
+eq.(3) = 28073540878267091143835283146341/28073541343385664000000000000000 [match: True; < 1-10^-8: True]
+Machin pi lower bound > 314159265/10^8: True
+1.00000073 < lambda* < 1.00000074: True
+scaling-alone upper endpoint = 24084502205851777/15360000000000000 = 1.568001445693...
+L = 1759/1000000 (PROOF eq.(5)); 6A/pi^2 < L^2: True
+pass margin 6L^2/25 = 9282243/12500000000000
+lambda^2 * 998448/10^6 < 1: True

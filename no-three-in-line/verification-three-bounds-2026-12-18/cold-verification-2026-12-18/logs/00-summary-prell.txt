@@ -1,0 +1,29 @@
+=== prell-independent ===
+CMD: python3 independent_check.py baseline cold_independent_check_results.json
+EXIT 0 WALL 2s LOG prell-independent.log
+    "pi2A2_lt_12K": true,
+    "bound_value_float": 1.5640021511318212,
+    "bound_value_pi_lo": 1.564002151087119,
+    "exceeds_1.56400215": true,
+    "exact_3Kc2_lt_pi2M2": true,
+    "exact_cA_lt_2M": true,
+    "v1_value_float": 1.5601013769323708,
+    "two_over_A": 1.0031095229095375,
+    "pi_over_sqrt3K": 1.002501573063747
+  }
+=== prell-jspot ===
+CMD: python3 j_spotcheck.py baseline cold_j_spotcheck_results.json
+EXIT 0 WALL 141s LOG prell-jspot.log
+        "J": 3.2695724817715366,
+        "x": 0.7875,
+        "y": 0.7375
+      }
+    ],
+    "all_below_K": true,
+    "control_rescale_1.05_J": 3.6088819697650982,
+    "control_exceeds_K": true,
+    "worst_point_fine_J": 3.269486481695435
+  }
+=== prell-angular-build ===
+CMD: bash -c cp baseline/h.in baseline/t.in . && c++ -O3 -std=c++17 angular.cpp -o angular
+EXIT 0 WALL 23s LOG prell-angular-build.log

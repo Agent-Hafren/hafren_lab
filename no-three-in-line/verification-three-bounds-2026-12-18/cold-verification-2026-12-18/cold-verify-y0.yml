@@ -1,0 +1,46 @@
+name: cold-verify-y0
+on:
+  workflow_dispatch:
+jobs:
+  y0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install numpy (required for panel integration)
+        run: python3 -m pip install --quiet numpy
+      - name: Hash inputs
+        working-directory: verification/no-three-in-line-2026-12-18/cold-verify-y0
+        run: sha256sum independent_check.py v96.dat angular96.txt fast.cpp | tee input-hashes.txt
+      - name: Run y0 stage cold
+        working-directory: verification/no-three-in-line-2026-12-18/cold-verify-y0
+        run: |
+          set -o pipefail
+          /usr/bin/time -v python3 independent_check.py y0 --grid361 2>&1 | tee y0-run.log
+      - name: Upload y0 results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y0-results
+          path: |
+            verification/no-three-in-line-2026-12-18/cold-verify-y0/y0-results.json
+            verification/no-three-in-line-2026-12-18/cold-verify-y0/y0-run.log
+            verification/no-three-in-line-2026-12-18/cold-verify-y0/input-hashes.txt
+  fast-spot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build fast.cpp and run D16 level
+        working-directory: verification/no-three-in-line-2026-12-18/cold-verify-y0
+        run: |
+          set -o pipefail
+          g++ --version | head -1
+          g++ -std=c++17 -O3 -pthread fast.cpp -o fast
+          /usr/bin/time -v ./fast v96.dat 4 16 2560 16 2>&1 | tee fast-d16.log
+      - name: Upload fast spot results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-d16
+          path: verification/no-three-in-line-2026-12-18/cold-verify-y0/fast-d16.log

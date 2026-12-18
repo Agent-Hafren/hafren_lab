@@ -1,0 +1,32 @@
+{
+ "title": "REPAIR R2 negative controls",
+ "generated_by": "python3 independent_check.py bernstein-selftest",
+ "controls": [
+  {
+   "control": "NC1 perturb ineq2 j=23 constant term by -(min+1e-6)",
+   "behaved_as_required": true,
+   "detail": "delta=2400311734720670222466013574064217804927/523518505200000000000000000000000000000000; perturbed min_coeff=-1/1000000 (expected -1/1000000); checker reports failure: True"
+  },
+  {
+   "control": "NC2 perturb 4/5-b at tightest interval j=14",
+   "behaved_as_required": true,
+   "detail": "tightest min=29/800 at j=14; perturbed min=-1/1000000; checker reports failure"
+  },
+  {
+   "control": "NC3 old nested-list input shape",
+   "behaved_as_required": true,
+   "detail": "old S_poly on old poly_shift output: TypeError: can't multiply sequence by non-int of type 'list'; new S_poly accepts the same nested lists exactly and agrees with direct construction: True"
+  },
+  {
+   "control": "NC4 malformed inputs rejected loudly",
+   "behaved_as_required": true,
+   "detail": "doubly nested: TypeError: S_poly f[0]: coefficient 0 is a nested sequence ([Fraction(1, 1)]); a polynomial must be a flat sequence of Fractions. (A list of polynomials is a coefficient list -- pass it to S_poly/Jplus_poly, not as a single polynomial.); float coefficient: TypeError: S_poly f[0][0]: expected an exact Fraction/int scalar, got float (0.5); floats and sequences are not accepted in certificates; float polynomial: TypeError: bernstein_coeffs p[0]: expected an exact Fraction/int scalar, got float (0.5); floats and sequences are not accepted in certificates; eta<1: ValueError: Jplus_poly: eta must be >= 1, got 1/2"
+  },
+  {
+   "control": "NC5 exact sampling vs Bernstein certificates",
+   "behaved_as_required": true,
+   "detail": "sampling_ok=True; sampled max ratio1=0.926251 at t=1; ratio2 bracket max hi=0.989549 at t=239/240"
+  }
+ ],
+ "all_behaved_as_required": true
+}

@@ -43,3 +43,5 @@ Worst rejected pivots reproduced exactly at every level (D16: 9751921105425705 a
 ## Section C readiness (combined manuscript)
 
 Gu2026's angular certificate now stands at fresh-replay tier, so a Section C on Gu2026 can state the strongest form: line capacities and arithmetic recomputed exactly by Hafren's own code; angular certificate re-executed fresh over the full 5,380,940-triangle cover with byte-identical transcript; sweep analysis re-derived with no incorrect estimate found. No tier caveat is needed for the angular certificate. Whether Gu2026 folds into the combined paper as a third section remains A. Rabbit's choice; the manuscript itself was not edited by this stone.
+
+**Correction note (2026-12-18).** The margin figures in the table above and in the preceding paragraph ($1.46\times10^{-9}$ at $D=16$) are *relative* margins. The absolute margin at $D=16$ is $4.8126\times10^{-9}$ below the acceptance threshold $10^6/303964=3.2898632732823624\ldots$ (relative margin $1.4628\times10^{-9}$); see manuscript §C.2.4 as corrected (C2). No replay value changes.

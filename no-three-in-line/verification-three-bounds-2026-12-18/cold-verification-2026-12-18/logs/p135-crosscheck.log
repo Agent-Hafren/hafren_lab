@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "seed": 80020,
+  "random_points": 500,
+  "quarter_grid_points_screened": 3321,
+  "worst_grid_points_checked": 32,
+  "corners_checked": 4,
+  "screening_angles": 1440,
+  "check_angles": 65536,
+  "min_distance_to_interval_endpoint": 0.0,
+  "worst_grid_point": [
+    "19/80",
+    "23/80"
+  ],
+  "worst_grid_float_K": 0.991877186735687,
+  "worst_grid_K_interval": [
+    "991646793/1000000000",
+    "992107659/1000000000"
+  ],
+  "wall_seconds": 82.424
+}

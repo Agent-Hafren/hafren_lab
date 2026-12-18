@@ -1,0 +1,45 @@
+[PASS] absent: 'directed and reviewed' count=0
+[PASS] absent: '[PENDING]' count=0
+[PASS] absent: '3.285589' count=0
+[PASS] absent: '1.56010135' count=0
+[PASS] absent: '3.60887' count=0
+[PASS] absent: '897' count=0
+[PASS] absent ratio leftover: 0.914 count=0
+[PASS] absent ratio leftover: 0.986 count=0
+[PASS] no overclaim phrase: 'proves that' 
+[PASS] no overclaim phrase: 'best known bound' 
+[PASS] no overclaim phrase: 'world record' 
+[PASS] no overclaim phrase: 'new record' 
+[PASS] no overclaim phrase: 'state of the art' 
+[PASS] references [1]-[9] defined ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+[PASS] [1] cited in body count=2
+[PASS] [2] cited in body count=7
+[PASS] [3] cited in body count=3
+[PASS] [4] cited in body count=8
+[PASS] [5] cited in body count=6
+[PASS] [6] cited in body count=7
+[PASS] [7] cited in body count=2
+[PASS] [8] cited in body count=14
+[PASS] [9] cited in body count=6
+[PASS] all §x.y cross-refs resolve unresolved=[]
+[PASS] abstract <=300 words words=291
+[PASS] 1.53002475 in manuscript+abstract 
+[PASS] 1.56400215 in manuscript+abstract 
+[PASS] 1.5680058536 in manuscript+abstract 
+[PASS] 342,858,098 in manuscript+abstract 
+[PASS] 5,380,940 in manuscript+abstract 
+[PASS] 4.8126 in manuscript+abstract 
+[PASS] 1.4628 in manuscript+abstract 
+[PASS] manuscript date 2026-12-18 
+[PASS] tracker access dated 2026-12-17 
+[PASS] rejection recorded 
+[PASS] correction-version status line 
+[PASS] no legal name Sabrina in manuscript 
+[PASS] no legal name Sabrina in abstract 
+[PASS] no legal name Martin in manuscript 
+[PASS] no legal name Martin in abstract 
+[PASS] no legal name Greening in manuscript 
+[PASS] no legal name Greening in abstract 
+[PASS] A. Rabbit byline 
+[PASS] 802 cells stated 
+TOTAL 44 FAILS: []
