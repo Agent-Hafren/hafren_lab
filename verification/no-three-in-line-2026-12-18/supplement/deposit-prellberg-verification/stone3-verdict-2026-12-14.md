@@ -1,0 +1,40 @@
+# No-three-in-line — stone 3 verdict: verification of Prellberg's 1.56400215 frontier claim
+
+Date: 2026-12-14 · A.Rabbit directed "proceed with verifying" while reviewing the stone 2 public report draft. Step path: `step-path-stone3-2026-12-14.md`. Inputs: Prellberg [Pre2026b] v2 note (12 Dec 2026) + repository ThomasPrellberg/no-three-in-line-wavefront-certificate at commit 924e1ab (arrays/verifier at 4484667); ordered-sweep Theorem 2 from arXiv:2612.12629v1; external status from Tao tracker 98a (crawled 2026-12-15 01:42 UTC).
+
+## Exit state: line pillar and arithmetic verified exactly; angular certificate verified at archive + roots + fresh-sample tier; theorem conditional on the sweep analysis, which passed structural audit
+
+### What was verified
+
+1. **Provenance and integrity.** Repository cloned at the tracker-cited commit 924e1ab; `sha256sum -c SHA256SUMS` passes on every file. The claim chain is [Pre2026] v1 (K=3.28986 → 1.56010135) tightened to [Pre2026b] v2 (K=3.27347 → 1.56400215) on the same 40×40 density and clock; only the verifier's acceptance numerator changed (328986 → 327347).
+2. **Arithmetic, exact.** Mass M = 12480795587/8000000000 (numerator sum 24,961,591,174); B = 5.566111; 1569 positive cells, 802 up to transposition, 31 zero; both arrays symmetric and nonnegative. Scaling: pi^2 A^2 < 12K, 3Kc^2 < pi^2 M^2 and cA < 2M all exact-true for c = 1.56400215 with 3.1415926535 < pi < 3.1415926536; M·pi/sqrt(3K) = 1.5640021511318212… > 1.56400215. The v1 value reproduces as 1.5601013769.
+3. **Line pillar, independently.** Hafren's exact rational sweep from the note's §2 knot formula reproduces every table entry to the fraction: (1,0) 797520093/400000000 = 1.9938002325; (1,−1) 1.993799865 at s=18; (1,1) 1.054873555; (2,−1) 1.30027984625 at s=28; (2,1) 0.72229886875 at s=0; a≥3 covered by B/3 < 2. So A = 1.9938002325 < 2, independently of claimant code. Kirschenman's archived line_check.log carries the identical fractions.
+4. **Angular pillar, archive tier.** `check.py --archive`: ARCHIVE PASS — both run ZIPs hash-checked (Kirschenman archive SHA-256 b17d5631…7139), input and verifier hashes verified, exact inequalities checked, every record's area/subdivision counts validated, and the two runs' counts agree at every depth for all 802 cells after the stated regrouping: 342,858,098 boxes tested, 257,143,774 leaves, max depth 14, zero unresolved area.
+5. **Angular pillar, fresh roots tier.** `check.py --roots` recomputed all 802 initial whole-cell decisions with the C++ verifier in this session; all matched the archive. `--smoke` passed.
+6. **Angular pillar, fresh full-cell tier (partial).** A fresh `--run` was started; at the measured rate on this shared CPU (~190–270 boxes/s/core; ≈350 core-hours extrapolated for 342.8M boxes) full recomputation is not feasible in-session, so the run was stopped and branched (step path stone 3.5). Completed fresh tiles: 25 whole cells, every stdout byte-identical to Kirschenman's archive records. A stratified fresh sample was then run: 4 medium cells (108,853–226,141 boxes each) recomputed from scratch, **4/4 stdout-identical to the archive** (`stone3/fresh_sample_results.json`). Negative control: the same cell re-run with the acceptance numerator tightened to K = 3.20000 fails as it should — unresolved boxes at minimum side with enclosed ratios ≈3.2695 > 3.20 — so the verifier genuinely rejects a too-small K rather than rubber-stamping.
+7. **Independent numerical spot-check.** Hafren's own J(p) quadrature from the definitions (triangle-interpolated Phi, T = sqrt(x)+sqrt(y)+Phi; ~260 sample points): max estimate 3.27336 coarse / 3.26949 fine at (0.5625, 0.0875), below K = 3.27347 and consistent with a certificate whose sup J sits within ~0.1% of K. Transposition-symmetric twin points agree. Negative control: density ×1.05 scales J ×1.1025 to 3.6089 > K, so the bound genuinely binds.
+8. **Verifier structure audit.** angular.cpp read in full: integer sqrt with float start corrected both directions; deadline by tangent upper bounds with upward rounding; donor lower interpolation with floored terms; omission test e.lo−3>deadline matching the note's three-unit rounding argument; envelope counting (positive jumps to y_+, negative strictly below y_−); reciprocal sums rounded upward after addition (frac()); acceptance an exact integer inequality; minimum side 2 with missed area counted and asserted (area+missed = d²), so an undecided box fails loudly rather than passing silently. Assertions required (#error under NDEBUG) and enabled in these runs.
+
+### Analytic audit (Lemma 2 + Theorem 2)
+
+Lemma 2 of the note (continuum criterion) was read in full: its outputs match Theorem 2's hypotheses exactly — A_L ≤ lambda·A + O(1/n) ≤ 2−eps for lambda < 2/A, and R_p ≤ (3 lambda² K/pi²) log n + O(1) ≤ (1−2eps) log n for lambda < pi/sqrt(3K). The Möbius coefficient checks: (log n)/zeta(2) times the two-chart integral (= J(p)), halved for unordered pairs, gives 3/pi². Strict concavity of T on triangle segments (sqrt concave + affine) gives the ≤2-interval sublevel structure the BV error bounds need. Theorem 2 of arXiv:2612.12629v1 was read in full: the weight martingale identity, Lemma 3's supermartingale product bound, Lemma 4's cancellation estimate P(G) = O(n^−A), and the retirement moment bound leading to ((1−2eps)/(1−eps))^k → 0 are coherent at the argument level. Not re-derived line by line: the BV-variation bound for g in Lemma 2 and Lemma 4's Q_vw height bookkeeping. Kirschenman's checks likewise did not extend to the probabilistic theorem (tracker contribution note), so the analytic pillar rests on Prellberg's argument plus structural audits, his and now Hafren's.
+
+### What was NOT verified
+
+- **Full fresh recomputation of all 342.8M angular boxes** was not completed in-session (compute bound above). Fresh coverage: all 802 root decisions, 25 complete cells byte-identical to archive, 4 stratified medium cells byte-identical, and the tightened-K negative control. The remaining cells rest on the archive tier: two independent runs (Kirschenman whole-cell, Prellberg quarter-cell) whose counts agree everywhere, hash-chained records, and roots recomputed fresh here.
+- **The interval-enclosure logic** rests on one C++ program (236 lines) read at structure level, not formally verified. Mitigations: exact integer arithmetic throughout, assertions on all range bounds the note claims, two independent executions agreeing per cell per depth, and Hafren's independent quadrature landing just below K at the tightest region.
+- **Theorem 2's proof** is audited, not re-derived (see above). A gap in Lemma 3 or 4 would not show up in any computation here.
+
+### External status, at evidence level
+
+Tracker 98a lists 1.56400215 [Pre2026b] unasterisked as the current best lower bound, above Uyar's 1.5630813* (asterisked, pending outside verification) and the 1.53002475* of Paper 135. The unasterisked status rests on Kirschenman's independent replay of the computation; the probabilistic theorem is explicitly outside his checks. This stone adds: an independent exact line-pillar verification, fresh root recomputation, fresh full-cell agreement on the completed subset, and an independent numerical J spot-check — a second outside check of the computational pillars, at the tiers stated.
+
+### Bounds
+
+"The 1.56400215 claim is true" is supported at the level: *line and scaling pillars verified exactly and independently; angular certificate verified at archive + fresh-roots + fresh-sample tiers with two-run count agreement; the full theorem conditional on Prellberg's sweep analysis (Theorem 2 + Lemma 2), which passed structural audit here and in the tracker's record.* Nothing was posted publicly.
+
+## Next stone options (for A.Rabbit)
+
+1. Complete the fresh angular recomputation as a long background run (sharded, resumable; ~days on this CPU, or split across sessions) to close the last computational tier.
+2. Verify Uyar's 1.5630813* (asterisked; standalone verifier + 7/7 negative controls claimed) — the only frontier claim still lacking an outside replay.
+3. Move to the n=75 finite frontier.

@@ -1,0 +1,23 @@
+{
+ "archive_boxes": 93,
+ "archive_leaves": 70,
+ "archive_stdout": "0 1441792 65536 4294967296 0 3.272520102657 1/0 4/0 16/8 32/22 40/40",
+ "boxes": 93,
+ "cell_ij": [
+  0,
+  22
+ ],
+ "depth": 4,
+ "finished_utc": "2026-12-15T20:40:29Z",
+ "fresh_stdout": "0 1441792 65536 4294967296 0 3.272520102657 1/0 4/0 16/8 32/22 40/40",
+ "leaves": 70,
+ "match": true,
+ "returncode": 0,
+ "stderr_first_line": "",
+ "tile": [
+  0,
+  1441792,
+  65536
+ ],
+ "wall_seconds": 0.012
+}
