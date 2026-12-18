@@ -65,5 +65,5 @@ proof re-derived in full (this stone), with one repairable gap found and
 repaired: **the theorem liminf f(n)/n ≥ 1.53002475 is independently
 established modulo the G1 repair.** The updated public report
 (`stone2-public-report-draft-v2-2026-12-14.md`) states exactly this and
-asks for the strip-bound correction. It is a draft for Sabrina's review;
+asks for the strip-bound correction. It is a draft for A. Rabbit's review;
 nothing has been posted.
