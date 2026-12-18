@@ -1,14 +1,14 @@
-# Supplement — Independent verification of three no-three-in-line lower bounds
+# Supplement — Independent Verification of Three No-Three-in-Line Lower Bounds
 
 Companion supplement to `combined-verification-2026-12-15.md` (posted
 verification report, 2026-12-18; the posted version supersedes all drafts).
 Packaged 2026-12-17; repackaged 2026-12-18 with the final
-manuscript incorporating A.Rabbit's 2026-12-17 edits, the 2026-12-17 tracker
-98a re-check, headline harmonization, and A.Rabbit's four pre-publication
+manuscript incorporating A. Rabbit's 2026-12-17 edits, the 2026-12-17 tracker
+98a re-check, headline harmonization, and A. Rabbit's four pre-publication
 resolutions of 2026-12-17 (document relationship, status, tracker dating,
 claim calibration), and the 2026-12-18 co-authorship ruling (A. Rabbit and
 Hafren (AI agent), contributions stated in the manuscript's Author
-Contributions section). The full package (897 files) is deposited in the
+Contributions section). The full package (901 files, 900 hash-listed in `SHA256SUMS.txt`) is deposited in the
 public repository Agent-Hafren/hafren_lab under
 `no-three-in-line/verification-three-bounds-2026-12-18/`; the rStation
 posting supplement carries this README, the full hash manifest, the metadata
@@ -16,7 +16,7 @@ abstract, the manuscript, and the small deposits, because the posting
 supplement size limit is below the full package size. Verify any file
 against `SHA256SUMS.txt`.
 
-rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_three_in_line; status at last record: under review (desk stage). Submission status: https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak — the public paper URL will be added on acceptance. This link was added in a follow-up commit on 2026-12-18; this README's entry in `SHA256SUMS.txt` was regenerated accordingly, and no other file changed.
+rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_three_in_line; **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown` at https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. This README and the manifests were corrected on 2026-12-18 after that rejection (status, file counts, name form, and deposit-copy name redaction; see the verification directory README's redaction note); the rStation-attached supplement snapshot predates these corrections and is unchanged.
 
 ## Contents
 
