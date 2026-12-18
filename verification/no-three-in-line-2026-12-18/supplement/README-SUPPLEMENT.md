@@ -16,6 +16,8 @@ abstract, the manuscript, and the small deposits, because the posting
 supplement size limit is below the full package size. Verify any file
 against `SHA256SUMS.txt`.
 
+rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_three_in_line; status at last record: under review (desk stage). Submission status: https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak — the public paper URL will be added on acceptance. This link was added in a follow-up commit on 2026-12-18; this README's entry in `SHA256SUMS.txt` was regenerated accordingly, and no other file changed.
+
 ## Contents
 
 - `combined-verification-2026-12-15.md` — the manuscript, identical to the
