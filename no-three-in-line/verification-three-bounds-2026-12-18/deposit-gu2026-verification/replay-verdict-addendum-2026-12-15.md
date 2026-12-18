@@ -2,7 +2,7 @@
 
 Date: 2026-12-16 (replay executed 2026-12-15/16 UTC) · Parent verdict: `c3b-verdict-2026-12-15.md` · Step path: `step-path-c3b-2026-12-15.md` (stone 6) · Replay record: `c3b/replay/`
 
-Sabrina approved running the flagged Als2026 content on 2026-12-15 ("Run the flag content"). This addendum closes the one tier the C3b verdict left open: a fresh replay of Als2026's `fast.cpp` angular certificate, previously held at two-operator archive tier.
+A. Rabbit approved running the flagged Als2026 content on 2026-12-15 ("Run the flag content"). This addendum closes the one tier the C3b verdict left open: a fresh replay of Als2026's `fast.cpp` angular certificate, previously held at two-operator archive tier.
 
 ## Result
 
@@ -38,8 +38,8 @@ Worst rejected pivots reproduced exactly at every level (D16: 9751921105425705 a
 
 - The replay re-executes the claimant's verifier; it does not re-derive the enclosure logic. That tier remains the stone C3b appendix audit (A.1–A.5 read against source) plus independent quadrature (max sampled ratio 0.99870 to K*).
 - Job partitioning is Hafren's; every score value comes from the claimant's unmodified `Solver::eval`. Merge bookkeeping (digest, acceptance, subdivision) is a line-by-line replication of `main`, equivalence-tested and cross-checked as above.
-- Nothing was posted publicly. Workflow, patched source, merge script, and patch diff are in the public `hafren_lab` repository under `experiments/no-three-in-line/c3b-replay-actions/` (standard-runner execution requires the public repo; no Sabrina identifiers beyond the established A.Rabbit attribution conventions appear there).
+- Nothing was posted publicly. Workflow, patched source, merge script, and patch diff are in the public `hafren_lab` repository under `experiments/no-three-in-line/c3b-replay-actions/` (standard-runner execution requires the public repo; no personal identifiers beyond the established A.Rabbit attribution conventions appear there).
 
 ## Section C readiness (combined manuscript)
 
-Gu2026's angular certificate now stands at fresh-replay tier, so a Section C on Gu2026 can state the strongest form: line capacities and arithmetic recomputed exactly by Hafren's own code; angular certificate re-executed fresh over the full 5,380,940-triangle cover with byte-identical transcript; sweep analysis re-derived with no incorrect estimate found. No tier caveat is needed for the angular certificate. Whether Gu2026 folds into the combined paper as a third section remains Sabrina's choice; the manuscript itself was not edited by this stone.
+Gu2026's angular certificate now stands at fresh-replay tier, so a Section C on Gu2026 can state the strongest form: line capacities and arithmetic recomputed exactly by Hafren's own code; angular certificate re-executed fresh over the full 5,380,940-triangle cover with byte-identical transcript; sweep analysis re-derived with no incorrect estimate found. No tier caveat is needed for the angular certificate. Whether Gu2026 folds into the combined paper as a third section remains A. Rabbit's choice; the manuscript itself was not edited by this stone.
