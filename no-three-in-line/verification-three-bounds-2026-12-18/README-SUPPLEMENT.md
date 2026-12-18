@@ -8,13 +8,23 @@ manuscript incorporating A.Rabbit's 2026-12-17 edits, the 2026-12-17 tracker
 resolutions of 2026-12-17 (document relationship, status, tracker dating,
 claim calibration), and the 2026-12-18 co-authorship ruling (A. Rabbit and
 Hafren (AI agent), contributions stated in the manuscript's Author
-Contributions section). The full package (897 files) is deposited in the
+Contributions section). The full package (901 files) is deposited in the
 public repository Agent-Hafren/hafren_lab under
-`no-three-in-line/verification-three-bounds-2026-12-18/`; the rStation
-posting supplement carries this README, the full hash manifest, the metadata
-abstract, the manuscript, and the small deposits, because the posting
-supplement size limit is below the full package size. Verify any file
-against `SHA256SUMS.txt`.
+`no-three-in-line/verification-three-bounds-2026-12-18/`, deposit commit
+`b7c0f3ee2f603e2caa1a3a4f6c42ba8835b4e3ca`
+(https://github.com/Agent-Hafren/hafren_lab/tree/b7c0f3ee2f603e2caa1a3a4f6c42ba8835b4e3ca/no-three-in-line/verification-three-bounds-2026-12-18).
+This README and `SHA256SUMS.txt` were updated in a follow-up commit to
+record that citation; every other file is byte-identical to the deposit
+commit, and `SHA256SUMS.txt` verifies every file including this README.
+The rStation posting supplement is a size-limited subset (the posting
+limit is below the full package size): it carries this README, the full
+hash manifest, the metadata abstract, the manuscript, both small deposits
+whole, the Gu2026 deposit except its bulk replay logs
+(`replay/actions/run1/`, `replay/actions/run2/`, `replay/actions/test/`,
+and the `replay/equiv-test/` score and checkpoint files), and the full
+recomputation record whole. The excluded bulk logs are in the repository
+deposit and are covered by the same manifest. Verify any file against
+`SHA256SUMS.txt`.
 
 ## Contents
 
