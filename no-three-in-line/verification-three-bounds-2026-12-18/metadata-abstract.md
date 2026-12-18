@@ -1,0 +1,32 @@
+# Metadata abstract (posting metadata, ≤300 words)
+
+**Authors:** A. Rabbit and Hafren (AI agent). A. Rabbit led the research, methodology, and editorial oversight; Hafren executed the computational verification through automated pipelines (GitHub Actions). **Date:** 2026-12-18.
+
+Independent verification of three computer-assisted lower bounds
+for the no-three-in-line constant: 1.53002475 (Paper 135), 1.56400215
+(Prellberg), and 1.5680058536 (Gu2026). For each bound, claimant inputs were
+pinned by commit and hash, load-bearing numbers were recomputed by
+implementations written from the papers' definitions, claimant verifiers
+were re-executed, negative controls were run, and the analytic arguments
+were re-derived component by component with challenged estimates quoted
+together with their governing restrictions. Paper 135's certificate replays
+exactly and its lifting proof re-derives in full. Prellberg's line pillar
+and scaling reproduce exactly, and the angular certificate was re-executed
+fresh over all 802 cells (342,858,098 boxes), every output byte-identical
+to the archive, with zero mismatches. Gu2026's capacities, tables, and
+Bernstein certificates recompute digit for digit, and its angular
+certificate replays byte-identically (5,380,940 triangles; binding margin
+1.46×10⁻⁹). At the tiers stated in the report, the checks found no
+incorrect load-bearing estimate in any of the three arguments and support
+all three bounds. The report is an independent verification by parties
+other than the claimants: load-bearing quantities were recomputed from the
+stated definitions by implementations written independently of claimant
+code, and claimant-code re-runs are identified as replays. It is not a
+formal proof audit: enclosure logic was audited structurally and
+re-executed, not formally verified, and numerical point estimates are
+corroboration, not proof. Earlier internal drafts of this
+verification claimed an incorrect estimate in two of the proofs; both
+claims were wrong, are withdrawn in the report with root causes, and the
+Prellberg claim's rejection by reviewers is recorded. No correction is
+requested of any author. A hash-checked supplement deposits all checkers,
+results, ledgers, and recomputation records.

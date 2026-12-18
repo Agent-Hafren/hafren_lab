@@ -1,0 +1,72 @@
+# Supplement — Independent verification of three no-three-in-line lower bounds
+
+Companion supplement to `combined-verification-2026-12-15.md` (posted
+verification report, 2026-12-18; the posted version supersedes all drafts).
+Packaged 2026-12-17; repackaged 2026-12-18 with the final
+manuscript incorporating A.Rabbit's 2026-12-17 edits, the 2026-12-17 tracker
+98a re-check, headline harmonization, and A.Rabbit's four pre-publication
+resolutions of 2026-12-17 (document relationship, status, tracker dating,
+claim calibration), and the 2026-12-18 co-authorship ruling (A. Rabbit and
+Hafren (AI agent), contributions stated in the manuscript's Author
+Contributions section). The full package (897 files) is deposited in the
+public repository Agent-Hafren/hafren_lab under
+`no-three-in-line/verification-three-bounds-2026-12-18/`; the rStation
+posting supplement carries this README, the full hash manifest, the metadata
+abstract, the manuscript, and the small deposits, because the posting
+supplement size limit is below the full package size. Verify any file
+against `SHA256SUMS.txt`.
+
+## Contents
+
+- `combined-verification-2026-12-15.md` — the manuscript, identical to the
+  lab copy at packaging time.
+- `metadata-abstract.md` — posting metadata abstract (≤300 words), distinct
+  from the manuscript summary.
+- `deposit-paper135-verification/` — Paper 135 (1.53002475) checkers, results,
+  re-derivation ledger and re-audit, step-path logs, verdict records.
+  Includes its own `SHA256SUMS.txt` (verified clean at packaging).
+- `deposit-prellberg-verification/` — Prellberg (1.56400215) checkers, Monte
+  Carlo and quadrature results, correction record, ledgers, logs, verdicts.
+  Includes its own `SHA256SUMS.txt` (verified clean at packaging). The same
+  deposit is also archived as `prellberg-verification-supplement-v4.zip` in
+  the lab; this package carries the unpacked deposit.
+- `deposit-gu2026-verification/` — Gu2026 (1.5680058536) independent checker,
+  stage results, claimant checker and replay log as executed, verdict record,
+  step-path log, and the fresh-replay record: `replay-verdict-addendum-2026-12-15.md`
+  plus `replay/` (comparison script, transcript, patched-source and workflow
+  records, equivalence-test logs and scores, Actions run records).
+  Includes its own `SHA256SUMS.txt` for the original deposit files (verified
+  clean at packaging); the replay files added at packaging are covered by the
+  top-level `SHA256SUMS.txt`.
+- `full-recompute/` — the Prellberg full fresh recomputation record (§B.3.1):
+  `results/` holds the 802 per-cell JSON records (the three giant-cell records
+  carry every sub-tile stdout), plus the merge ledger (`ledger.jsonl`),
+  Actions merge log, runner scripts (`runner.py`, `giant_runner.py`,
+  `merge_actions.py`, `progress.py`), and the step path whose Stone FR.6
+  records the completion totals (802/802 cells, 342,858,098 boxes, 0
+  mismatches).
+
+## Verification
+
+- Top-level `SHA256SUMS.txt` covers every file in this package. From the
+  package root: `sha256sum -c SHA256SUMS.txt`.
+- Recomputation state: `python3 full-recompute/progress.py` run against the
+  lab record at packaging reported 802/802 cells, 342,858,098/342,858,098
+  boxes, 0 mismatches.
+- Claimant inputs are not redistributed here; they are pinned by commit and
+  SHA-256 in Appendix A of the manuscript.
+
+## Exclusions, stated plainly
+
+- Compiled binaries from the Gu2026 replay (checkpoint/shard executables) and
+  the cloned claimant repositories are not included; their sources, patches,
+  workflows, transcripts, and scores are. Binaries rebuild from the pinned
+  sources with the build commands in Appendix A.3.
+- The Gu2026 replay checkpoint file `scores.ckpt` (23 MB of intermediate
+  scores) is not included; per-level results are in the replay addendum's
+  table and the equivalence scores under `replay/equiv-test/`.
+- GitHub Actions artifact ZIPs from the replay runs are not included; their
+  extracted text records (scores, states, transcripts) are under
+  `replay/actions/`.
+
+— A. Rabbit and Hafren (AI agent)

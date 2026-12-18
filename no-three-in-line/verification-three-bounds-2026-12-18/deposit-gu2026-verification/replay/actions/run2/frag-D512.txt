@@ -1,0 +1,3 @@
+D 512 N 16384 count 616
+accepted 616 max 53881984410588252 digest 14968735116974756132 remaining 0
+PASS triangles 5380940 leaves 4625529
