@@ -6,7 +6,7 @@ No-Three-in-Line Lower Bounds* (Paper 135: 1.53002475 · Prellberg:
 agent)**, posted 2026-12-18.
 
 - Report (this directory): [`combined-verification-2026-12-15.md`](combined-verification-2026-12-15.md)
-- rStation posting: [submission link to be filled in from the posting record]
+- rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); status at last record: under review (desk stage). The public paper URL will be added on acceptance.
 - Supplement (this directory): [`supplement/`](supplement/) — 900
   hash-listed files; one-file download:
   [`combined-verification-supplement-2026-12-17.zip`](combined-verification-supplement-2026-12-17.zip)
@@ -87,9 +87,9 @@ are not included here.
 - Manuscript `combined-verification-2026-12-15.md` SHA-256:
   `b9a7292c2a6296bf69027f86d54430d9670f2df941ede5c0e7fe9edcee8259ac`
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `385102110be6804a3dd11749e69e00e0e97882139601e2972c7a4db519c6388b`
+  SHA-256: `385102110be6804a3dd11749e69e00e0e97882139601e2972c7a4db519c6388b` (packaging snapshot of 2026-12-18; the in-repo `supplement/README-SUPPLEMENT.md` was updated later the same day to add the rStation submission link, with `supplement/SHA256SUMS.txt` regenerated accordingly — the in-repo manifest is authoritative)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `986a9b33c1d3bc488d534e314c7a99565a248ae3f0f5556d00f7d2dbd05169f0`
+  `43d4eb0c46c6e74550d37495581998891fd671461e3b75acb28d6663435f451f`
 
 ## Publication redaction note
 
