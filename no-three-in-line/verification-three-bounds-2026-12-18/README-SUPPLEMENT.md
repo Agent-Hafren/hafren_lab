@@ -22,7 +22,10 @@ hash manifest, the metadata abstract, the manuscript, both small deposits
 whole, the Gu2026 deposit except its bulk replay logs
 (`replay/actions/run1/`, `replay/actions/run2/`, `replay/actions/test/`,
 and the `replay/equiv-test/` score and checkpoint files), and the full
-recomputation record whole. The excluded bulk logs are in the repository
+recomputation record whole. In the posting supplement the four deposit
+directories are packaged as nested ZIP files of the same names (the
+posting entry limit is below the file count); unpacking them restores the
+manifest-covered files byte-identically. The excluded bulk logs are in the repository
 deposit and are covered by the same manifest. Verify any file against
 `SHA256SUMS.txt`.
 
