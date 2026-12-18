@@ -33,5 +33,13 @@
  "sixA_below_L2": true,
  "pass_margin": "9282243/12500000000000",
  "Bmax_ok": true,
- "scaling_alone": 1.568001445693475
+ "scaling_alone": 1.568001445693475,
+ "p_height1_max": "7256987/4800000",
+ "p_contrib": "1/128",
+ "accumulator": 8894628937416400896,
+ "mass_exact": "2312118711540664051/1474560000000000000",
+ "raw_mass_exact": "1445069063/921600000",
+ "als_scaled_exact": "963379857023021/614400000000000",
+ "scaling_alone_exact": "24084502205851777/15360000000000000",
+ "_generated_by": "python3 independent_check.py capacity --json (corrected checker, repair R1)"
 }

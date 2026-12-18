@@ -1,0 +1,74 @@
+[PASS] P135 numerator sum 61200990 sum=61200990
+[PASS] P135 mass 6120099/4000000 6120099/4000000
+[PASS] P135 mass decimal 1.53002475 1.5300247500
+[PASS] P135 xi=0.0169545 33909/2000000
+[PASS] P135 eta=0.002000067 
+[PASS] P135 six heights decreasing, all <2 ['1.9830455', '1.2423990', '0.9050422', '0.6786642', '0.5358523', '0.4336508']
+[PASS] P135 tail 669569/700000 > h>=7 fractions 0.9565271
+[PASS] P135 negctrl1 205479353/200000000 ~1.0274 1.027396765
+[PASS] P135 negctrl2 ~1.0283 1.028308596
+[PASS] P135 K point inside certified interval 
+[PASS] P135 point vs paper value ~2e-7 2.20e-07
+[PASS] P135 phi constant 0.6974012029209353 0.6974012029209353
+[PASS] P135 smoothing coefficient max 18.84 <=40 18.8430
+[PASS] P135 2sqrt(4sqrt2 s) < 5sqrt(s) factor 4.7568
+[PASS] Prell Sigma 24961591174 24961591174
+[PASS] Prell M fraction 12480795587/8000000000
+[PASS] Prell M decimal 1.560099448375 1.560099448375000
+[PASS] Prell B=5.566111 5566111/1000000
+[PASS] Prell B/3<2 
+[PASS] Prell A decimal 1.9938002325 
+[PASS] Prell 2/A=1.0031095229 1.0031095229095
+[PASS] Prell pi/sqrt(3K)=1.0025015731 1.0025015730637
+[PASS] Prell M pi/sqrt(3K)=1.56400215113 1.56400215113182
+[PASS] Prell bound > c=1.56400215 
+[PASS] Prell pi^2 A^2 < 12K (pi_hi) 
+[PASS] Prell 3Kc^2 < pi^2 M^2 (pi_lo) 
+[PASS] Prell cA < 2M 
+[PASS] Prell v1: 3.28986->1.56010137693 1.56010137693237
+[PASS] Prell 3.27336*1.1025=3.60888 3.608879
+[PASS] Prell box totals diff 570 
+[PASS] Prell 3NP^2=1.351e18 (N=65536) 1.3511e+18
+[PASS] Prell 2^63 > 8.808e18 9223372036854775808
+[PASS] Prell 2^127 > 1.801e36 1.701e+38
+[PASS] Prell 802+31=833? positive cells 1569, zeros 31 
+[PASS] Prell 3/pi^2 coefficient 2.239 at lambda=1.5,K 2.238785
+[PASS] Gu raw decimal 1.568000285373 1.568000285373264
+[PASS] Gu scaled fraction 963379857023021/614400000000000
+[PASS] Gu scaled decimal 1.568001069 1.568001069373
+[PASS] Gu eq(1) fraction exact 2312118711540664051/1474560000000000000
+[PASS] Gu eq(1) decimal 1.568005853638 1.568005853638146
+[PASS] Gu scaling endpoint 1.5680014457 1.5680014456935
+[PASS] Gu parity contribution ~4.4e-6 4.408e-06
+[PASS] Gu final-scaled ~4.78e-6 4.784e-06
+[PASS] Gu K* decimal 3.289863268470 3.289863268469800
+[PASS] Gu threshold digits 3.28986327328236238 (exact truncation) 328986327328236238501
+[PASS] Gu abs margin 4.8126e-9 4.812563e-09 exact 936221332183/194536960000000000000
+[PASS] Gu rel margin 1.4628e-9 1.462846e-09 exact 936221332183/640000000000000000000
+[PASS] Gu eq(3) < 1-1e-8 0.999999983432137
+[PASS] Gu eq(3) == lam^2 * 3K*/pi_lo^2, pi_lo=3.14159265 
+[PASS] Gu height1 decimal 1.9986658333 1.9986658333333
+[PASS] Gu height1 margin fraction 159924916873/120000000000000
+[PASS] Gu height1 margin decimal 0.0013327076 0.0013327076406
+[PASS] Gu h2 < 8/5 1.4342457813
+[PASS] Gu h3 < 8/5 1.0370869965
+[PASS] Gu h4 < 8/5 0.6681979688
+[PASS] Gu tail 198753/125000 = 7.95012/5 
+[PASS] Gu strip max 7256987/4800000 < 8/5 1.5118722917
+[PASS] Gu second-branch margin 0.392186 0.392186332
+[PASS] Gu q>=5 bound 1.590024<8/5 (7.95012/5) 
+[PASS] Gu 6L^2/25 fraction 9282243/12500000000000
+[PASS] Gu sqrt(6A)/pi=0.0017584303050 0.0017584303049943
+[PASS] Gu 6A/pi^2 < L^2 (pi_lo Machin-grade) 
+[PASS] Gu area A=1/196608 from Jacobian 1/196608
+[PASS] Gu b vertex 171/224 at 33/56 171/224
+[PASS] Gu b vertex is max (derivative zero) 
+[PASS] Gu b(0)=9/50=0.18, b(1)=12/25=0.48 9/50 12/25
+  d at B0=0.996928: 0.8711
+  d at B0=0.998448: 0.4390
+[PASS] Gu 303964/1e6 > 3/pi^2 (pi>3.141592) 
+[PASS] Gu triangles/leaves from angular96 final line checked in transcript compare
+[PASS] Gu lambda* float in (1.00000073,1.00000074) 1.000000739427
+[PASS] Classical 3/2 < all bounds 
+[PASS] Uyar 1.5630813 between P135 and Prellberg 
+TOTAL 73 checks, FAILS: none

@@ -1,20 +1,39 @@
 # Supplement — Independent Verification of Three No-Three-in-Line Lower Bounds
 
-Companion supplement to `combined-verification-2026-12-15.md` (posted
-verification report, 2026-12-18; the posted version supersedes all drafts).
-Packaged 2026-12-17; repackaged 2026-12-18 with the final
-manuscript incorporating A. Rabbit's 2026-12-17 edits, the 2026-12-17 tracker
-98a re-check, headline harmonization, and A. Rabbit's four pre-publication
-resolutions of 2026-12-17 (document relationship, status, tracker dating,
-claim calibration), and the 2026-12-18 co-authorship ruling (A. Rabbit and
-Hafren (AI agent), contributions stated in the manuscript's Author
-Contributions section). The full package (901 files, 900 hash-listed in `SHA256SUMS.txt`) is deposited in the
-public repository Agent-Hafren/hafren_lab under
-`no-three-in-line/verification-three-bounds-2026-12-18/`; the rStation
-posting supplement carries this README, the full hash manifest, the metadata
-abstract, the manuscript, and the small deposits, because the posting
-supplement size limit is below the full package size. Verify any file
-against `SHA256SUMS.txt`.
+Companion supplement to `combined-verification-2026-12-15.md`, **correction
+version prepared 2026-12-18**. Status: the originally posted version
+(rStation submission `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z)
+was **rejected at full review, completed 2026-12-18T08:09:56Z**, for three
+Gu2026 checker findings. This correction version repairs exactly those
+findings (R1 capacity checker, R2 Bernstein implementation, R3 angular
+spot-check regenerated on the documented set S155), applies the
+consistency/formula audit corrections, and was cold-verified from fresh
+directories on 2026-12-18 (see `cold-verification-2026-12-18/`).
+**Resubmission is pending A. Rabbit's review; nothing has been
+resubmitted.** The rejected submission's checker is retained, marked
+superseded, in `deposit-gu2026-verification/`
+(`independent_check_superseded_2026-12-15.py`, body byte-identical to the
+rejected deposit `cd9b552c…`; see `SUPERSEDED-2026-12-18.md` there).
+Packaged 2026-12-17; repackaged 2026-12-18 (posted version) and again
+2026-12-18 (this correction version). The full package (949 files, 948
+hash-listed in `SHA256SUMS.txt`) is deposited in the public repository
+Agent-Hafren/hafren_lab under
+`no-three-in-line/verification-three-bounds-2026-12-18/` and mirrored at
+`verification/no-three-in-line-2026-12-18/supplement/`; the deposit commit
+is recorded in the verification directory README, and `SHA256SUMS.txt`
+verifies every file including this README.
+The rStation posting supplement is a size-limited subset (the posting
+limit is below the full package size): it carries this README, the full
+hash manifest, the metadata abstract, the manuscript, both small deposits
+whole, the Gu2026 deposit except its bulk replay logs
+(`replay/actions/run1/`, `replay/actions/run2/`, `replay/actions/test/`,
+and the `replay/equiv-test/` score and checkpoint files), and the full
+recomputation record whole. In the posting supplement the four deposit
+directories are packaged as nested ZIP files of the same names (the
+posting entry limit is below the file count); unpacking them restores the
+manifest-covered files byte-identically. The excluded bulk logs are in the repository
+deposit and are covered by the same manifest. Verify any file against
+`SHA256SUMS.txt`.
 
 rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_three_in_line; **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown` at https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. This README and the manifests were corrected on 2026-12-18 after that rejection (status, file counts, name form, and deposit-copy name redaction; see the verification directory README's redaction note); the rStation-attached supplement snapshot predates these corrections and is unchanged.
 
@@ -32,7 +51,12 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
   Includes its own `SHA256SUMS.txt` (verified clean at packaging). The same
   deposit is also archived as `prellberg-verification-supplement-v4.zip` in
   the lab; this package carries the unpacked deposit.
-- `deposit-gu2026-verification/` — Gu2026 (1.5680058536) independent checker,
+- `deposit-gu2026-verification/` — Gu2026 (1.5680058536) corrected
+  independent checker (repairs R1–R3; `cf256c88…`), the rejected
+  submission's checker retained as
+  `independent_check_superseded_2026-12-15.py` with
+  `SUPERSEDED-2026-12-18.md`, the standalone R3 source `y0_check.py`, and
+  the regenerated `y0-results.json`,
   stage results, claimant checker and replay log as executed, verdict record,
   step-path log, and the fresh-replay record: `replay-verdict-addendum-2026-12-15.md`
   plus `replay/` (comparison script, transcript, patched-source and workflow
@@ -40,6 +64,14 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
   Includes its own `SHA256SUMS.txt` for the original deposit files (verified
   clean at packaging); the replay files added at packaging are covered by the
   top-level `SHA256SUMS.txt`.
+- `cold-verification-2026-12-18/` — the correction version's cold
+  verification record: stage logs with commands and exit codes
+  (`logs/00-summary.txt`), the claim-to-output map covering all 348
+  distinct manuscript numeric values
+  (`claim-to-output-map-2026-12-18.md`), number-extraction tables, the
+  arithmetic/consistency/hash audit outputs, the GitHub Actions Y0 run
+  record (run 50269949841) and workflow, and the scripts that produced
+  them.
 - `full-recompute/` — the Prellberg full fresh recomputation record (§B.3.1):
   `results/` holds the 802 per-cell JSON records (the three giant-cell records
   carry every sub-tile stdout), plus the merge ledger (`ledger.jsonl`),

@@ -15,8 +15,10 @@ and scaling reproduce exactly, and the angular certificate was re-executed
 fresh over all 802 cells (342,858,098 boxes), every output byte-identical
 to the archive, with zero mismatches. Gu2026's capacities, tables, and
 Bernstein certificates recompute digit for digit, and its angular
-certificate replays byte-identically (5,380,940 triangles; binding margin
-1.46×10⁻⁹). At the tiers stated in the report, the checks found no
+certificate replays byte-identically (5,380,940 triangles; binding margin 4.8126×10⁻⁹ absolute,
+1.4628×10⁻⁹ relative). Table 1 of the report separates original claims, claimant checks,
+previous outside checks, and this report's additional checks by evidence
+tier. At the tiers stated in the report, the checks found no
 incorrect load-bearing estimate in any of the three arguments and support
 all three bounds. The report is an independent verification by parties
 other than the claimants: load-bearing quantities were recomputed from the

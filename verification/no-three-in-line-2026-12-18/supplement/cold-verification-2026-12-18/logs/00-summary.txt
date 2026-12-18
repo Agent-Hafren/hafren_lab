@@ -1,0 +1,142 @@
+=== gu-capacity ===
+CMD: python3 independent_check.py capacity
+EXIT 0 WALL 16s LOG gu-capacity.log
+  Machin pi lower bound > 314159265/10^8: True
+  1.00000073 < lambda* < 1.00000074: True
+  scaling-alone upper endpoint = 24084502205851777/15360000000000000 = 1.568001445693...
+  L = 1759/1000000 (PROOF eq.(5)); 6A/pi^2 < L^2: True
+  pass margin 6L^2/25 = 9282243/12500000000000
+  lambda^2 * 998448/10^6 < 1: True
+=== gu-capacity-json ===
+CMD: python3 independent_check.py capacity --json
+EXIT 0 WALL 17s LOG gu-capacity-json.log
+   "mass_exact": "2312118711540664051/1474560000000000000",
+   "raw_mass_exact": "1445069063/921600000",
+   "als_scaled_exact": "963379857023021/614400000000000",
+   "scaling_alone_exact": "24084502205851777/15360000000000000",
+   "_generated_by": "python3 independent_check.py capacity --json (corrected checker, repair R1)"
+  }
+=== gu-bernstein ===
+CMD: python3 independent_check.py bernstein
+EXIT 0 WALL 2s LOG gu-bernstein.log
+    min ineq2: 0.004583960628667134 (j=23, k=5)  = 2399788216215470222466013574064217804927/523518505200000000000000000000000000000000
+    min b: 0.180000000000000000 (j=0, k=0)  = 9/50
+    min four_fifths_minus_b: 0.036250000000000000 (j=14, k=1)  = 29/800
+    L facts pass: True (6L^2/25 = 9282243/12500000000000)
+    certificate-implied ratio bounds: ineq1 <= 0.930854714689119747, ineq2 <= 0.992753901319759954
+  PASS; wrote /home/hatch/workspace/hafren-lab/experiments/no-three-in-line/campaign/cold-verify/gu2026/bernstein_stage.json
+=== gu-controls ===
+CMD: python3 independent_check.py controls
+EXIT 0 WALL 56s LOG gu-controls.log
+  [OK] NC1 perturb ineq2 j=23 constant term by -(min+1e-6): delta=2400311734720670222466013574064217804927/523518505200000000000000000000000000000000; perturbed min_coeff=-1/1000000 (expected -1/1000000); checker reports failure: True
+  [OK] NC2 perturb 4/5-b at tightest interval j=14: tightest min=29/800 at j=14; perturbed min=-1/1000000; checker reports failure
+  [OK] NC3 old nested-list input shape: old S_poly on old poly_shift output: TypeError: can't multiply sequence by non-int of type 'list'; new S_poly accepts the same nested lists exactly and agrees with direct construction: True
+  [OK] NC4 malformed inputs rejected loudly: doubly nested: TypeError: S_poly f[0]: coefficient 0 is a nested sequence ([Fraction(1, 1)]); a polynomial must be a flat sequence of Fractions. (A list of polynomials is a coefficient list -- pass it to S_poly/Jplus_poly, not as a single polynomial.); float coefficient: TypeError: S_poly f[0][0]: expected an exact Fraction/int scalar, got float (0.5); floats and sequences are not accepted in certificates; float polynomial: TypeError: bernstein_coeffs p[0]: expected an exact Fraction/int scalar, got float (0.5); floats and sequences are not accepted in certificates; eta<1: ValueError: Jplus_poly: eta must be >= 1, got 1/2
+  [OK] NC5 exact sampling vs Bernstein certificates: sampling_ok=True; sampled max ratio1=0.926251 at t=1; ratio2 bracket max hi=0.989549 at t=239/240
+  ALL CONTROLS (R1 + R2 selftest) PASS: True
+=== gu-kernel-json ===
+CMD: python3 independent_check.py kernel --json
+EXIT 0 WALL 6s LOG gu-kernel-json.log
+    "all_below_B0": true,
+    "n": 30,
+    "seed": 20261215
+   },
+   "note": "floating-point point estimates; corroboration only"
+  }
+=== gu-corners-json ===
+CMD: python3 independent_check.py corners --json
+=== gu-endpatch ===
+CMD: bash -c python3 endpatch.py < v96.dat
+EXIT 0 WALL 9s LOG gu-endpatch.log
+  bound from the six maxima of the old certificate 28073540878267091143835283146341/28073541343385664000000000000000
+  strict bounds for both passes in P hold; average height 87/100
+  total mass 2312118711540664051/1474560000000000000
+=== p135-verify-pillar1 ===
+CMD: python3 -I -S verify_pillar1_quad.py
+EXIT 0 WALL 339s LOG p135-verify-pillar1.log
+          "7/20",
+          "1"
+        ],
+        "K_lower": "21397737532288/20808673205445",
+        "rejected": true
+      }
+    }
+  }
+=== p135-crosscheck ===
+CMD: python3 -E -B crosscheck_quad.py
+EXIT 0 WALL 83s LOG p135-crosscheck.log
+    ],
+    "worst_grid_float_K": 0.991877186735687,
+    "worst_grid_K_interval": [
+      "991646793/1000000000",
+      "992107659/1000000000"
+    ],
+    "wall_seconds": 82.424
+  }
+=== p135-replay-build ===
+CMD: cc -O3 -std=c11 -Wall -Wextra -Werror -fopenmp -fsanitize=undefined -fno-sanitize-recover=all quad_kernel_replay.c -o quad_kernel_replay
+EXIT 0 WALL 3s LOG p135-replay-build.log
+=== p135-replay-run ===
+CMD: ./quad_kernel_replay rho_pillar1_quad.json
+EXIT 0 WALL 767s LOG p135-replay-run.log
+  height 6 520381/1200000 (0.433650833333)
+  height 7 22259/56000 (0.397482142857)
+  height 8 5421139/16000000 (0.338821187500)
+  height 9 692467/2400000 (0.288527916667)
+  height 10 16628521/60000000 (0.277142016667)
+  height >= 11 cap 669569/1100000 (0.608699090909)
+  max primitive load 3966091/2000000 (1.983045500000)
+  PASS full square K <= 999998831/1000000000, nodes=537848, leaves=403211, depth=13
+=== p135-independent ===
+CMD: python3 independent_check.py
+EXIT 0 WALL 283s LOG p135-independent.log
+  K(0.2375,0.2875) = 0.991876967
+  K(1.0,1.0) = 0.986157303
+  K(0.0,0.0) = 0.000000000
+  K(0.35,1.0) = 0.989402262
+  K(1.0,0.0) = 0.312841549
+  K(0.0,1.0) = 0.312841549
+  uniform 1.30 control K(1,1) = 1.027568035 (paper lower bound 1.027396765)
+  scaled 1.56 control K(7/20,1) = 1.028549466 (paper lower bound 1.0283086)
+=== p135-quadclock ===
+CMD: python3 checks_quadratic_clock.py
+EXIT 0 WALL 16s LOG p135-quadclock.log
+      "subinterval": {
+        "two_B_sqrt_a_over_xi_over_64D0": 0.5,
+        "M_threshold_for_2Bsqrt_a4M_le_xi64D0": 21805163786356.34,
+        "note": "2B sqrt(a) = xi/(128 D0); 2B sqrt(a+4/M) <= xi/(64 D0) iff M >= 4/(3a)"
+      },
+      "cell_variation_bound_t_on_cell": "2/M (|grad t| components <= 2, centre-to-corner <= 1/(2M) each)"
+    }
+  }
+=== gu-corners-json (rerun; first attempt interrupted) ===
+CMD: python3 independent_check.py corners --json
+EXIT 0 LOG gu-corners-json.log
+  u=8: 0.997282202288... <= 0.997283, 0.996927246114... <= 0.996928, ok true
+  u=18: 0.998019821020... <= 0.99802, 0.998447061526... <= 0.998448, ok true
+  all 12 vertex bounds ok
+=== gu-y0-gha ===
+CMD: python3 independent_check.py y0 --grid361 (GitHub Actions run 50269949841, workflow cold-verify-y0.yml with numpy installed; run 50266293746 without numpy wrote margins+rational only and is superseded as Y0 evidence)
+EXIT success LOG y0-gha2/y0-run.log; compare y0-gha-compare.txt
+  S155 max 3.285595680257218 @ (0.75,0.75), ratio 0.9987028068; brute 8.752734065e-07; rational 7.771561172376096e-16; 224-set max 3.295003411402242 ratio 1.0015624184
+=== gu-y0-local-merged ===
+CMD: python3 independent_check.py y0 --grid361 (fresh dir, merged checker + v96.dat + angular96.txt; part-1 stone 15)
+EXIT 0 WALL 1805s (under CPU contention)
+  S155 max I = 3.285595680257 at [0.75, 0.75] ratio = 0.9987028068; results sha256 cdc42fff6e1d068158a975b7273969e2263edb2ae3a135c0d5a8c035b09b5ab7 (scratch since cleaned by owner; GHA run is retained record)
+=== prell-resum802 ===
+CMD: re-sum combined-supplement-2026-12-17/full-recompute/results/*.json
+EXIT 0 LOG prell-resum802.log
+  802 files; total_boxes 342858098; total_leaves 257143774; max_depth 14; non-match 0; wall sum 955070.625s
+=== prell-angular-smallcell ===
+CMD: ./angular 0 458752 65536; ./angular 655360 655360 65536
+EXIT 0 LOG prell-angular-smallcell.log
+  both byte-identical to archived fresh_stdout (second cell: 2169 boxes, peak 3.272810893742)
+=== arithmetic ===
+CMD: python3 scripts/verify_arithmetic.py
+EXIT 0 LOG arithmetic-checks.txt
+  TOTAL 73 checks, FAILS: none
+=== consistency ===
+CMD: python3 scripts/consistency_audit.py
+EXIT 0 LOG consistency-audit.txt
+  TOTAL 44 FAILS: []
+ALL COLD STAGES DONE (fast-spot GHA pending at summary write; see claim map)

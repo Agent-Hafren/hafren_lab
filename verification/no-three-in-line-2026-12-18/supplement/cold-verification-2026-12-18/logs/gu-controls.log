@@ -1,0 +1,20 @@
+Negative controls -- REPAIR R1
+[PASS] exterior Y=-1/2: chord_integral(0,1,-1/2) = 0 (superseded code returned 9593583/50000)
+[PASS] exterior diagonal l=-200: value = 0
+[PASS] exterior diagonal l=500: value = 0
+[PASS] boundary Y=0: value = 0
+[PASS] slope -1 knot max (split-integral): max = 19187179/9600000 at l = 45
+[PASS] slope -1 knot max (integer-piece method): max = 19187179/9600000 at l = 45
+[PASS] slope -1 midpoint 91/2 below knot max: midpoint = 38374351/19200000 < knot max 19187179/9600000; difference = 7/19200000
+[PASS] split-integral == integer-piece at all knots: 4988 (direction, knot) pairs checked exactly
+[PASS] load affine between consecutive knots: 4976 pieces: midpoint value = average of knot values; hence the maximum is attained at a knot
+[PASS] perturbed h[29][0] += 1 changes axis max: 2398399/1200000 -> 6395731/3200000 (delta 1/9600000 = 1/(K*U))
+[PASS] perturbed h[0][44] += 1 changes slope-1 l=45 load: 19187179/9600000 -> 959359/480000 (delta 1/9600000 = 1/(K*U))
+ALL CONTROLS PASS: True
+
+[OK] NC1 perturb ineq2 j=23 constant term by -(min+1e-6): delta=2400311734720670222466013574064217804927/523518505200000000000000000000000000000000; perturbed min_coeff=-1/1000000 (expected -1/1000000); checker reports failure: True
+[OK] NC2 perturb 4/5-b at tightest interval j=14: tightest min=29/800 at j=14; perturbed min=-1/1000000; checker reports failure
+[OK] NC3 old nested-list input shape: old S_poly on old poly_shift output: TypeError: can't multiply sequence by non-int of type 'list'; new S_poly accepts the same nested lists exactly and agrees with direct construction: True
+[OK] NC4 malformed inputs rejected loudly: doubly nested: TypeError: S_poly f[0]: coefficient 0 is a nested sequence ([Fraction(1, 1)]); a polynomial must be a flat sequence of Fractions. (A list of polynomials is a coefficient list -- pass it to S_poly/Jplus_poly, not as a single polynomial.); float coefficient: TypeError: S_poly f[0][0]: expected an exact Fraction/int scalar, got float (0.5); floats and sequences are not accepted in certificates; float polynomial: TypeError: bernstein_coeffs p[0]: expected an exact Fraction/int scalar, got float (0.5); floats and sequences are not accepted in certificates; eta<1: ValueError: Jplus_poly: eta must be >= 1, got 1/2
+[OK] NC5 exact sampling vs Bernstein certificates: sampling_ok=True; sampled max ratio1=0.926251 at t=1; ratio2 bracket max hi=0.989549 at t=239/240
+ALL CONTROLS (R1 + R2 selftest) PASS: True

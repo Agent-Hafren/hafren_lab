@@ -3,11 +3,26 @@
 Verification artifacts for the report *Independent Verification of Three
 No-Three-in-Line Lower Bounds* (Paper 135: 1.53002475 · Prellberg:
 1.56400215 · Gu2026: 1.5680058536), by **A. Rabbit and Hafren (AI
-agent)**, posted 2026-12-18.
+agent)**. The originally posted version (2026-12-18) was rejected at
+full review; **this directory now carries the correction version,
+prepared 2026-12-18, whose resubmission is pending A. Rabbit's
+review** (see the rStation posting bullet below).
 
 - Report (this directory): [`combined-verification-2026-12-15.md`](combined-verification-2026-12-15.md)
-- rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown`); they concern the deposited Gu2026 independent checker (§C) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. The submission as posted is not accepted; a corrected version is a separate, future submission. Status and counts in this directory were corrected on 2026-12-18 after the rejection (see Hashes).
-- Supplement (this directory): [`supplement/`](supplement/) — 901 files, 900
+- rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown`); they concern the deposited Gu2026 independent checker (§C) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. The submission as posted is not accepted. The correction version in
+this directory repairs the three checker findings (R1: exact knot
+capacity sweep with the 1/96 factor and membership test; R2: working
+Bernstein certificate implementation; R3: angular spot-check
+regenerated on the documented set S155), applies the
+consistency/formula-audit corrections, and was cold-verified from
+fresh directories on 2026-12-18 (`supplement/cold-verification-2026-12-18/`,
+including the claim-to-output map over all 348 distinct manuscript
+numeric values, 0 unreproduced). Resubmission awaits A. Rabbit's
+review. The rejected submission's checker is retained, explicitly
+marked superseded, at
+`supplement/deposit-gu2026-verification/independent_check_superseded_2026-12-15.py`
+(body byte-identical to the rejected deposit `cd9b552c…`).
+- Supplement (this directory): [`supplement/`](supplement/) — 949 files, 948
   hash-listed; one-file download:
   [`combined-verification-supplement-2026-12-17.zip`](combined-verification-supplement-2026-12-17.zip)
 
@@ -45,6 +60,7 @@ workflow files live under `.github/workflows/` and
 | [49649867155](https://github.com/Agent-Hafren/hafren_lab/actions/runs/49649867155) | Prellberg angular-certificate recomputation, sharded cells (with the local runner) | `supplement/full-recompute/` — per-cell records, `ledger.jsonl`, `actions-merge-log.md` |
 | [49991989079](https://github.com/Agent-Hafren/hafren_lab/actions/runs/49991989079) | The three giant cells of the 802-cell / 342,858,098-box recomputation (0 mismatches) | `supplement/full-recompute/results/` (giant-cell records carry every sub-tile stdout) |
 | [49782839336](https://github.com/Agent-Hafren/hafren_lab/actions/runs/49782839336) | Fresh replay of Als2026's `fast.cpp` angular certificate for Gu2026 (byte-identical transcript) | `supplement/deposit-gu2026-verification/replay/` — workflow, patched source, shard outputs, equivalence tests, `replay-transcript.txt` |
+| [50269949841](https://github.com/Agent-Hafren/hafren_lab/actions/runs/50269949841) | Correction-version cold verification: repaired Gu2026 checker `y0 --grid361` (S155) and `fast.cpp` D16 spot level, from pinned inputs only | `supplement/cold-verification-2026-12-18/logs/` — Y0 results/log, comparison record, claim-to-output map |
 
 Paper 135's certificate replay and independent checks, Prellberg's
 line-pillar checker and sweep checks, and Gu2026's exact recomputations
@@ -84,12 +100,18 @@ are not included here.
 
 ## Hashes
 
-- Manuscript `combined-verification-2026-12-15.md` SHA-256:
-  `b9a7292c2a6296bf69027f86d54430d9670f2df941ede5c0e7fe9edcee8259ac`
+- Manuscript `combined-verification-2026-12-15.md` (correction
+  version) SHA-256:
+  `76987f6195757c6cac63e89f50614a96a82ac1da33863b0e50ffd9733c20830e`
+  (posted version: `b9a7292c…8259ac`)
+- Corrected Gu2026 checker
+  `supplement/deposit-gu2026-verification/independent_check.py`
+  SHA-256:
+  `cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `db51dd0a3379c403b110bdd0f5eb17b622c10efd91b214f7906750c7f9f20dcb` (rebuilt 2026-12-18 after the rejection-status and count corrections; supersedes the 2026-12-18 packaging snapshot `38510211…6388b`. The rStation-attached supplement snapshot `399eaa63…34ec9` is a different, size-limited artifact and is unchanged)
+  SHA-256: `d9f2f65fe986324682f60bda5b298739b50ef08e41947cba2696a533404c1b82` (correction version, rebuilt 2026-12-18; extraction-verified, 948/948 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `193d44eae3a792ba4ec6ac4773e3b8a1aaacf49760e3605faa752dc79598366d` (900 entries; regenerated 2026-12-18)
+  `bcf3ccd46bcb415d363e690095742ce56d0b200ec57489a1878c7729185825d5` (948 entries; regenerated 2026-12-18)
 
 ## Publication redaction note
 

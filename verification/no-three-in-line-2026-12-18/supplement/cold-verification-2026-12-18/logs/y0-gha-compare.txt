@@ -1,0 +1,10 @@
+GHA run 50269949841 (numpy installed) vs deposit y0-results.json (1b52cd60)
+max_I gha 3.285595680257218 dep 3.2855956802572197 diff 1.7763568394002505e-15
+argmax [0.75, 0.75] [0.75, 0.75]
+ratio 0.9987028068146532 -> rounds 0.998703: True
+max rounds 3.285596: True
+brute_force max_abs_diff gha 8.752734065309298e-07 dep 8.752734045325283e-07
+rational_vs_float_maxdiff 7.771561172376096e-16 7.771561172376096e-16
+old midpoint S155 max gha 3.28755953603894 dep 3.28755953603894
+224-set gha None
+verdict: all manuscript S155 figures (3.285596, (0.75,0.75), 0.998703, 8.75e-7, 7.8e-16, 3.295003411, 1.00156242, 3.287559536) reproduced to float jitter <=1e-13; top-10 tail ordering differs at near-ties (not a manuscript claim)

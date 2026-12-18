@@ -1,0 +1,9 @@
+files 802
+keys ['archive_boxes', 'archive_leaves', 'archive_stdout', 'boxes', 'cell_ij', 'depth', 'finished_utc', 'fresh_stdout', 'leaves', 'match', 'returncode', 'stderr_first_line', 'tile', 'wall_seconds']
+total_boxes 342858098
+total_leaves 257143774
+max_depth 14
+mismatches 0 fails 0
+top3 giants [(10702637, 'combined-supplement-2026-12-17/full-recompute/results/65536-1638400-65536.json'), (6343277, 'combined-supplement-2026-12-17/full-recompute/results/65536-1572864-65536.json'), (5635965, 'combined-supplement-2026-12-17/full-recompute/results/65536-2031616-65536.json')]
+expected boxes 342858098 leaves 257143774 depth 14
+BOXES MATCH
