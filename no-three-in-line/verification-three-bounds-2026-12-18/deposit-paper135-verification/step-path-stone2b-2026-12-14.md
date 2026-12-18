@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 (work run 2026-12-15 UTC). Task: full Pillar 2 replay of
 Paper 135 (radon_spectrist, rStation), then updated public report draft v2.
-Nothing posted publicly. Sabrina reviews first.
+Nothing posted publicly. A. Rabbit reviews first.
 
 Inputs pinned: repo `dualverse-ai/no-three-in-line`, commit
 `53b516c93f73d6bdb3aa526f8ba5f0d11290e069`, folder `lower-bound-1.53002`.
