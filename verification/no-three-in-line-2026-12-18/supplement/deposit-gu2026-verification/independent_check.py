@@ -47,6 +47,19 @@ deposit. Each is repaired here, and the repair is marked at its code:
   load-bearing angular evidence) is a claimant-code replay recorded
   separately and is unaffected.
 
+External-review repair (2026-12-18, after the R1-R3 correction
+version): an outside reviewer found that Y0_rational/Y0_multi
+returned the north/east strip value instead of 0 for a chord
+coincident with a cell boundary, where Gu2026 [8] sec. 2 defines
+rho = 0. Both integrators now implement the boundary convention
+exactly (segment-midpoint guard in Y0_rational; axis-theta snap and
+coincident-pair zeroing in Y0_multi), with regression controls in
+the y0 stage (boundary_controls). The defect touched only isolated
+boundary directions: the S155 panel integration evaluates them
+only on zero-weight degenerate panels, so every reported angular
+value is unchanged; the only corrected records are the two
+boundary-direction rational_Y0 entries in y0-results.json (now 0).
+
 Section C.2.2 (corner-formula B0 vertex bounds and kernel-identity
 point estimates) was not impugned by the review; its code is carried
 forward from the superseded deposit, refactored into functions, with
@@ -2018,7 +2031,13 @@ def Y0_rational(px, py, a, b, hi, Ti):
     """Exact Y0 for rational p (Fractions, unit square) and integer direction
     (a,b).  Returns (exact Fraction S, float Y0) with
     Y0 = sqrt(a^2+b^2)/96 * S.  Breakpoints and tau-crossing fractions are
-    exact Fractions; the only irrational factor is the arc-length sqrt."""
+    exact Fractions; the only irrational factor is the arc-length sqrt.
+
+    Boundary convention (Gu2026 [8] sec. 2): rho = 0 on all cell
+    boundaries.  A segment midpoint lies exactly on a grid line only when
+    the chord coincides with that boundary over the segment (every
+    transversal crossing is a breakpoint), so such segments contribute 0
+    and are skipped below.  External-review repair, 2026-12-18."""
     X0 = px * K; Y0 = py * K
     tp = tau_rat(X0, Y0, Ti)
     lo, hi_ = Q(-10**6), Q(10**6)
@@ -2046,6 +2065,8 @@ def Y0_rational(px, py, a, b, hi, Ti):
         Xm = X0 + a * tm; Ym = Y0 + b * tm
         if not (0 < Xm < K and 0 < Ym < K):
             continue
+        if Xm.denominator == 1 or Ym.denominator == 1:
+            continue  # midpoint on a cell boundary: rho = 0 there ([8] sec. 2)
         rho = Q(hi[int(Xm)][int(Ym)], U)
         tau0 = tau_rat(X0 + a * t0, Y0 + b * t0, Ti)
         tau1 = tau_rat(X0 + a * t1, Y0 + b * t1, Ti)
@@ -2084,7 +2105,13 @@ if HAVE_NUMPY:
 
     def Y0_multi(pxs, pys, ths, Tf, hf, chunk=262144):
         """Exact-split Y0 for arrays of (p,theta) pairs (float64 DDA over the
-        three breakpoint families X, Y, X-Y integer).  Chunked over pairs."""
+        three breakpoint families X, Y, X-Y integer).  Chunked over pairs.
+
+        Boundary convention (Gu2026 [8] sec. 2): rho = 0 on all cell
+        boundaries, so a chord coincident with a boundary (axis-aligned
+        direction, p on the corresponding grid line) has Y0 = 0.  Axis
+        thetas are snapped mod pi (float cos(pi/2) != 0) and coincident
+        pairs return 0.  External-review repair, 2026-12-18."""
         pxs = np.asarray(pxs, float); pys = np.asarray(pys, float)
         ths = np.asarray(ths, float)
         out = np.empty_like(ths)
@@ -2093,6 +2120,13 @@ if HAVE_NUMPY:
             th = ths[sl]
             X0 = pxs[sl] * K; Y0 = pys[sl] * K
             DX = np.cos(th) * K; DY = np.sin(th) * K
+            thm = np.mod(th, math.pi)
+            axis_h = thm == 0.0
+            axis_v = thm == math.pi / 2
+            DX = np.where(axis_h, float(K), np.where(axis_v, 0.0, DX))
+            DY = np.where(axis_h, 0.0, np.where(axis_v, float(K), DY))
+            coincident = ((DY == 0.0) & (Y0 == np.floor(Y0))) | \
+                         ((DX == 0.0) & (X0 == np.floor(X0)))
             tp = tau_pts(X0, Y0, Tf)
             smin = np.full_like(th, -1e30); smax = np.full_like(th, 1e30)
             for D_, C0 in ((DX, X0), (DY, Y0)):
@@ -2130,7 +2164,7 @@ if HAVE_NUMPY:
                     frac[cross] = np.where(t0[cross] <= tp[cross], xc, 1.0 - xc)
                 total = np.where(active, total + rho * frac * (sn - s), total)
                 s = sn; X = Xn; Y = Yn; tau_cur = tau_nxt
-            out[sl] = total
+            out[sl] = np.where(coincident, 0.0, total)
         return out
 
     def kink_angles(px, py, Tf):
@@ -2387,6 +2421,29 @@ def run_y0_stage(v96_path, angular_path, out_path, grid361):
         maxdiff = max(maxdiff, abs(rec["diff"]))
     results["rational_vs_float_maxdiff"] = maxdiff
     assert maxdiff < 1e-12, maxdiff
+
+    # boundary-convention controls (external review, 2026-12-18): rho = 0
+    # on cell boundaries ([8] sec. 2), so boundary-coincident chords have
+    # Y0 = 0 exactly; the vertex-threading diagonal must stay at its
+    # governing diagonal-cell value (fix must not overreach to diagonals).
+    bnd = []
+    for (a, b) in [(1, 0), (0, 1)]:
+        S, yr = Y0_rational(Q(3, 4), Q(3, 4), a, b, hi, Ti)
+        th = math.atan2(b, a) % math.pi
+        yf = float(Y0_multi([0.75], [0.75], [th], Tf, hf)[0])
+        bnd.append(dict(case=f"boundary direction ({a},{b}) at (0.75,0.75)",
+                        rational_exact_fraction=str(S), rational_Y0=yr,
+                        float_Y0=yf, expected=0.0,
+                        passed=bool(S == 0 and yr == 0.0 and yf == 0.0)))
+    Sd, yd = Y0_rational(Q(3, 4), Q(3, 4), 1, 1, hi, Ti)
+    ydf = float(Y0_multi([0.75], [0.75], [math.pi / 4], Tf, hf)[0])
+    bnd.append(dict(case="diagonal (1,1) at (0.75,0.75) through vertices",
+                    rational_exact_fraction=str(Sd), rational_Y0=yd,
+                    float_Y0=ydf, expected_exact_fraction="834739/10000",
+                    passed=bool(Sd == Q(834739, 10000)
+                                and abs(ydf - yd) < 1e-12)))
+    results["boundary_controls"] = bnd
+    assert all(c["passed"] for c in bnd), bnd
 
     # brute-force fine sampling at 3 points
     brute = []

@@ -52,11 +52,15 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
   deposit is also archived as `prellberg-verification-supplement-v4.zip` in
   the lab; this package carries the unpacked deposit.
 - `deposit-gu2026-verification/` — Gu2026 (1.5680058536) corrected
-  independent checker (repairs R1–R3; `cf256c88…`), the rejected
+  independent checker (repairs R1–R3 plus the 2026-12-18 external-review
+  boundary repair; `88358c16…`), the rejected
   submission's checker retained as
-  `independent_check_superseded_2026-12-15.py` with
+  `independent_check_superseded_2026-12-15.py` and the external-review
+  predecessor retained as
+  `independent_check_superseded_2026-12-18-external-review.py`, with
   `SUPERSEDED-2026-12-18.md`, the standalone R3 source `y0_check.py`, and
-  the regenerated `y0-results.json`,
+  the regenerated `y0-results.json` (full cold replay, GitHub Actions
+  run 50359707059; boundary-convention regression controls recorded),
   stage results, claimant checker and replay log as executed, verdict record,
   step-path log, and the fresh-replay record: `replay-verdict-addendum-2026-12-15.md`
   plus `replay/` (comparison script, transcript, patched-source and workflow

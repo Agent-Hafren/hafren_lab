@@ -342,10 +342,10 @@ formula audit §1 tables (MATCH 52; MISMATCH 15 → corrected; SOURCE-AMBIGUOUS 
 | 1.568001446 | L282 | logs/arithmetic-checks.txt | verify_arithmetic.py | scaling endpoint < 1.568001446 | RE-DERIVED §C.2.1 |
 | 0.001759 | L282 | logs/gu-capacity.log | capacity | L = 1759/1000000 | REPRODUCED |
 | 0.0017584303050 | L282 | logs/arithmetic-checks.txt | cold stage (see 00-summary.txt) | value present in arithmetic-checks.txt | REPRODUCED |
-| 0.99728220 | L288 | logs/gu-corners-json.log | corners --json | vertex bound u=8 | REPRODUCED |
-| 0.99692725 | L288 | logs/gu-corners-json.log | corners --json | vertex bound u=8 | REPRODUCED |
-| 0.99801982 | L288 | logs/gu-corners-json.log | corners --json | vertex bound u=18 | REPRODUCED |
-| 0.99844706 | L288 | logs/gu-corners-json.log | corners --json | vertex bound u=18 | REPRODUCED |
+| 0.99728220 | L288 | logs/gu-corners-json.log | corners --json | vertex bound [8,10] left, u=8 | REPRODUCED |
+| 0.99692725 | L288 | logs/gu-corners-json.log | corners --json | vertex bound [8,10] right, u=10 | REPRODUCED |
+| 0.99801982 | L288 | logs/gu-corners-json.log | corners --json | vertex bound [18,20] left, u=18 | REPRODUCED |
+| 0.99844706 | L288 | logs/gu-corners-json.log | corners --json | vertex bound [18,20] right, u=20 | REPRODUCED |
 | 0.99993 | L288 | logs/gu-kernel-json.log | cold stage (see 00-summary.txt) | value present in gu-kernel-json.log | REPRODUCED |
 | 0.2 | L290 | logs/gu-kernel-json.log | cold stage (see 00-summary.txt) | value present in gu-kernel-json.log | REPRODUCED |
 | 0.5 | L290 | logs/gu-controls.log | cold stage (see 00-summary.txt) | value present in gu-controls.log | REPRODUCED |
@@ -402,3 +402,34 @@ Hashes: 33 SHA-256 values in Appendix A verified in `logs/hash-verify.txt` — 1
 files byte-for-byte; 17 are claimant-input pins (claimant repos/tarball/ZIP, pre-redaction original,
 rejected-checker body cd9b552c… verified as the superseded file's body from line 24), ARCHIVE.
 Commit pins (40-hex): 53b516c…, 6f3ba42…, 924e1ab…, c9a9682… — claimant pins, ARCHIVE.
+
+## Addendum — external-review repairs and cold replay (2026-12-18)
+
+An external review of the correction version found two defects; both were
+verified against the governing sources, repaired, and re-verified by a full
+cold replay (GitHub Actions run 50359707059; record in
+`cold-verification-2026-12-18/external-review-replay/`). Manuscript changes
+since the map above was compiled: §C.2.2 example endpoints relabeled with
+interval+endpoint pairing (rows for 0.99692725 / 0.99844706 corrected to
+[8,10] right u=10 / [18,20] right u=20; values and REPRODUCED statuses
+unchanged); §C.2.4 boundary-convention sentence added (no numeric value);
+Appendix A.3 hashes updated (checker 88358c16…, y0-results 0986e163…,
+c3b-results 4d86279e…, superseded external-review predecessor e97b4dc2…);
+status line and Corrections note extended.
+
+Replay reproduction of the values this addendum touches:
+
+| Value | Location | Source | Command | Check | Status |
+|---|---|---|---|---|---|
+| 3.285596 | §C.2.4, Table 1 | external-review-replay/y0-run.log + deposit y0-results.json | y0 --grid361 | S155 max 3.285595680257218 → 3.285596 | REPRODUCED |
+| 0.998703 | §C.2.4, Table 1 | external-review-replay/y0-run.log | y0 --grid361 | ratio 0.9987028068146532 → 0.998703 | REPRODUCED |
+| 7.8×10⁻¹⁶ | §C.2.4 | deposit y0-results.json | y0 --grid361 | rational_vs_float_maxdiff 7.771561172376096e-16 | REPRODUCED |
+| 8.75×10⁻⁷ | §C.2.4 | deposit y0-results.json | y0 --grid361 | brute_force max_abs_diff 8.752734065309298e-07 | REPRODUCED |
+| 0 (boundary Y0) | §C.2.4 sentence | deposit y0-results.json boundary_controls | y0 --grid361 | (1,0)/(0,1) at (0.75,0.75): exact 0 both integrators | REPRODUCED |
+| 834739/10000 | §C.2.4 sentence (control) | deposit y0-results.json boundary_controls | y0 --grid361 | diagonal (1,1) exact fraction | REPRODUCED |
+| 0.99692725 / 0.99844706 | §C.2.2 | external-review-replay/corners.json | corners --json | [8,10] right u=10 / [18,20] right u=20; ok=true | REPRODUCED |
+
+Cross-environment note: replay S155 float values differ from the repair-VM
+record by at most 4.4×10⁻¹⁴ (maximum at a non-boundary point); every
+manuscript value above reproduces at its stated precision. Map remains at
+0 unreproduced.

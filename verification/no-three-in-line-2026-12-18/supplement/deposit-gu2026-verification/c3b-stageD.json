@@ -3,43 +3,43 @@
  "Kstar_fraction": "8422049967282687/2560000000000000",
  "top": [
   [
-   3.2855956802572197,
+   3.285595680257218,
    0.75,
    0.75
   ],
   [
-   3.285586703506085,
+   3.2855867035060773,
    0.5,
    0.5
   ],
   [
-   3.2855836565891874,
+   3.285583656589166,
    0.8,
    0.8
   ],
   [
-   3.285567680339845,
+   3.285567680339841,
    0.75,
    0.5
   ],
   [
-   3.285567680339828,
+   3.285567680339819,
    0.5,
    0.75
   ]
  ],
- "max_ratio": 0.9987028068146537,
- "max_I": 3.2855956802572197,
+ "max_ratio": 0.9987028068146532,
+ "max_I": 3.285595680257218,
  "argmax": [
   0.75,
   0.75
  ],
- "N_at_argmax": 0.9987013298814404,
+ "N_at_argmax": 0.9987013298814399,
  "n": 155,
  "point_set": "155 points (i/20,j/20), 1<=i,j<=19, largest tau(p), ties lexicographic by (x,y); original stage-D list not deposited",
  "quadrature_error_estimate": "split-panel + GL16 spread at leading 5 (see y0-results.json); estimate, not a certified bound",
  "negative_controls": {
-  "old_midpoint_on_S155_max_abs_diff": 0.0037507915713685946,
+  "old_midpoint_on_S155_max_abs_diff": 0.003750791571380585,
   "old_midpoint_on_own_224": {
    "n": 224,
    "max_I": 3.295003411402242,
@@ -49,8 +49,40 @@
    ],
    "ratio": 1.0015624184086025
   },
-  "tau_perturbation": "T[48][48]+1000 moves I(0.5,0.5) by +1.5416e-2 and I(0.75,0.75) by exactly 0 (locality); T[72][72]+1000 moves I(0.75,0.75) by +1.2535e-2",
-  "brute_force_max_abs_diff": 8.752734045325283e-07,
+  "tau_perturbation": {
+   "T4848": {
+    "base_value": 1423773,
+    "plus1000": {
+     "I_at_0505": 3.3010028202002184,
+     "movement_at_0505": 0.015416116694141113,
+     "I_at_argmax": 3.285595680257218,
+     "movement_at_argmax": 0.0,
+     "S155_max_panel_refined": 3.3010028202002184,
+     "S155_argmax": [
+      0.5,
+      0.5
+     ],
+     "S155_max_movement": 0.01540713994300047
+    },
+    "plus1": {
+     "I_at_0505": 3.285602229089014,
+     "movement_at_0505": 1.552558293660411e-05
+    },
+    "locality": {
+     "max_T_on_3x3_nodes_around_48_48": 1444029,
+     "tau_at_argmax": 1813423.0,
+     "margin": 368394.0
+    }
+   },
+   "T7272": {
+    "base_value": 1813423,
+    "plus1000": {
+     "I_at_argmax": 3.298131002785917,
+     "movement_at_argmax": 0.012535322528699044
+    }
+   }
+  },
+  "brute_force_max_abs_diff": 8.752734065309298e-07,
   "rational_vs_float_maxdiff": 7.771561172376096e-16
  },
  "stageD_top5_comparison": [
@@ -60,8 +92,8 @@
     0.55
    ],
    "stageD_value": 3.2853352331404,
-   "panel_value": 3.2853313471710703,
-   "diff": -3.885969329875394e-06
+   "panel_value": 3.285331347171078,
+   "diff": -3.885969322325877e-06
   },
   {
    "p": [
@@ -69,8 +101,8 @@
     0.75
    ],
    "stageD_value": 3.285588774491451,
-   "panel_value": 3.2855956802572197,
-   "diff": 6.905765768561167e-06
+   "panel_value": 3.285595680257218,
+   "diff": 6.9057657667848105e-06
   },
   {
    "p": [
@@ -78,8 +110,8 @@
     0.45
    ],
    "stageD_value": 3.2854081056996725,
-   "panel_value": 3.2854274509399914,
-   "diff": 1.9345240318990875e-05
+   "panel_value": 3.285427450939982,
+   "diff": 1.9345240309665e-05
   },
   {
    "p": [
@@ -87,8 +119,8 @@
     0.75
    ],
    "stageD_value": 3.2854081056996725,
-   "panel_value": 3.285427450939984,
-   "diff": 1.934524031144136e-05
+   "panel_value": 3.285427450939992,
+   "diff": 1.9345240319434964e-05
   },
   {
    "p": [
@@ -96,11 +128,11 @@
     0.55
    ],
    "stageD_value": 3.2854471866615307,
-   "panel_value": 3.2854520884237868,
-   "diff": 4.901762256093178e-06
+   "panel_value": 3.285452088423807,
+   "diff": 4.901762276521282e-06
   }
  ],
- "_generated_by": "python3 independent_check.py y0 --grid361 (repair R3 integrated); full record y0-results.json",
+ "_generated_by": "python3 independent_check.py y0 --grid361 (external-review boundary repair integrated); full record y0-results.json; cold replay GitHub Actions run 50359707059",
  "_superseded": "c3b-stageD_superseded_2026-12-15.json (rejected deposit's stage-D record; point list and chart code not deposited, unrecoverable; its 3.285589 carried ~1e-5 quadrature error)",
  "tier": "floating-point point estimates, corroboration only; no certified error bound"
 }
