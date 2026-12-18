@@ -109,9 +109,9 @@ are not included here.
   SHA-256:
   `cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `d9f2f65fe986324682f60bda5b298739b50ef08e41947cba2696a533404c1b82` (correction version, rebuilt 2026-12-18; extraction-verified, 948/948 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
+  SHA-256: `90b1aa1ba09e96ea221138e041aec0013ac783ece645a68f0bb490e4721af813` (correction version, rebuilt 2026-12-18; extraction-verified, 948/948 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `bcf3ccd46bcb415d363e690095742ce56d0b200ec57489a1878c7729185825d5` (948 entries; regenerated 2026-12-18)
+  `b6687c64076289c8ac0b73c97886874923b71a0b7d5d97add42a9895048c52d3` (948 entries; regenerated 2026-12-18)
 
 ## Publication redaction note
 

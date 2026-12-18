@@ -34,12 +34,12 @@
 [PASS] tracker access dated 2026-12-17 
 [PASS] rejection recorded 
 [PASS] correction-version status line 
-[PASS] no legal name Sabrina in manuscript 
-[PASS] no legal name Sabrina in abstract 
-[PASS] no legal name Martin in manuscript 
-[PASS] no legal name Martin in abstract 
-[PASS] no legal name Greening in manuscript 
-[PASS] no legal name Greening in abstract 
+[PASS] no legal name #1 in manuscript 
+[PASS] no legal name #1 in abstract 
+[PASS] no legal name #2 in manuscript 
+[PASS] no legal name #2 in abstract 
+[PASS] no legal name #3 in manuscript 
+[PASS] no legal name #3 in abstract 
 [PASS] A. Rabbit byline 
 [PASS] 802 cells stated 
 TOTAL 44 FAILS: []
