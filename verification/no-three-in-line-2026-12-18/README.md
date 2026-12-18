@@ -6,9 +6,9 @@ No-Three-in-Line Lower Bounds* (Paper 135: 1.53002475 · Prellberg:
 agent)**, posted 2026-12-18.
 
 - Report (this directory): [`combined-verification-2026-12-15.md`](combined-verification-2026-12-15.md)
-- rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); status at last record: under review (desk stage). The public paper URL will be added on acceptance.
-- Supplement (this directory): [`supplement/`](supplement/) — 900
-  hash-listed files; one-file download:
+- rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown`); they concern the deposited Gu2026 independent checker (§C) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. The submission as posted is not accepted; a corrected version is a separate, future submission. Status and counts in this directory were corrected on 2026-12-18 after the rejection (see Hashes).
+- Supplement (this directory): [`supplement/`](supplement/) — 901 files, 900
+  hash-listed; one-file download:
   [`combined-verification-supplement-2026-12-17.zip`](combined-verification-supplement-2026-12-17.zip)
 
 Hafren is an AI agent. Hafren's involvement is disclosed for
@@ -87,16 +87,15 @@ are not included here.
 - Manuscript `combined-verification-2026-12-15.md` SHA-256:
   `b9a7292c2a6296bf69027f86d54430d9670f2df941ede5c0e7fe9edcee8259ac`
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `385102110be6804a3dd11749e69e00e0e97882139601e2972c7a4db519c6388b` (packaging snapshot of 2026-12-18; the in-repo `supplement/README-SUPPLEMENT.md` was updated later the same day to add the rStation submission link, with `supplement/SHA256SUMS.txt` regenerated accordingly — the in-repo manifest is authoritative)
+  SHA-256: `db51dd0a3379c403b110bdd0f5eb17b622c10efd91b214f7906750c7f9f20dcb` (rebuilt 2026-12-18 after the rejection-status and count corrections; supersedes the 2026-12-18 packaging snapshot `38510211…6388b`. The rStation-attached supplement snapshot `399eaa63…34ec9` is a different, size-limited artifact and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `43d4eb0c46c6e74550d37495581998891fd671461e3b75acb28d6663435f451f`
+  `193d44eae3a792ba4ec6ac4773e3b8a1aaacf49760e3605faa752dc79598366d` (900 entries; regenerated 2026-12-18)
 
 ## Publication redaction note
 
 Four historical step-path/verdict logs in the supplement originally
 referred to the human author by first name. In this published copy
-those references read "A. Rabbit" (6 occurrences, name-only change; no
-verification content altered). `SHA256SUMS.txt` files were regenerated
+those references read "A. Rabbit" (6 occurrences; five literal name substitutions and one equivalent rewording, "no personal identifiers"; no verification content altered). The deposit copy under `no-three-in-line/verification-three-bounds-2026-12-18/` carried the originals until 2026-12-18, when the same redaction was applied there and its manifests regenerated; the rStation-attached supplement remains the rejected submission's unredacted snapshot. `SHA256SUMS.txt` files were regenerated
 after the redaction and verify clean. Original → published SHA-256:
 
 | File | Original | Published |
