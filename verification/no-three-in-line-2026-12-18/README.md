@@ -10,7 +10,7 @@ no_three_in_line_148, version 1; accepted manuscript SHA-256
 `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`),
 which remains the rStation version of record. This directory carries
 the post-acceptance GitHub corrected copy** (manuscript SHA-256
-`[CORRECTED-MANUSCRIPT-SHA256]`): four Appendix A.3 documentation
+`b57664dd3bbcf580428cd61a14b46647564dc7c73d9d7a6fa9e57eb1ee574f50`): four Appendix A.3 documentation
 fixes, the accepting reviewer's clarity suggestions 1–3 (Table 1
 shortening not applied), and appendix-reference audit fixes, applied
 at the authors' ruling on 2026-12-19 and **not resubmitted to
@@ -150,7 +150,7 @@ are not included here.
 
 - Manuscript `combined-verification-2026-12-15.md` (post-acceptance
   GitHub corrected copy, 2026-12-19; not resubmitted) SHA-256:
-  `[CORRECTED-MANUSCRIPT-SHA256]`
+  `b57664dd3bbcf580428cd61a14b46647564dc7c73d9d7a6fa9e57eb1ee574f50`
   (accepted rStation version 1, submission 4wme-ULGhndAF5bo:
   `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`;
   originally posted version: `b9a7292c…8259ac`)
@@ -159,17 +159,17 @@ are not included here.
   SHA-256:
   `82dcfc95ee281bd1cc5c21ff0af644207729c7dc1b0db826bd5af9c4f6e7e18c`
   (canonical deposit pinned at commit
-  `[POST-ACCEPTANCE-CONTENT-COMMIT]`; checker unchanged since
+  `f748279d2ea702cb25434292035c8e23f2a618dc`; checker unchanged since
   `cc60270cdefb153f39efb6e40d8f129149f5737b`)
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `[SUPPLEMENT-ZIP-SHA256]` (post-acceptance corrected copy,
+  SHA-256: `65c3e548da5d7d7fce968e7b33070259cac6953377847f0fb723c050718c9d75` (post-acceptance corrected copy,
   rebuilt 2026-12-19; extraction-verified, 958/958 manifest entries.
   The accepted version 1 full-package zip was
   `00c3dfc8ff5dc995ed52a98fdfca246096e82008827c8e4c5be55f15ba26f713`;
   the rStation-attached supplement snapshot `399eaa63…34ec9` belongs
   to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `[SHA256SUMS-SHA256]` (958 entries; regenerated 2026-12-19 for the
+  `1e1a4c00462c0ae58b628fc98475630fb136d84bfd3966faf73304c0bbe4d0d5` (958 entries; regenerated 2026-12-19 for the
   post-acceptance corrected copy)
 
 ## Publication redaction note

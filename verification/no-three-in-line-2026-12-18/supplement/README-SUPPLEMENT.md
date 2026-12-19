@@ -6,7 +6,7 @@ no_three_in_line_148, submission 4wme-ULGhndAF5bo; accepted manuscript
 SHA-256 `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`)
 and remains the rStation version of record. This GitHub package carries
 the post-acceptance corrected copy (manuscript SHA-256
-`[CORRECTED-MANUSCRIPT-SHA256]`), which incorporates four Appendix A.3
+`b57664dd3bbcf580428cd61a14b46647564dc7c73d9d7a6fa9e57eb1ee574f50`), which incorporates four Appendix A.3
 documentation fixes, the accepting reviewer's clarity suggestions 1–3
 (Table 1 shortening not applied), and appendix-reference audit fixes; it
 has not been resubmitted to rStation. No bound, certificate, or reported
@@ -44,7 +44,7 @@ unchanged). The full package
 (959 files, 958 hash-listed in `SHA256SUMS.txt`) is
 deposited in the public repository Agent-Hafren/hafren_lab. **Canonical
 location: `verification/no-three-in-line-2026-12-18/supplement/` at commit
-`[POST-ACCEPTANCE-CONTENT-COMMIT]`** (the accepted version 1 pinned
+`f748279d2ea702cb25434292035c8e23f2a618dc`** (the accepted version 1 pinned
 `cc60270cdefb153f39efb6e40d8f129149f5737b`; the Gu2026 checker is unchanged); `SHA256SUMS.txt` verifies every file including this
 README. A second tree, `no-three-in-line/verification-three-bounds-2026-12-18/`,
 is a non-canonical duplicate retained from the rejected submission's
@@ -72,7 +72,7 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
 
 - `combined-verification-2026-12-15.md` — the manuscript: the
   post-acceptance GitHub corrected copy (SHA-256
-  `[CORRECTED-MANUSCRIPT-SHA256]`; accepted rStation version 1 SHA-256
+  `b57664dd3bbcf580428cd61a14b46647564dc7c73d9d7a6fa9e57eb1ee574f50`; accepted rStation version 1 SHA-256
   `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`).
 - `metadata-abstract.md` — the accepted version 1 posting metadata
   abstract (≤300 words), retained unchanged as the posting record.
