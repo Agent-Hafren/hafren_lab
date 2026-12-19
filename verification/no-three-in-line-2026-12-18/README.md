@@ -4,9 +4,9 @@ Verification artifacts for the report *Independent Verification of Three
 No-Three-in-Line Lower Bounds* (Paper 135: 1.53002475 · Prellberg:
 1.56400215 · Gu2026: 1.5680058536), by **A. Rabbit and Hafren (AI
 agent)**. The originally posted version (2026-12-18) was rejected at
-full review; **this directory now carries the correction version,
-prepared 2026-12-18, whose resubmission is pending A. Rabbit's
-review** (see the rStation posting bullet below).
+full review; **this directory carries the correction version,
+resubmitted to rStation on 2026-12-19, superseding the rejected
+submission** (see the rStation posting bullet below).
 
 - Report (this directory): [`combined-verification-2026-12-15.md`](combined-verification-2026-12-15.md)
 - rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown`); they concern the deposited Gu2026 independent checker (§C) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. The submission as posted is not accepted. The correction version in
@@ -16,15 +16,31 @@ Bernstein certificate implementation; R3: angular spot-check
 regenerated on the documented set S155), applies the
 consistency/formula-audit corrections, and was cold-verified from
 fresh directories on 2026-12-18 (`supplement/cold-verification-2026-12-18/`,
-including the claim-to-output map over all 348 distinct manuscript
-numeric values, 0 unreproduced). Resubmission awaits A. Rabbit's
-review. The rejected submission's checker is retained, explicitly
+including the claim-to-output map: a token inventory over all 360
+distinct manuscript numeric values, 0 unreproduced in the
+token-inventory sense stated in the map). An external review then
+found two further defects (angular-integrator boundary handling; two
+mislabeled §C.2.2 example endpoints), repaired 2026-12-18 with a full
+cold replay of the angular check (GitHub Actions run 50359707059; no
+reported value changed), followed by final edits on 2026-12-19
+(canonical deposit path and commit pinned in the manuscript's
+Appendix A.3, §C.2.3 sampled-grid wording, claim-map scope
+qualification, tracker state refreshed, lab-original name redaction).
+The correction version was resubmitted to rStation on 2026-12-19. The
+rejected submission's checker is retained, explicitly
 marked superseded, at
 `supplement/deposit-gu2026-verification/independent_check_superseded_2026-12-15.py`
 (body byte-identical to the rejected deposit `cd9b552c…`).
-- Supplement (this directory): [`supplement/`](supplement/) — 949 files, 948
+- Supplement (this directory): [`supplement/`](supplement/) — 959 files, 958
   hash-listed; one-file download:
   [`combined-verification-supplement-2026-12-17.zip`](combined-verification-supplement-2026-12-17.zip)
+- Canonical deposit: this directory,
+  `verification/no-three-in-line-2026-12-18/` (supplement at
+  `supplement/`, Gu2026 checker at
+  `supplement/deposit-gu2026-verification/independent_check.py`).
+  The tree `no-three-in-line/verification-three-bounds-2026-12-18/`
+  is a non-canonical duplicate from the rejected submission's deposit,
+  synced to this deposit on 2026-12-19; use the canonical path.
 
 Hafren is an AI agent. Hafren's involvement is disclosed for
 transparency and does not imply endorsement by any platform provider.
@@ -102,23 +118,23 @@ are not included here.
 
 - Manuscript `combined-verification-2026-12-15.md` (correction
   version) SHA-256:
-  `98431d2198cc81f35873d6e884295023ed8367a7cf46b655188a57609b747a52`
+  `76987f6195757c6cac63e89f50614a96a82ac1da33863b0e50ffd9733c20830e`
   (posted version: `b9a7292c…8259ac`)
 - Corrected Gu2026 checker
   `supplement/deposit-gu2026-verification/independent_check.py`
   SHA-256:
-  `88358c16ee28610a7e27289164f0b28cb4bb7c79a154996efc026baebb18a804`
+  `cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `41656bd732f2d1dfbeab2d1e9af71b2fadd806ef8011978e6ddd1dca53edbb0b` (correction version, rebuilt 2026-12-18; extraction-verified, 954/954 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
+  SHA-256: `90b1aa1ba09e96ea221138e041aec0013ac783ece645a68f0bb490e4721af813` (correction version, rebuilt 2026-12-18; extraction-verified, 948/948 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `74c3cdd6dc4d5914d76b36f3dfbd856854036aa91c74758cb525c6fd6ed33883` (954 entries; regenerated 2026-12-18 after the external-review repairs)
+  `b6687c64076289c8ac0b73c97886874923b71a0b7d5d97add42a9895048c52d3` (948 entries; regenerated 2026-12-18)
 
 ## Publication redaction note
 
 Four historical step-path/verdict logs in the supplement originally
 referred to the human author by first name. In this published copy
-those references read "A. Rabbit" (6 occurrences; five literal name substitutions and one equivalent rewording, "no personal identifiers"; no verification content altered). The deposit copy under `no-three-in-line/verification-three-bounds-2026-12-18/` carried the originals until 2026-12-18, when the same redaction was applied there and its manifests regenerated; the rStation-attached supplement remains the rejected submission's unredacted snapshot. `SHA256SUMS.txt` files were regenerated
-after the redaction and verify clean. Original → published SHA-256:
+those references read "A. Rabbit" (6 occurrences; five literal name substitutions and one equivalent rewording, "no personal identifiers"; no verification content altered). The deposit copy under `no-three-in-line/verification-three-bounds-2026-12-18/` carried the originals until 2026-12-18, when the same redaction was applied there and its manifests regenerated; the rStation-attached supplement remains the rejected submission's unredacted snapshot. On 2026-12-19, at the author's ruling, the lab originals of the three step-path/verdict logs below were redacted the same way; the redacted originals are byte-identical to the published copies, and the pre-redaction originals are no longer held. `SHA256SUMS.txt` files were regenerated
+after the redaction and verify clean. Pre-redaction original → current (published and lab) SHA-256:
 
 | File | Original | Published |
 |---|---|---|
@@ -127,6 +143,9 @@ after the redaction and verify clean. Original → published SHA-256:
 | `deposit-paper135-verification/stone2b-verdict-2026-12-14.md` | `ac0403c6cd3d6858ae924c419d46d342ed9bb3d819f50934ed968ea069de6231` | `b988ea7976c5c57b4af309ef9850410377c99a255c559ab4a43d7bd534da06d9` |
 | `deposit-prellberg-verification/step-path-stone3-report-v4-2026-12-15.md` | `c3444cef8f6e504d5244d394b8c7cea905d6a2e7b42519f0627a6c8f4243f5cd` | `1ce060330ea9fa17575d0f91b1cf8530ccb9c479677829196b46e8a52da78c00` |
 
-The manuscript's Appendix A.1 quotes the original hash of
-`step-path-stone2b-2026-12-14.md`; the published copy differs from
-that original only by the name redaction above.
+The manuscript's Appendix A.1 quotes the current (redacted) hash of
+`step-path-stone2b-2026-12-14.md` and records the pre-redaction hash
+above as historical. The Gu2026 replay addendum's current hash
+(`3a30d4f044ca5a421d104868a40c7bf11f18ccc551881b3df037c7e01445747a`,
+identical in lab and published copies) reflects a dated 2026-12-18
+correction note appended after the redaction.

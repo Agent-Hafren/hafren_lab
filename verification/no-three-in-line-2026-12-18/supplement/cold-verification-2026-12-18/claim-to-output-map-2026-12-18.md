@@ -2,7 +2,9 @@
 
 Manuscript: `combined-verification-2026-12-15.md` (correction version; hash in change log §16).
 Method: every distinct numeric token extracted by `campaign/cold-verify/scripts/extract_numbers.py`
-(1,601 occurrences, 348 distinct values; `manuscript-numbers.tsv` / `manuscript-numbers-full.tsv`)
+(1,710 occurrences, 360 distinct values; `manuscript-numbers.tsv` / `manuscript-numbers-full.tsv`;
+extraction re-run 2026-12-19 on the resubmission manuscript — 12 tokens added by the
+external-review repairs and the 2026-12-19 final edits are mapped in the addendum table at the end)
 is mapped below to the artifact and command that reproduce it in the cold runs of 2026-12-18
 (fresh directories under `campaign/cold-verify/`; logs in `campaign/cold-verify/logs/`), or to its
 re-derivation / archive source. Verdicts: REPRODUCED (cold run output matches), RE-DERIVED §x
@@ -10,7 +12,7 @@ re-derivation / archive source. Verdicts: REPRODUCED (cold run output matches), 
 POINT-ESTIMATE (floating quadrature/Monte Carlo corroboration, labelled as such in the manuscript),
 ARCHIVE (bibliographic, dating, claimant-pin, or run-record value verified against its record).
 
-Counts: 348 distinct values mapped; verdict distribution: {'REPRODUCED': 294, 'ARCHIVE': 26, 'RE-DERIVED §A.2': 2, 'POINT-ESTIMATE': 19, 'RE-DERIVED §B.3.1': 2, 'RE-DERIVED §B.2': 2, 'RE-DERIVED §B.3.3': 1, 'RE-DERIVED §B.4.3': 1, 'RE-DERIVED §C.2.1': 1}. Unreproduced: 0.
+Counts: 360 distinct values mapped; verdict distribution: {'REPRODUCED': 300, 'ARCHIVE': 32, 'RE-DERIVED §A.2': 2, 'POINT-ESTIMATE': 19, 'RE-DERIVED §B.3.1': 2, 'RE-DERIVED §B.2': 2, 'RE-DERIVED §B.3.3': 1, 'RE-DERIVED §B.4.3': 1, 'RE-DERIVED §C.2.1': 1}. Unreproduced: 0. Scope of this result: it is a token-inventory result — every extracted numeric token is mapped below to a cold-run output, re-derivation, point-estimate source, or archive record. Some rows establish only that the token appears in the cited log or output, which does not by itself verify the claim's context; the stage-level records remain the evidence for the claims they support. This map is an inventory of numeric-token provenance, not a complete claim-level verification.
 
 ## Cold-run stage summary (commands in `logs/00-summary.txt`)
 
@@ -41,11 +43,12 @@ Counts: 348 distinct values mapped; verdict distribution: {'REPRODUCED': 294, 'A
 All 15 MISMATCH items (C1–C10, N1–N14 as applicable) and 5 SOURCE-AMBIGUOUS items were applied
 in part 1 (change log §§14–15); routes R1 (F59–F61), R2 (F65), R3 (F67) are now REPRODUCED by the
 cold runs above (capacity/bernstein/controls/y0 stages of merged checker cf256c88…f55). Ledger-only
-routes (F23, F29, F47) carry manuscript citations to the deposited ledgers per N11. No formula entry
-remains without a re-derivation, code reproduction, or cited source. Per-entry verdicts: see the
+routes (F23, F29, F47) carry manuscript citations to the deposited ledgers per N11. Every F1–F72
+inventory entry has a re-derivation, code reproduction, or cited source route; this is inventory
+coverage of the formula list, not in-context verification of every formula use. Per-entry verdicts: see the
 formula audit §1 tables (MATCH 52; MISMATCH 15 → corrected; SOURCE-AMBIGUOUS 5 → quoted/cited).
 
-## Value map (348 distinct values)
+## Value map (360 distinct values; token inventory)
 
 | Value | § (first) | Artifact | Command / source | Observed | Verdict |
 |---|---|---|---|---|---|
@@ -365,7 +368,8 @@ formula audit §1 tables (MATCH 52; MISMATCH 15 → corrected; SOURCE-AMBIGUOUS 
 | 0.9262505487 | L294 | gu2026/bernstein_stage.json | bernstein | max_ratio1 decimal 0.926250548693253932 | REPRODUCED |
 | 0.92625 | L294 | logs/gu-controls.log | cold stage (see 00-summary.txt) | value present in gu-controls.log | REPRODUCED |
 | 0.93085 | L294 | logs/gu-bernstein.log | cold stage (see 00-summary.txt) | value present in gu-bernstein.log | REPRODUCED |
-| 0.9893119247 | L294 | gu2026/bernstein_stage.json | bernstein | max_ratio2_lo decimal 0.989311924692013453 | REPRODUCED |
+| 0.9893119247 | L294 | gu2026/bernstein_stage.json | bernstein | max_ratio2_lo decimal 0.989311924692013453 (bracket lower bound; largest value observed on the sampled grid; true grid max ≤ 0.9895491358) | REPRODUCED |
+| 0.989549 | L294 | gu2026/bernstein_stage.json | bernstein | max_ratio2_hi decimal 0.989549135810201562 (at t=239/240) | REPRODUCED |
 | 0.98931 | L294 | gu2026/bernstein_stage.json | bernstein | ratio2 bracket lo rounded | REPRODUCED |
 | 0.99275 | L294 | logs/gu-bernstein.log | cold stage (see 00-summary.txt) | value present in gu-bernstein.log | REPRODUCED |
 | 99 | L294 | logs/gu-bernstein.log | cold stage (see 00-summary.txt) | value present in gu-bernstein.log | REPRODUCED |
@@ -428,8 +432,20 @@ Replay reproduction of the values this addendum touches:
 | 0 (boundary Y0) | §C.2.4 sentence | deposit y0-results.json boundary_controls | y0 --grid361 | (1,0)/(0,1) at (0.75,0.75): exact 0 both integrators | REPRODUCED |
 | 834739/10000 | §C.2.4 sentence (control) | deposit y0-results.json boundary_controls | y0 --grid361 | diagonal (1,1) exact fraction | REPRODUCED |
 | 0.99692725 / 0.99844706 | §C.2.2 | external-review-replay/corners.json | corners --json | [8,10] right u=10 / [18,20] right u=20; ok=true | REPRODUCED |
+| 241 | §C.2.3 | gu2026/bernstein_stage.json | bernstein | grid t=k/240, k=0..240 (241 exact Fraction values) | REPRODUCED |
+| 8,10 / 18,20 | §C.2.2 | external-review-replay/corners.json | corners --json | intervals [8,10] / [18,20] vertex bounds | REPRODUCED |
+| 834739 / 10000 | A.3 | deposit y0-results.json boundary_controls | y0 --grid361 | diagonal (1,1) exact 834739/10000 | REPRODUCED |
+| 370 | A.3 | external-review-replay record | GHA run 50359707059 | y0 stage wall time 370 s | ARCHIVE |
+| 50359707059 | A.3 | GitHub Actions run record | — | cold replay run ID | ARCHIVE |
+| 50359707059, | A.3 | GitHub Actions run record | — | same run ID (extraction token with trailing comma) | ARCHIVE |
+| 19, | Summary, References | dating token | — | 2026-12-19 posting/access date | ARCHIVE |
+| 1.5681135580927 | Summary, ref [6] | tracker 98a main 4d32733b (2026-12-19 live read) | — | [NW2026-98aR2] best unasterisked bound listed | ARCHIVE |
+| 1.568320049862615 | Summary, ref [6] | tracker 98a main 4d32733b (2026-12-19 live read) | — | [Pre2026h] best asterisked bound listed | ARCHIVE |
 
 Cross-environment note: replay S155 float values differ from the repair-VM
-record by at most 4.4×10⁻¹⁴ (maximum at a non-boundary point); every
-manuscript value above reproduces at its stated precision. Map remains at
-0 unreproduced.
+record by at most 4.4×10⁻¹⁴ (maximum at a non-boundary point); every value
+in the addendum table above reproduces at its stated precision. The map
+remains at 0 unreproduced in the token-inventory sense defined in the
+header: every extracted numeric token is mapped to a reproducing artifact;
+rows citing a log or output establish the token's presence there, not
+verification of the surrounding claim in context.

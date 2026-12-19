@@ -1,14 +1,16 @@
-# Superseded and pending artifacts — Gu2026 deposit, 2026-12-18
+# Superseded and pending artifacts — Gu2026 deposit, 2026-12-18 (updated 2026-12-19)
 
 This note distinguishes, explicitly and permanently, the superseded
 programs and stage files in this deposit from the corrected
 evidence. Nothing listed here as superseded may be cited as support
 for manuscript §C.2. The corrected checker is
 `independent_check.py` (SHA-256
-`88358c16ee28610a7e27289164f0b28cb4bb7c79a154996efc026baebb18a804`),
+`82dcfc95ee281bd1cc5c21ff0af644207729c7dc1b0db826bd5af9c4f6e7e18c`),
 repairs R1/R2/R3 integrated plus the 2026-12-18 external-review
 boundary repair (angular integrators implement $\rho=0$ on cell
-boundaries exactly; see below),
+boundaries exactly; see below) and the 2026-12-19 §C.2.3
+note-string alignment (no computation differs from the
+boundary-repaired checker),
 with documented commands `capacity`, `corners`, `kernel`,
 `bernstein`, `controls`, `y0 --grid361`, and `all`.
 
@@ -50,6 +52,21 @@ with documented commands `capacity`, `corners`, `kernel`,
   implements the boundary convention exactly (segment-midpoint
   guard; axis-theta snap with coincident-pair zeroing) and carries
   regression controls (`boundary_controls` in `y0-results.json`).
+- `independent_check_superseded_2026-12-19-note-alignment.py` —
+  the boundary-repaired checker as replayed by the external
+  reviewer in round 2 and used for the GitHub Actions cold replay
+  run 50359707059 that generated `y0-results.json`. Body
+  byte-identical to that checker (SHA-256
+  `88358c16ee28610a7e27289164f0b28cb4bb7c79a154996efc026baebb18a804`);
+  a SUPERSEDED header was prepended 2026-12-19, so this file's own
+  SHA-256 is
+  `c37bd2c968da2039cd87b80a6de505d46b58ab488a944c60cceb8833c394fbd7`.
+  Superseded 2026-12-19 by the §C.2.3 note-string alignment only:
+  the corrected checker differs in the `manuscript_note` string
+  emitted by the `bernstein` stage (ratio1 exact grid maximum;
+  ratio2 largest observed bracket lower bound). No computation
+  differs; regenerated `bernstein_stage.json` is byte-identical
+  except that note string, and the `y0` stage code is unchanged.
 
 ## Superseded stage files
 

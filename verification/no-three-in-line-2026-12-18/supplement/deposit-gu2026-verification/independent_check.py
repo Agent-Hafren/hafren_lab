@@ -1763,8 +1763,11 @@ def run_certificates():
                 "all_sampled_below_1":
                     cc["ratio_sampling"]["all_sampled_below_1"],
                 "manuscript_note": "manuscript ratios 0.914/0.986 match "
-                    "sampling to t=99/100 only; sampled maxima on [0,1] "
-                    "are larger (see report) but <1",
+                    "sampling to t=99/100 only; on the grid t=k/240 over "
+                    "[0,1], ratio1 attains its exact grid maximum at t=1 "
+                    "and ratio2's largest observed bracket lower bound is "
+                    "at t=1 (true grid maximum bracketed; see report "
+                    "section C.2.3); both <1",
             },
             "cross_checks_sampling_ok": cc["sampling_ok"],
             "pass": passed,
