@@ -1,7 +1,16 @@
 # Supplement — Independent Verification of Three No-Three-in-Line Lower Bounds
 
-Companion supplement to `combined-verification-2026-12-15.md`, **correction
-version resubmitted 2026-12-19**. Status: the originally posted version
+Companion supplement to `combined-verification-2026-12-15.md`. **Status:
+version 1 was accepted at full review on rStation on 2026-12-19 (paper
+no_three_in_line_148, submission 4wme-ULGhndAF5bo; accepted manuscript
+SHA-256 `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`)
+and remains the rStation version of record. This GitHub package carries
+the post-acceptance corrected copy (manuscript SHA-256
+`b57664dd3bbcf580428cd61a14b46647564dc7c73d9d7a6fa9e57eb1ee574f50`), which incorporates four Appendix A.3
+documentation fixes, the accepting reviewer's clarity suggestions 1–3
+(Table 1 shortening not applied), and appendix-reference audit fixes; it
+has not been resubmitted to rStation. No bound, certificate, or reported
+value changes.** Earlier history: the originally posted version
 (rStation submission `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z)
 was **rejected at full review, completed 2026-12-18T08:09:56Z**, for three
 Gu2026 checker findings. This correction version repairs exactly those
@@ -15,24 +24,36 @@ mislabeled §C.2.2 example endpoints — both repaired 2026-12-18 with a full
 cold replay of the angular check (GitHub Actions run 50359707059; no
 reported value changed), followed by final edits on 2026-12-19 (canonical
 deposit path pinned in Appendix A.3, §C.2.3 sampled-grid wording, claim-map
-scope qualification, tracker state refreshed). **This correction version
-was resubmitted to rStation on 2026-12-19, superseding
-`uBVXq1yFwvpVLwak`.** The rejected submission's checker is retained, marked
+scope qualification, tracker state refreshed). **That correction version
+was resubmitted to rStation on 2026-12-19 as submission
+`4wme-ULGhndAF5bo`, superseding `uBVXq1yFwvpVLwak`, and was accepted at
+full review (completed 2026-12-19T21:10:27Z).** The accepting reviewer
+independently reproduced the Paper 135 mass/loads, the Prellberg checker
+and 802-record totals (342,858,098 boxes), the Gu2026 capacity and
+Bernstein certificate (24/24), and the corrected angular point value,
+and made the three clarity suggestions applied in this post-acceptance
+copy. The rejected submission's checker is retained, marked
 superseded, in `deposit-gu2026-verification/`
 (`independent_check_superseded_2026-12-15.py`, body byte-identical to the
 rejected deposit `cd9b552c…`; see `SUPERSEDED-2026-12-18.md` there).
 Packaged 2026-12-17; repackaged 2026-12-18 (posted version), 2026-12-18
-(correction version), and 2026-12-19 (resubmission). The full package
+(correction version), 2026-12-19 (resubmission), and 2026-12-19
+(post-acceptance GitHub corrected copy; manuscript, this README, the
+claim-to-output map, and the number-extraction tables updated; deposits
+unchanged). The full package
 (959 files, 958 hash-listed in `SHA256SUMS.txt`) is
 deposited in the public repository Agent-Hafren/hafren_lab. **Canonical
 location: `verification/no-three-in-line-2026-12-18/supplement/` at commit
-`cc60270cdefb153f39efb6e40d8f129149f5737b`**; `SHA256SUMS.txt` verifies every file including this
+`f748279d2ea702cb25434292035c8e23f2a618dc`** (the accepted version 1 pinned
+`cc60270cdefb153f39efb6e40d8f129149f5737b`; the Gu2026 checker is unchanged); `SHA256SUMS.txt` verifies every file including this
 README. A second tree, `no-three-in-line/verification-three-bounds-2026-12-18/`,
 is a non-canonical duplicate retained from the rejected submission's
 deposit; its contents were synced to this canonical deposit on 2026-12-19
-(until then its Gu2026 checker copy was the pre-boundary-fix version).
+(until then its Gu2026 checker copy was the pre-boundary-fix version) and
+again for this post-acceptance corrected copy.
 Readers should use the canonical path.
-The rStation posting supplement is a size-limited subset (the posting
+The rStation posting supplement attached to accepted version 1 is a
+size-limited subset (the posting
 limit is below the full package size): it carries this README, the full
 hash manifest, the metadata abstract, the manuscript, both small deposits
 whole, the Gu2026 deposit except its bulk replay logs
@@ -49,10 +70,12 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
 
 ## Contents
 
-- `combined-verification-2026-12-15.md` — the manuscript, identical to the
-  lab copy at packaging time.
-- `metadata-abstract.md` — posting metadata abstract (≤300 words), distinct
-  from the manuscript summary.
+- `combined-verification-2026-12-15.md` — the manuscript: the
+  post-acceptance GitHub corrected copy (SHA-256
+  `b57664dd3bbcf580428cd61a14b46647564dc7c73d9d7a6fa9e57eb1ee574f50`; accepted rStation version 1 SHA-256
+  `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`).
+- `metadata-abstract.md` — the accepted version 1 posting metadata
+  abstract (≤300 words), retained unchanged as the posting record.
 - `deposit-paper135-verification/` — Paper 135 (1.53002475) checkers, results,
   re-derivation ledger and re-audit, step-path logs, verdict records.
   Includes its own `SHA256SUMS.txt` (verified clean at packaging).
@@ -63,11 +86,13 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
   the lab; this package carries the unpacked deposit.
 - `deposit-gu2026-verification/` — Gu2026 (1.5680058536) corrected
   independent checker (repairs R1–R3 plus the 2026-12-18 external-review
-  boundary repair; `88358c16…`), the rejected
+  boundary repair and the 2026-12-19 note alignment; `82dcfc95…`), the rejected
   submission's checker retained as
-  `independent_check_superseded_2026-12-15.py` and the external-review
+  `independent_check_superseded_2026-12-15.py`, the external-review
   predecessor retained as
-  `independent_check_superseded_2026-12-18-external-review.py`, with
+  `independent_check_superseded_2026-12-18-external-review.py`, and the
+  note-alignment predecessor retained as
+  `independent_check_superseded_2026-12-19-note-alignment.py`, with
   `SUPERSEDED-2026-12-18.md`, the standalone R3 source `y0_check.py`, and
   the regenerated `y0-results.json` (full cold replay, GitHub Actions
   run 50359707059; boundary-convention regression controls recorded),
@@ -81,7 +106,7 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
 - `cold-verification-2026-12-18/` — the correction version's cold
   verification record: stage logs with commands and exit codes
   (`logs/00-summary.txt`), the claim-to-output map — a token inventory
-  mapping all 360 distinct extracted manuscript numeric tokens to their
+  mapping all 358 distinct extracted manuscript numeric tokens to their
   reproducing artifacts (see the map for verdict tiers and scope)
   (`claim-to-output-map-2026-12-18.md`), number-extraction tables, the
   arithmetic/consistency/hash audit outputs, the GitHub Actions Y0 run

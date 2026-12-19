@@ -1,361 +1,359 @@
 value	count	sections	first_line
-135	16	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Section A. Paper 135: the 1.53002475 bound;Summary	3
+135	19	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections;References;Section A. Paper 135: the 1.53002475 bound;Summary	3
 1.53002475	9	1. The problem, frontier, and verification method;A.1 What is being verified;A.4 Conclusion for this bound;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Section A. Paper 135: the 1.53002475 bound;Summary	3
 1.56400215	15	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.5 Conclusion for this bound;C.3 Analytic re-derivation;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Section B. Prellberg: the 1.56400215 bound;Summary	3
 1.5680058536	11	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.4 Conclusion for Gu2026;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Section C. Gu2026: the 1.5680058536 bound;Summary	3
-2026	101	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;A.4 Conclusion for this bound;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.3 Withdrawal of the earlier gap claim;B.5 Conclusion for this bound;C.1 What is being verified;Corrections in this version;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Summary	5
-12	116	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;A.4 Conclusion for this bound;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.3 Withdrawal of the earlier gap claim;B.5 Conclusion for this bound;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.4 Angular certificate;Corrections in this version;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Summary	5
-19	25	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Pillar 1: certificate replay;A.3 Gu2026 and Als2026 inputs and code;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References;Summary	5
+2026	103	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;A.4 Conclusion for this bound;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.3 Withdrawal of the earlier gap claim;B.5 Conclusion for this bound;C.1 What is being verified;Corrections in this version;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections;References;Summary	5
+12	118	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;A.4 Conclusion for this bound;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.3 Withdrawal of the earlier gap claim;B.5 Conclusion for this bound;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.4 Angular certificate;Corrections in this version;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections;References;Summary	5
+19	26	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Pillar 1: certificate replay;A.3 Gu2026 and Als2026 inputs and code;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections;References;Summary	5
+1	160	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.2 Numerical corroboration;B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Corrections in this version;Gu2026 and Als2026 mass quantities;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections;References;Summary	5
+256	17	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;C.2.1 Inputs and exact recomputations;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections	5
+3	51	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.2 Numerical corroboration;B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.4 Angular certificate;C.3 Analytic re-derivation;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;Post-acceptance GitHub corrections;References	5
 18	26	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.3.3 Enclosure logic;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate;Corrections in this version;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56;References	5
 1,	5	1. The problem, frontier, and verification method;A.4 Conclusion for this bound;B.2 Line pillar and scaling (exact, independent);C.1 What is being verified;Paper 135: 1.53002475 · Prellberg: 1.56400215 · Gu2026: 1.56	5
 342,858,098	12	1. The problem, frontier, and verification method;Author Contributions;B.3.1 Tiers;B.3.4 Bound and the completed recomputation;Summary	11
 05	4	1. The problem, frontier, and verification method;Corrections in this version;References	19
 09	1	Corrections in this version	19
-1	146	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.2 Numerical corroboration;B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Corrections in this version;Gu2026 and Als2026 mass quantities;References;Summary	19
 96	11	1. The problem, frontier, and verification method;C.1 What is being verified;C.3 Analytic re-derivation;Corrections in this version;Gu2026 and Als2026 mass quantities;References	19
 224	6	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.3 Bernstein certificates;Corrections in this version	19
 155	5	1. The problem, frontier, and verification method;C.2.4 Angular certificate;Corrections in this version	19
 802	23	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3 Angular certificate (tiers stated);B.3.1 Tiers;B.3.4 Bound and the completed recomputation;B.5 Conclusion for this bound;Corrections in this version;Summary	19
-0	23	A.1 What is being verified;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Corrections in this version	19
-2	173	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.2 The numbers near $K$;B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.2 Numerical corroboration;B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;References;Summary	25
-6120099	3	1. The problem, frontier, and verification method;A.1 What is being verified;Summary	25
-4000000	5	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;Summary	25
-4,	7	1. The problem, frontier, and verification method;B.1 What is being verified;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;Summary	26
-5	31	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.4 Sweep analysis re-derivation;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;References;Summary	26
-8	34	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;B.2 Line pillar and scaling (exact, independent);C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References;Summary	27
-2312118711540664051	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.4 Conclusion for Gu2026;Summary	27
-1474560000000000000	7	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.4 Conclusion for Gu2026;References;Summary	27
-1.568005853638	4	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;Summary	27
-17	6	A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;B.5 Conclusion for this bound;References;Summary	29
-6	29	1. The problem, frontier, and verification method;A.3 Pillar 2: re-derivation of the lifting proof;A.4 Conclusion for this bound;B.5 Conclusion for this bound;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References;Summary	29
-1.5681120125276	2	References;Summary	29
-19,	2	References;Summary	29
-1.5681135580927	2	References;Summary	29
-1.568320049862615	2	References;Summary	29
-1445069063	14	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	43
-921600000	10	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	43
-1.568000285373	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	43
-2000001	9	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	44
-2000000	13	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	44
-963379857023021	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	44
-614400000000000	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	44
-1.568001069	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	44
-100000073	4	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	46
-10	31	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate;Gu2026 and Als2026 mass quantities	46
-1.00000073	5	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	46
-8,	10	C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.4 Angular certificate;Gu2026 and Als2026 mass quantities	46
-4	46	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	46
-1.00000074	3	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	46
-9	20	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent);C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;Gu2026 and Als2026 mass quantities;References	46
-1.5680014457	5	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities	46
-4.4	7	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities	46
-4.78	3	C.1 What is being verified;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	46
-3	48	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.2 Numerical corroboration;B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.4 Angular certificate;C.3 Analytic re-derivation;References	52
-1.5630813	2	1. The problem, frontier, and verification method;References	52
-7	13	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;C.1 What is being verified;C.2.4 Angular certificate;C.3 Analytic re-derivation;References	52
-0,	6	1. The problem, frontier, and verification method;A.1 What is being verified;B.3.3 Enclosure logic;C.1 What is being verified;C.2.3 Bernstein certificates	58
-2,	9	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof;B.2 Line pillar and scaling (exact, independent);C.2.1 Inputs and exact recomputations;References	58
-3966091	4	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay	66
-1.9830455	3	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay	66
-997999933	2	1. The problem, frontier, and verification method;A.1 What is being verified	66
-1000000000	5	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay	66
-211,594	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-158,613	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-14	26	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Pillar 1: certificate replay;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;References	66
-999998831	1	1. The problem, frontier, and verification method	66
-537,848	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-403,211	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-13	3	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;B.3.2 The numbers near $K$	66
-536	6	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-500	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-80020	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-32	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-1,440	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-65,536	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-80,23	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-80	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-0.991876967	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-1.30	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-1.56	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	66
-3.1	5	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof	66
-12480795587	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	67
-8000000000	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	67
-1.9938002325	4	1. The problem, frontier, and verification method;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent)	67
-3.27347	8	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;B.1 What is being verified;B.3 Angular certificate (tiers stated);B.3.1 Tiers;B.3.2 The numbers near $K$	67
-1.56400215113	3	1. The problem, frontier, and verification method;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent)	67
-2612	3	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;References	67
-07	1	1. The problem, frontier, and verification method	67
-12,	1	1. The problem, frontier, and verification method	67
-11	2	1. The problem, frontier, and verification method;C.1 What is being verified	67
-3.28986	5	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;References	67
-1.56010137693	3	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;References	67
-328986	2	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code	67
-327347	4	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;B.3.3 Enclosure logic	67
-100000	2	1. The problem, frontier, and verification method;B.3.3 Enclosure logic	67
-342,857,528	1	1. The problem, frontier, and verification method	67
-4484667	2	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code	67
-257,143,774	2	1. The problem, frontier, and verification method;B.3.1 Tiers	67
-14,	3	1. The problem, frontier, and verification method;B.3.1 Tiers	67
-32,161,866	1	1. The problem, frontier, and verification method	67
-797520093	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	67
-400000000	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	67
-3.27336	3	1. The problem, frontier, and verification method;B.3.2 The numbers near $K$	67
-3.26949	2	1. The problem, frontier, and verification method;B.3.2 The numbers near $K$	67
-3.20000	2	1. The problem, frontier, and verification method;B.3.1 Tiers	67
-98	5	1. The problem, frontier, and verification method;B.1 What is being verified;C.1 What is being verified;C.4 Conclusion for Gu2026;References	68
-196608	2	1. The problem, frontier, and verification method;C.1 What is being verified	68
-3,	4	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;C.2.1 Inputs and exact recomputations	68
-24	8	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;B.2 Line pillar and scaling (exact, independent);B.4.2 Numerical corroboration;C.2.3 Bernstein certificates	68
-16	11	1. The problem, frontier, and verification method;A.3 Pillar 2: re-derivation of the lifting proof;C.2.4 Angular certificate	68
-0.439	2	1. The problem, frontier, and verification method;C.2.3 Bernstein certificates	68
-0.0437	2	1. The problem, frontier, and verification method;C.2.3 Bernstein certificates	68
-0.00458	2	1. The problem, frontier, and verification method;C.2.3 Bernstein certificates	68
-13,	1	1. The problem, frontier, and verification method	69
-512	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-5,380,940	4	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-4,625,529	4	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-8422049967282687	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-2560	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-3.289863	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-3.14159265	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-256	13	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;C.2.1 Inputs and exact recomputations	69
-795012	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	69
-90,90	3	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations	69
-28	4	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation	69
-149833	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	69
-150000	1	1. The problem, frontier, and verification method	69
-3.289863268470	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-4.8126	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-303964	3	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-1.4628	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-20	10	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate	69
-3.285596	3	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.4 Angular certificate	69
-0.75	6	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.4 Angular certificate	69
-0.998703	3	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.4 Angular certificate	69
-8.75	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-7.8	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	69
-1.5347854861	1	1. The problem, frontier, and verification method	73
-704	1	1. The problem, frontier, and verification method	75
-01	1	1. The problem, frontier, and verification method	75
-49	1	1. The problem, frontier, and verification method	75
-03	1	1. The problem, frontier, and verification method	75
-927	1	1. The problem, frontier, and verification method	77
-00	1	1. The problem, frontier, and verification method	77
-31	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	77
-48	1	1. The problem, frontier, and verification method	77
-3.295003411	2	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code	79
-1.00156242	2	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code	79
-3.287559536	2	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code	79
-2398399	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	79
-1200000	4	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;C.2.1 Inputs and exact recomputations	79
-1.9986658333	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	79
-0.0013327076	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	79
-1759	3	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations	79
-25	3	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation	79
-9282243	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	79
-12500000000000	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	79
-35	1	1. The problem, frontier, and verification method	81
-41	3	1. The problem, frontier, and verification method;B.1 What is being verified;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction	81
-0,1	6	A.1 What is being verified;B.1 What is being verified;B.4.3 Withdrawal of the earlier gap claim;C.2.3 Bernstein certificates;C.3 Analytic re-derivation	87
-1,1	5	A.1 What is being verified;A.2 Pillar 1: certificate replay;B.2 Line pillar and scaling (exact, independent);B.4.3 Withdrawal of the earlier gap claim	89
-2.1	1	A.1 What is being verified	101
-0.997999933	1	A.1 What is being verified	102
-0.0169545	2	A.1 What is being verified;A.2 Pillar 1: certificate replay	103
-0.002000067	2	A.1 What is being verified;A.2 Pillar 1: certificate replay	103
-1242399	1	A.2 Pillar 1: certificate replay	109
-1000000	1	A.2 Pillar 1: certificate replay	109
-5430253	1	A.2 Pillar 1: certificate replay	109
-6000000	1	A.2 Pillar 1: certificate replay	109
-2714657	1	A.2 Pillar 1: certificate replay	109
-10717047	1	A.2 Pillar 1: certificate replay	109
-20000000	1	A.2 Pillar 1: certificate replay	109
-520381	1	A.2 Pillar 1: certificate replay	109
-669569	2	A.2 Pillar 1: certificate replay	110
-700000	2	A.2 Pillar 1: certificate replay	110
-0.991877186735687	1	A.2 Pillar 1: certificate replay	114
-0.991646793	1	A.2 Pillar 1: certificate replay	114
-0.992107659	1	A.2 Pillar 1: certificate replay	114
-200000000	1	A.2 Pillar 1: certificate replay	116
-20808673205445	1	A.2 Pillar 1: certificate replay	116
-20,1	1	A.2 Pillar 1: certificate replay	116
-1.027568	1	A.2 Pillar 1: certificate replay	116
-1.028549	1	A.2 Pillar 1: certificate replay	116
-61	1	A.2 Pillar 1: certificate replay	118
-200	4	A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.4.2 Numerical corroboration	118
-990	1	A.2 Pillar 1: certificate replay	118
-178	1	A.2 Pillar 1: certificate replay	118
-30	2	A.2 Pillar 1: certificate replay;C.2.2 Outside-chord bound and kernel identities	118
-0.6974	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-000	2	A.3 Pillar 2: re-derivation of the lifting proof	124
-121	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-122	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-5,	3	A.3 Pillar 2: re-derivation of the lifting proof;B.3.3 Enclosure logic	124
-158	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-160	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-91	3	A.3 Pillar 2: re-derivation of the lifting proof;C.1 What is being verified	124
-225	2	A.3 Pillar 2: re-derivation of the lifting proof	124
-6,	2	A.3 Pillar 2: re-derivation of the lifting proof;C.1 What is being verified	124
-181	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-182	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-10,	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-228,	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-314	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-315	1	A.3 Pillar 2: re-derivation of the lifting proof	124
-3.2	2	A.3 Pillar 2: re-derivation of the lifting proof	124
-18.84	1	A.3 Pillar 2: re-derivation of the lifting proof	128
-20,000	1	A.3 Pillar 2: re-derivation of the lifting proof	133
-0.994	1	A.3 Pillar 2: re-derivation of the lifting proof	133
-0.017	1	A.3 Pillar 2: re-derivation of the lifting proof	133
-128	1	A.3 Pillar 2: re-derivation of the lifting proof	133
-240	4	A.3 Pillar 2: re-derivation of the lifting proof;B.4.2 Numerical corroboration;C.2.3 Bernstein certificates	135
-0.6974012029209353	1	A.3 Pillar 2: re-derivation of the lifting proof	135
-46.4	1	A.3 Pillar 2: re-derivation of the lifting proof	135
-22.0	1	A.3 Pillar 2: re-derivation of the lifting proof	135
-80.8	1	A.3 Pillar 2: re-derivation of the lifting proof	135
-1300	1	A.3 Pillar 2: re-derivation of the lifting proof	135
-17,	1	A.4 Conclusion for this bound	139
-40	3	B.1 What is being verified;B.3.3 Enclosure logic;B.4.2 Numerical corroboration	147
-85	1	B.1 What is being verified	154
-1.560099448375	1	B.1 What is being verified	157
-1.0031095229	1	B.1 What is being verified	157
-1.0025015731	1	B.1 What is being verified	157
-1,0	1	B.2 Line pillar and scaling (exact, independent)	165
-1.993799865	1	B.2 Line pillar and scaling (exact, independent)	165
-1.054873555	1	B.2 Line pillar and scaling (exact, independent)	165
-1.30027984625	1	B.2 Line pillar and scaling (exact, independent)	165
-2,1	1	B.2 Line pillar and scaling (exact, independent)	165
-0.72229886875	1	B.2 Line pillar and scaling (exact, independent)	165
-5.566111	1	B.2 Line pillar and scaling (exact, independent)	165
-1600	2	B.2 Line pillar and scaling (exact, independent)	165
-961	1	B.2 Line pillar and scaling (exact, independent)	165
-591	1	B.2 Line pillar and scaling (exact, independent)	165
-174	1	B.2 Line pillar and scaling (exact, independent)	165
-1569	1	B.2 Line pillar and scaling (exact, independent)	165
-3.1415926535	1	B.2 Line pillar and scaling (exact, independent)	165
-3.1415926536	1	B.2 Line pillar and scaling (exact, independent)	165
-342,857,528,	1	B.3.1 Tiers	174
-3.20	2	B.3.1 Tiers	176
-3.2695	1	B.3.1 Tiers	176
-3.273469995524	1	B.3.2 The numbers near $K$	182
-0.5625	1	B.3.2 The numbers near $K$	183
-0.0875	1	B.3.2 The numbers near $K$	183
-1.05	2	B.3.2 The numbers near $K$	184
-1.1025	2	B.3.2 The numbers near $K$	184
-3.60888	1	B.3.2 The numbers near $K$	184
-65536,	1	B.3.3 Enclosure logic	188
-128,2	1	B.3.3 Enclosure logic	188
-21	1	B.3.3 Enclosure logic	188
-1.351	1	B.3.3 Enclosure logic	188
-8.808	1	B.3.3 Enclosure logic	188
-63	2	B.3.3 Enclosure logic;C.2.1 Inputs and exact recomputations	188
-1.801	1	B.3.3 Enclosure logic	188
-36	1	B.3.3 Enclosure logic	188
-127	1	B.3.3 Enclosure logic	188
-342	1	B.3.4 Bound and the completed recomputation	192
-98.4	1	B.4.2 Numerical corroboration	206
-151.3	1	B.4.2 Numerical corroboration	206
-216.8	1	B.4.2 Numerical corroboration	206
-60	3	B.4.2 Numerical corroboration	206
-120	3	B.4.2 Numerical corroboration	206
-1.039	1	B.4.2 Numerical corroboration	206
-1.540	1	B.4.2 Numerical corroboration	206
-400	1	B.4.2 Numerical corroboration	206
-1.5	2	A.3 Gu2026 and Als2026 inputs and code;B.4.2 Numerical corroboration	206
-2.239	1	B.4.2 Numerical corroboration	206
-2.908	1	B.4.2 Numerical corroboration	206
-50	1	B.4.2 Numerical corroboration	206
-0.846	1	B.4.2 Numerical corroboration	206
-0.874	1	B.4.2 Numerical corroboration	206
-0,0	2	B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified	210
-15	20	A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;B.4.3 Withdrawal of the earlier gap claim;References	210
-64	1	C.1 What is being verified	238
-20,	2	C.1 What is being verified;C.2.4 Angular certificate	243
-100	2	C.1 What is being verified;C.2.3 Bernstein certificates	251
-28073540878267091143835283146341	1	C.1 What is being verified	258
-28073541343385664000000000000000	1	C.1 What is being verified	258
-90	1	C.2.1 Inputs and exact recomputations	274
-14513974	1	C.2.1 Inputs and exact recomputations	274
-103688156	1	C.2.1 Inputs and exact recomputations	275
-8894628937416400896	1	C.2.1 Inputs and exact recomputations	275
-159924916873	1	C.2.1 Inputs and exact recomputations	276
-120000000000000	1	C.2.1 Inputs and exact recomputations	276
-9179173	1	C.2.1 Inputs and exact recomputations	276
-6400000	2	C.2.1 Inputs and exact recomputations	276
-59736211	1	C.2.1 Inputs and exact recomputations	276
-57600000	1	C.2.1 Inputs and exact recomputations	276
-4276467	1	C.2.1 Inputs and exact recomputations	276
-7.95012	2	C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation	276
-198753	1	C.2.1 Inputs and exact recomputations	276
-125000	1	C.2.1 Inputs and exact recomputations	276
-9470731	1	C.2.1 Inputs and exact recomputations	276
-7256987	1	C.2.1 Inputs and exact recomputations	276
-4800000	1	C.2.1 Inputs and exact recomputations	276
-1200000,	1	C.2.1 Inputs and exact recomputations	276
-0.392186	1	C.2.1 Inputs and exact recomputations	276
-1.568001446	1	C.2.1 Inputs and exact recomputations	282
-0.001759	1	C.2.1 Inputs and exact recomputations	282
-0.0017584303050	1	C.2.1 Inputs and exact recomputations	282
-0.99728220	1	C.2.2 Outside-chord bound and kernel identities	288
-0.99692725	1	C.2.2 Outside-chord bound and kernel identities	288
-8,10	1	C.2.2 Outside-chord bound and kernel identities	288
-0.99801982	1	C.2.2 Outside-chord bound and kernel identities	288
-0.99844706	1	C.2.2 Outside-chord bound and kernel identities	288
-18,20	1	C.2.2 Outside-chord bound and kernel identities	288
-0.99993	1	C.2.2 Outside-chord bound and kernel identities	288
-0.2	1	C.2.2 Outside-chord bound and kernel identities	290
-0.5	1	C.2.2 Outside-chord bound and kernel identities	290
-0.8	1	C.2.2 Outside-chord bound and kernel identities	290
-1.000000	2	C.2.2 Outside-chord bound and kernel identities	290
-0.77850	1	C.2.2 Outside-chord bound and kernel identities	290
-0.85706	1	C.2.2 Outside-chord bound and kernel identities	290
-4.7	1	C.2.2 Outside-chord bound and kernel identities	290
-3.7	1	C.2.2 Outside-chord bound and kernel identities	290
-0.438986385272293082	1	C.2.3 Bernstein certificates	294
-0.043742057555381082	1	C.2.3 Bernstein certificates	294
-0.004583960628667134	1	C.2.3 Bernstein certificates	294
-23	1	C.2.3 Bernstein certificates	294
-171	1	C.2.3 Bernstein certificates	294
-33	1	C.2.3 Bernstein certificates	294
-56	1	C.2.3 Bernstein certificates	294
-0.9262505487	1	C.2.3 Bernstein certificates	294
-241	1	C.2.3 Bernstein certificates	294
-0.92625	1	C.2.3 Bernstein certificates	294
-0.93085	1	C.2.3 Bernstein certificates	294
-0.9893119247	1	C.2.3 Bernstein certificates	294
-0.98931	2	C.2.3 Bernstein certificates	294
-0.989549	1	C.2.3 Bernstein certificates	294
-0.99275	1	C.2.3 Bernstein certificates	294
-99	1	C.2.3 Bernstein certificates	294
-0.93086	1	C.2.3 Bernstein certificates	294
-0.99276	1	C.2.3 Bernstein certificates	294
-3.141592	1	C.2.4 Angular certificate	298
-3.28986327328236238	1	C.2.4 Angular certificate	306
-1.590024	1	C.3 Analytic re-derivation	315
-0.85	1	C.3 Analytic re-derivation	321
-1.53002	1	A.1 Paper 135 inputs and code	337
-823e9080	1	A.1 Paper 135 inputs and code	337
-238480	1	A.1 Paper 135 inputs and code	337
-256,	2	A.1 Paper 135 inputs and code;A.3 Gu2026 and Als2026 inputs and code	339
-236	1	A.2 Prellberg inputs and code	363
-49649867155	1	A.2 Prellberg inputs and code	368
-49991989079	1	A.2 Prellberg inputs and code	368
-50359707059	2	A.3 Gu2026 and Als2026 inputs and code	385
-50359707059,	2	A.3 Gu2026 and Als2026 inputs and code	387
-776	1	A.3 Gu2026 and Als2026 inputs and code	393
-370	1	A.3 Gu2026 and Als2026 inputs and code	393
-834739	1	A.3 Gu2026 and Als2026 inputs and code	393
-10000	1	A.3 Gu2026 and Als2026 inputs and code	393
-3.75	1	A.3 Gu2026 and Als2026 inputs and code	393
-49782839336	1	A.3 Gu2026 and Als2026 inputs and code	393
-13.3	1	A.3 Gu2026 and Als2026 inputs and code	393
-1975	1	References	399
-336	1	References	399
-341	1	References	399
-10.1016	1	References	399
-0097	1	References	399
-3165	1	References	399
-75	1	References	399
-90043	1	References	399
-133	1	References	403
-2602.07751	1	References	405
-1.568001	1	References	415
+0	24	A.1 What is being verified;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Corrections in this version	19
+10	32	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate;Gu2026 and Als2026 mass quantities;Post-acceptance GitHub corrections	23
+2	177	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.2 The numbers near $K$;B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;B.4.2 Numerical corroboration;B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Post-acceptance GitHub corrections;References;Summary	23
+6120099	3	1. The problem, frontier, and verification method;A.1 What is being verified;Summary	29
+4000000	5	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;Summary	29
+4,	7	1. The problem, frontier, and verification method;B.1 What is being verified;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;Summary	30
+5	31	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.4 Sweep analysis re-derivation;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;References;Summary	30
+8	35	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;B.2 Line pillar and scaling (exact, independent);C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References;Summary	31
+2312118711540664051	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.4 Conclusion for Gu2026;Summary	31
+1474560000000000000	7	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.4 Conclusion for Gu2026;References;Summary	31
+1.568005853638	4	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;Summary	31
+17	6	A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;B.5 Conclusion for this bound;References;Summary	33
+6	31	1. The problem, frontier, and verification method;A.3 Pillar 2: re-derivation of the lifting proof;A.4 Conclusion for this bound;B.5 Conclusion for this bound;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References;Summary	33
+1.5681120125276	2	References;Summary	33
+19,	2	References;Summary	33
+1.5681135580927	2	References;Summary	33
+1.568320049862615	2	References;Summary	33
+1445069063	14	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	47
+921600000	10	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	47
+1.568000285373	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	47
+2000001	9	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	48
+2000000	13	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	48
+963379857023021	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	48
+614400000000000	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	48
+1.568001069	6	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	48
+100000073	4	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	50
+1.00000073	5	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	50
+8,	12	A.3 Gu2026 and Als2026 inputs and code;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate;Gu2026 and Als2026 mass quantities	50
+4	46	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.1 What is being verified;B.3.3 Enclosure logic;B.4 Sweep analysis re-derivation;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities;References	50
+1.00000074	3	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	50
+9	20	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent);C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.3 Bernstein certificates;C.2.4 Angular certificate;Gu2026 and Als2026 mass quantities;References	50
+1.5680014457	5	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities	50
+4.4	7	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation;Gu2026 and Als2026 mass quantities	50
+4.78	3	C.1 What is being verified;C.2.1 Inputs and exact recomputations;Gu2026 and Als2026 mass quantities	50
+1.5630813	2	1. The problem, frontier, and verification method;References	56
+7	13	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent);B.3.3 Enclosure logic;C.1 What is being verified;C.2.4 Angular certificate;C.3 Analytic re-derivation;References	56
+0,	6	1. The problem, frontier, and verification method;A.1 What is being verified;B.3.3 Enclosure logic;C.1 What is being verified;C.2.3 Bernstein certificates	62
+2,	9	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof;B.2 Line pillar and scaling (exact, independent);C.2.1 Inputs and exact recomputations;References	62
+3966091	4	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay	70
+1.9830455	3	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay	70
+997999933	2	1. The problem, frontier, and verification method;A.1 What is being verified	70
+1000000000	5	1. The problem, frontier, and verification method;A.1 What is being verified;A.2 Pillar 1: certificate replay	70
+211,594	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+158,613	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+14	26	1. The problem, frontier, and verification method;A.1 Paper 135 inputs and code;A.2 Pillar 1: certificate replay;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction;C.1 What is being verified;References	70
+999998831	1	1. The problem, frontier, and verification method	70
+537,848	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+403,211	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+13	3	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;B.3.2 The numbers near $K$	70
+536	6	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+500	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+80020	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+32	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+1,440	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+65,536	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+80,23	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+80	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+0.991876967	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+1.30	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+1.56	2	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay	70
+3.1	5	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof	70
+12480795587	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	71
+8000000000	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	71
+1.9938002325	4	1. The problem, frontier, and verification method;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent)	71
+3.27347	8	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;B.1 What is being verified;B.3 Angular certificate (tiers stated);B.3.1 Tiers;B.3.2 The numbers near $K$	71
+1.56400215113	3	1. The problem, frontier, and verification method;B.1 What is being verified;B.2 Line pillar and scaling (exact, independent)	71
+2612	3	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;References	71
+07	1	1. The problem, frontier, and verification method	71
+12,	1	1. The problem, frontier, and verification method	71
+11	2	1. The problem, frontier, and verification method;C.1 What is being verified	71
+3.28986	5	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;References	71
+1.56010137693	3	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;References	71
+328986	2	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code	71
+327347	4	1. The problem, frontier, and verification method;A.2 Prellberg inputs and code;B.3.3 Enclosure logic	71
+100000	2	1. The problem, frontier, and verification method;B.3.3 Enclosure logic	71
+342,857,528	1	1. The problem, frontier, and verification method	71
+4484667	1	1. The problem, frontier, and verification method	71
+257,143,774	2	1. The problem, frontier, and verification method;B.3.1 Tiers	71
+14,	3	1. The problem, frontier, and verification method;B.3.1 Tiers	71
+32,161,866	1	1. The problem, frontier, and verification method	71
+797520093	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	71
+400000000	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	71
+3.27336	3	1. The problem, frontier, and verification method;B.3.2 The numbers near $K$	71
+3.26949	2	1. The problem, frontier, and verification method;B.3.2 The numbers near $K$	71
+3.20000	2	1. The problem, frontier, and verification method;B.3.1 Tiers	71
+98	5	1. The problem, frontier, and verification method;B.1 What is being verified;C.1 What is being verified;C.4 Conclusion for Gu2026;References	72
+196608	2	1. The problem, frontier, and verification method;C.1 What is being verified	72
+3,	4	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;A.3 Pillar 2: re-derivation of the lifting proof;C.2.1 Inputs and exact recomputations	72
+24	8	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;B.2 Line pillar and scaling (exact, independent);B.4.2 Numerical corroboration;C.2.3 Bernstein certificates	72
+16	11	1. The problem, frontier, and verification method;A.3 Pillar 2: re-derivation of the lifting proof;C.2.4 Angular certificate	72
+0.439	2	1. The problem, frontier, and verification method;C.2.3 Bernstein certificates	72
+0.0437	2	1. The problem, frontier, and verification method;C.2.3 Bernstein certificates	72
+0.00458	2	1. The problem, frontier, and verification method;C.2.3 Bernstein certificates	72
+13,	1	1. The problem, frontier, and verification method	73
+512	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+5,380,940	4	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+4,625,529	4	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+8422049967282687	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+2560	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+3.289863	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+3.14159265	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+795012	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	73
+90,90	3	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations	73
+28	4	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation	73
+149833	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	73
+150000	1	1. The problem, frontier, and verification method	73
+3.289863268470	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+4.8126	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+303964	3	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+1.4628	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+20	10	1. The problem, frontier, and verification method;A.1 What is being verified;A.3 Pillar 2: re-derivation of the lifting proof;C.1 What is being verified;C.2.1 Inputs and exact recomputations;C.2.2 Outside-chord bound and kernel identities;C.2.4 Angular certificate	73
+3.285596	3	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.4 Angular certificate	73
+0.75	6	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.4 Angular certificate	73
+0.998703	3	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code;C.2.4 Angular certificate	73
+8.75	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+7.8	2	1. The problem, frontier, and verification method;C.2.4 Angular certificate	73
+1.5347854861	1	1. The problem, frontier, and verification method	77
+704	1	1. The problem, frontier, and verification method	79
+01	1	1. The problem, frontier, and verification method	79
+49	1	1. The problem, frontier, and verification method	79
+03	1	1. The problem, frontier, and verification method	79
+927	1	1. The problem, frontier, and verification method	81
+00	1	1. The problem, frontier, and verification method	81
+31	2	1. The problem, frontier, and verification method;B.2 Line pillar and scaling (exact, independent)	81
+48	1	1. The problem, frontier, and verification method	81
+3.295003411	2	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code	83
+1.00156242	2	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code	83
+3.287559536	2	1. The problem, frontier, and verification method;A.3 Gu2026 and Als2026 inputs and code	83
+2398399	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	83
+1200000	4	1. The problem, frontier, and verification method;A.2 Pillar 1: certificate replay;C.2.1 Inputs and exact recomputations	83
+1.9986658333	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	83
+0.0013327076	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	83
+1759	3	1. The problem, frontier, and verification method;C.1 What is being verified;C.2.1 Inputs and exact recomputations	83
+25	3	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation	83
+9282243	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	83
+12500000000000	2	1. The problem, frontier, and verification method;C.2.1 Inputs and exact recomputations	83
+35	1	1. The problem, frontier, and verification method	85
+41	3	1. The problem, frontier, and verification method;B.1 What is being verified;B.4.1 Lemma 4's $Q_{vw}$ estimate, read with its restriction	85
+0,1	6	A.1 What is being verified;B.1 What is being verified;B.4.3 Withdrawal of the earlier gap claim;C.2.3 Bernstein certificates;C.3 Analytic re-derivation	91
+1,1	5	A.1 What is being verified;A.2 Pillar 1: certificate replay;B.2 Line pillar and scaling (exact, independent);B.4.3 Withdrawal of the earlier gap claim	93
+2.1	1	A.1 What is being verified	105
+0.997999933	1	A.1 What is being verified	106
+0.0169545	2	A.1 What is being verified;A.2 Pillar 1: certificate replay	107
+0.002000067	2	A.1 What is being verified;A.2 Pillar 1: certificate replay	107
+1242399	1	A.2 Pillar 1: certificate replay	113
+1000000	1	A.2 Pillar 1: certificate replay	113
+5430253	1	A.2 Pillar 1: certificate replay	113
+6000000	1	A.2 Pillar 1: certificate replay	113
+2714657	1	A.2 Pillar 1: certificate replay	113
+10717047	1	A.2 Pillar 1: certificate replay	113
+20000000	1	A.2 Pillar 1: certificate replay	113
+520381	1	A.2 Pillar 1: certificate replay	113
+669569	2	A.2 Pillar 1: certificate replay	114
+700000	2	A.2 Pillar 1: certificate replay	114
+0.991877186735687	1	A.2 Pillar 1: certificate replay	118
+0.991646793	1	A.2 Pillar 1: certificate replay	118
+0.992107659	1	A.2 Pillar 1: certificate replay	118
+200000000	1	A.2 Pillar 1: certificate replay	120
+20808673205445	1	A.2 Pillar 1: certificate replay	120
+20,1	1	A.2 Pillar 1: certificate replay	120
+1.027568	1	A.2 Pillar 1: certificate replay	120
+1.028549	1	A.2 Pillar 1: certificate replay	120
+61	1	A.2 Pillar 1: certificate replay	122
+200	4	A.2 Pillar 1: certificate replay;A.3 Pillar 2: re-derivation of the lifting proof;B.4.2 Numerical corroboration	122
+990	1	A.2 Pillar 1: certificate replay	122
+178	1	A.2 Pillar 1: certificate replay	122
+30	2	A.2 Pillar 1: certificate replay;C.2.2 Outside-chord bound and kernel identities	122
+0.6974	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+000	2	A.3 Pillar 2: re-derivation of the lifting proof	128
+121	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+122	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+5,	3	A.3 Pillar 2: re-derivation of the lifting proof;B.3.3 Enclosure logic	128
+158	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+160	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+91	3	A.3 Pillar 2: re-derivation of the lifting proof;C.1 What is being verified	128
+225	2	A.3 Pillar 2: re-derivation of the lifting proof	128
+6,	2	A.3 Pillar 2: re-derivation of the lifting proof;C.1 What is being verified	128
+181	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+182	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+10,	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+228,	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+314	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+315	1	A.3 Pillar 2: re-derivation of the lifting proof	128
+3.2	2	A.3 Pillar 2: re-derivation of the lifting proof	128
+18.84	1	A.3 Pillar 2: re-derivation of the lifting proof	132
+20,000	1	A.3 Pillar 2: re-derivation of the lifting proof	137
+0.994	1	A.3 Pillar 2: re-derivation of the lifting proof	137
+0.017	1	A.3 Pillar 2: re-derivation of the lifting proof	137
+128	1	A.3 Pillar 2: re-derivation of the lifting proof	137
+240	4	A.3 Pillar 2: re-derivation of the lifting proof;B.4.2 Numerical corroboration;C.2.3 Bernstein certificates	139
+0.6974012029209353	1	A.3 Pillar 2: re-derivation of the lifting proof	139
+46.4	1	A.3 Pillar 2: re-derivation of the lifting proof	139
+22.0	1	A.3 Pillar 2: re-derivation of the lifting proof	139
+80.8	1	A.3 Pillar 2: re-derivation of the lifting proof	139
+1300	1	A.3 Pillar 2: re-derivation of the lifting proof	139
+17,	1	A.4 Conclusion for this bound	143
+40	3	B.1 What is being verified;B.3.3 Enclosure logic;B.4.2 Numerical corroboration	151
+85	1	B.1 What is being verified	158
+1.560099448375	1	B.1 What is being verified	161
+1.0031095229	1	B.1 What is being verified	161
+1.0025015731	1	B.1 What is being verified	161
+1,0	1	B.2 Line pillar and scaling (exact, independent)	169
+1.993799865	1	B.2 Line pillar and scaling (exact, independent)	169
+1.054873555	1	B.2 Line pillar and scaling (exact, independent)	169
+1.30027984625	1	B.2 Line pillar and scaling (exact, independent)	169
+2,1	1	B.2 Line pillar and scaling (exact, independent)	169
+0.72229886875	1	B.2 Line pillar and scaling (exact, independent)	169
+5.566111	1	B.2 Line pillar and scaling (exact, independent)	169
+1600	2	B.2 Line pillar and scaling (exact, independent)	169
+961	1	B.2 Line pillar and scaling (exact, independent)	169
+591	1	B.2 Line pillar and scaling (exact, independent)	169
+174	1	B.2 Line pillar and scaling (exact, independent)	169
+1569	1	B.2 Line pillar and scaling (exact, independent)	169
+3.1415926535	1	B.2 Line pillar and scaling (exact, independent)	169
+3.1415926536	1	B.2 Line pillar and scaling (exact, independent)	169
+342,857,528,	1	B.3.1 Tiers	178
+3.20	2	B.3.1 Tiers	180
+3.2695	1	B.3.1 Tiers	180
+3.273469995524	1	B.3.2 The numbers near $K$	186
+0.5625	1	B.3.2 The numbers near $K$	187
+0.0875	1	B.3.2 The numbers near $K$	187
+1.05	2	B.3.2 The numbers near $K$	188
+1.1025	2	B.3.2 The numbers near $K$	188
+3.60888	1	B.3.2 The numbers near $K$	188
+65536,	1	B.3.3 Enclosure logic	192
+128,2	1	B.3.3 Enclosure logic	192
+21	1	B.3.3 Enclosure logic	192
+1.351	1	B.3.3 Enclosure logic	192
+8.808	1	B.3.3 Enclosure logic	192
+63	2	B.3.3 Enclosure logic;C.2.1 Inputs and exact recomputations	192
+1.801	1	B.3.3 Enclosure logic	192
+36	1	B.3.3 Enclosure logic	192
+127	1	B.3.3 Enclosure logic	192
+342	1	B.3.4 Bound and the completed recomputation	196
+98.4	1	B.4.2 Numerical corroboration	210
+151.3	1	B.4.2 Numerical corroboration	210
+216.8	1	B.4.2 Numerical corroboration	210
+60	3	B.4.2 Numerical corroboration	210
+120	3	B.4.2 Numerical corroboration	210
+1.039	1	B.4.2 Numerical corroboration	210
+1.540	1	B.4.2 Numerical corroboration	210
+400	1	B.4.2 Numerical corroboration	210
+1.5	2	A.3 Gu2026 and Als2026 inputs and code;B.4.2 Numerical corroboration	210
+2.239	1	B.4.2 Numerical corroboration	210
+2.908	1	B.4.2 Numerical corroboration	210
+50	1	B.4.2 Numerical corroboration	210
+0.846	1	B.4.2 Numerical corroboration	210
+0.874	1	B.4.2 Numerical corroboration	210
+0,0	2	B.4.3 Withdrawal of the earlier gap claim;C.1 What is being verified	214
+15	20	A.1 Paper 135 inputs and code;A.2 Prellberg inputs and code;A.3 Gu2026 and Als2026 inputs and code;B.4.3 Withdrawal of the earlier gap claim;References	214
+64	1	C.1 What is being verified	242
+20,	2	C.1 What is being verified;C.2.4 Angular certificate	247
+100	2	C.1 What is being verified;C.2.3 Bernstein certificates	255
+28073540878267091143835283146341	1	C.1 What is being verified	262
+28073541343385664000000000000000	1	C.1 What is being verified	262
+90	1	C.2.1 Inputs and exact recomputations	278
+14513974	1	C.2.1 Inputs and exact recomputations	278
+103688156	1	C.2.1 Inputs and exact recomputations	279
+8894628937416400896	1	C.2.1 Inputs and exact recomputations	279
+159924916873	1	C.2.1 Inputs and exact recomputations	280
+120000000000000	1	C.2.1 Inputs and exact recomputations	280
+9179173	1	C.2.1 Inputs and exact recomputations	280
+6400000	2	C.2.1 Inputs and exact recomputations	280
+59736211	1	C.2.1 Inputs and exact recomputations	280
+57600000	1	C.2.1 Inputs and exact recomputations	280
+4276467	1	C.2.1 Inputs and exact recomputations	280
+7.95012	2	C.2.1 Inputs and exact recomputations;C.3 Analytic re-derivation	280
+198753	1	C.2.1 Inputs and exact recomputations	280
+125000	1	C.2.1 Inputs and exact recomputations	280
+9470731	1	C.2.1 Inputs and exact recomputations	280
+7256987	1	C.2.1 Inputs and exact recomputations	280
+4800000	1	C.2.1 Inputs and exact recomputations	280
+1200000,	1	C.2.1 Inputs and exact recomputations	280
+0.392186	1	C.2.1 Inputs and exact recomputations	280
+1.568001446	1	C.2.1 Inputs and exact recomputations	286
+0.001759	1	C.2.1 Inputs and exact recomputations	286
+0.0017584303050	1	C.2.1 Inputs and exact recomputations	286
+0.99728220	1	C.2.2 Outside-chord bound and kernel identities	292
+0.99692725	1	C.2.2 Outside-chord bound and kernel identities	292
+8,10	1	C.2.2 Outside-chord bound and kernel identities	292
+0.99801982	1	C.2.2 Outside-chord bound and kernel identities	292
+0.99844706	1	C.2.2 Outside-chord bound and kernel identities	292
+18,20	1	C.2.2 Outside-chord bound and kernel identities	292
+0.99993	1	C.2.2 Outside-chord bound and kernel identities	292
+0.2	1	C.2.2 Outside-chord bound and kernel identities	296
+0.5	1	C.2.2 Outside-chord bound and kernel identities	296
+0.8	1	C.2.2 Outside-chord bound and kernel identities	296
+1.000000	2	C.2.2 Outside-chord bound and kernel identities	296
+0.77850	1	C.2.2 Outside-chord bound and kernel identities	296
+0.85706	1	C.2.2 Outside-chord bound and kernel identities	296
+4.7	1	C.2.2 Outside-chord bound and kernel identities	296
+3.7	1	C.2.2 Outside-chord bound and kernel identities	296
+0.438986385272293082	1	C.2.3 Bernstein certificates	300
+0.043742057555381082	1	C.2.3 Bernstein certificates	300
+0.004583960628667134	1	C.2.3 Bernstein certificates	300
+23	1	C.2.3 Bernstein certificates	300
+171	1	C.2.3 Bernstein certificates	300
+33	1	C.2.3 Bernstein certificates	300
+56	1	C.2.3 Bernstein certificates	300
+0.9262505487	1	C.2.3 Bernstein certificates	300
+241	1	C.2.3 Bernstein certificates	300
+0.92625	1	C.2.3 Bernstein certificates	300
+0.93085	1	C.2.3 Bernstein certificates	300
+0.9893119247	1	C.2.3 Bernstein certificates	300
+0.98931	2	C.2.3 Bernstein certificates	300
+0.989549	1	C.2.3 Bernstein certificates	300
+0.99275	1	C.2.3 Bernstein certificates	300
+99	1	C.2.3 Bernstein certificates	300
+0.93086	1	C.2.3 Bernstein certificates	300
+0.99276	1	C.2.3 Bernstein certificates	300
+3.141592	1	C.2.4 Angular certificate	304
+3.28986327328236238	1	C.2.4 Angular certificate	312
+1.590024	1	C.3 Analytic re-derivation	321
+0.85	1	C.3 Analytic re-derivation	327
+1.53002	2	A.1 Paper 135 inputs and code	343
+256,	2	A.1 Paper 135 inputs and code;A.3 Gu2026 and Als2026 inputs and code	345
+236	1	A.2 Prellberg inputs and code	369
+49649867155	1	A.2 Prellberg inputs and code	374
+49991989079	1	A.2 Prellberg inputs and code	374
+50359707059	2	A.3 Gu2026 and Als2026 inputs and code	391
+50359707059,	2	A.3 Gu2026 and Als2026 inputs and code	393
+776	1	A.3 Gu2026 and Als2026 inputs and code	404
+370	1	A.3 Gu2026 and Als2026 inputs and code	404
+834739	1	A.3 Gu2026 and Als2026 inputs and code	404
+10000	1	A.3 Gu2026 and Als2026 inputs and code	404
+3.75	1	A.3 Gu2026 and Als2026 inputs and code	404
+49782839336	1	A.3 Gu2026 and Als2026 inputs and code	404
+13.3	1	A.3 Gu2026 and Als2026 inputs and code	404
+1975	1	References	410
+336	1	References	410
+341	1	References	410
+10.1016	1	References	410
+0097	1	References	410
+3165	1	References	410
+75	1	References	410
+90043	1	References	410
+133	1	References	414
+2602.07751	1	References	416
+1.568001	1	References	426
