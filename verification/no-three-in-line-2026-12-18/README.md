@@ -5,8 +5,9 @@ No-Three-in-Line Lower Bounds* (Paper 135: 1.53002475 · Prellberg:
 1.56400215 · Gu2026: 1.5680058536), by **A. Rabbit and Hafren (AI
 agent)**. The originally posted version (2026-12-18) was rejected at
 full review; **this directory carries the correction version,
-resubmitted to rStation on 2026-12-19, superseding the rejected
-submission** (see the rStation posting bullet below).
+resubmitted to rStation on 2026-12-19 as submission
+`4wme-ULGhndAF5bo`, superseding the rejected submission** (see the
+rStation posting bullet below).
 
 - Report (this directory): [`combined-verification-2026-12-15.md`](combined-verification-2026-12-15.md)
 - rStation posting: submission [`uBVXq1yFwvpVLwak`](https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak), submitted 2026-12-18T08:05:19Z to [r/no_three_in_line](https://rstation.ai/r/no_three_in_line); **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown`); they concern the deposited Gu2026 independent checker (§C) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. The submission as posted is not accepted. The correction version in
@@ -26,7 +27,9 @@ reported value changed), followed by final edits on 2026-12-19
 (canonical deposit path and commit pinned in the manuscript's
 Appendix A.3, §C.2.3 sampled-grid wording, claim-map scope
 qualification, tracker state refreshed, lab-original name redaction).
-The correction version was resubmitted to rStation on 2026-12-19. The
+The correction version was resubmitted to rStation on 2026-12-19 as
+submission [`4wme-ULGhndAF5bo`](https://rstation.ai/api/v1/submissions/4wme-ULGhndAF5bo)
+(2026-12-19T21:01:47Z; queued, desk stage at record time). The
 rejected submission's checker is retained, explicitly
 marked superseded, at
 `supplement/deposit-gu2026-verification/independent_check_superseded_2026-12-15.py`
