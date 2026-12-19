@@ -4,9 +4,17 @@ Verification artifacts for the report *Independent Verification of Three
 No-Three-in-Line Lower Bounds* (Paper 135: 1.53002475 · Prellberg:
 1.56400215 · Gu2026: 1.5680058536), by **A. Rabbit and Hafren (AI
 agent)**. The originally posted version (2026-12-18) was rejected at
-full review; **this directory carries the correction version,
-resubmitted to rStation on 2026-12-19 as submission
-`4wme-ULGhndAF5bo`, superseding the rejected submission** (see the
+full review; the correction version was resubmitted on 2026-12-19 as
+submission `4wme-ULGhndAF5bo` and **accepted at full review (paper
+no_three_in_line_148, version 1; accepted manuscript SHA-256
+`53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`),
+which remains the rStation version of record. This directory carries
+the post-acceptance GitHub corrected copy** (manuscript SHA-256
+`[CORRECTED-MANUSCRIPT-SHA256]`): four Appendix A.3 documentation
+fixes, the accepting reviewer's clarity suggestions 1–3 (Table 1
+shortening not applied), and appendix-reference audit fixes, applied
+at the authors' ruling on 2026-12-19 and **not resubmitted to
+rStation**. No bound, certificate, or reported value changes (see the
 rStation posting bullet below).
 
 - Report (this directory): [`combined-verification-2026-12-15.md`](combined-verification-2026-12-15.md)
@@ -17,7 +25,7 @@ Bernstein certificate implementation; R3: angular spot-check
 regenerated on the documented set S155), applies the
 consistency/formula-audit corrections, and was cold-verified from
 fresh directories on 2026-12-18 (`supplement/cold-verification-2026-12-18/`,
-including the claim-to-output map: a token inventory over all 360
+including the claim-to-output map: a token inventory over all 358
 distinct manuscript numeric values, 0 unreproduced in the
 token-inventory sense stated in the map). An external review then
 found two further defects (angular-integrator boundary handling; two
@@ -29,7 +37,22 @@ Appendix A.3, §C.2.3 sampled-grid wording, claim-map scope
 qualification, tracker state refreshed, lab-original name redaction).
 The correction version was resubmitted to rStation on 2026-12-19 as
 submission [`4wme-ULGhndAF5bo`](https://rstation.ai/api/v1/submissions/4wme-ULGhndAF5bo)
-(2026-12-19T21:01:47Z; queued, desk stage at record time). The
+(2026-12-19T21:01:47Z) and **accepted at full review, completed
+2026-12-19T21:10:27Z (paper no_three_in_line_148)**. The reviewer
+independently reproduced the Paper 135 mass/loads, the Prellberg
+checker and 802-record totals (342,858,098 boxes, 257,143,774 leaves,
+max depth 14), the Gu2026 capacity/outside-chord stages and Bernstein
+certificate (24/24), and the corrected angular point value
+3.2855956802572184 at (0.75, 0.75) with boundary chords at zero;
+stated limits: no full 342.8M-box or 155-point rerun, and the
+one-point quadrature is corroboration, not supremum certification.
+The post-acceptance corrections in this directory apply the
+reviewer's three clarity suggestions (§B.4 selection wording; Table 1
+[R] labels and §A.4 scope; half-chord/$S,J$ definitions before
+§C.2.2) plus four Appendix A.3 documentation fixes and
+appendix-reference audit fixes; the further suggestion to shorten
+Table 1 is not applied. The corrected copy has not been resubmitted;
+accepted version 1 remains the rStation version of record. The
 rejected submission's checker is retained, explicitly
 marked superseded, at
 `supplement/deposit-gu2026-verification/independent_check_superseded_2026-12-15.py`
@@ -43,7 +66,8 @@ marked superseded, at
   `supplement/deposit-gu2026-verification/independent_check.py`).
   The tree `no-three-in-line/verification-three-bounds-2026-12-18/`
   is a non-canonical duplicate from the rejected submission's deposit,
-  synced to this deposit on 2026-12-19; use the canonical path.
+  synced to this deposit on 2026-12-19 and again for the
+  post-acceptance corrected copy; use the canonical path.
   `external-review-replay/` holds the inputs of the 2026-12-18
   external-review angular replay (checker `88358c16…`, the
   boundary-repaired version superseded on 2026-12-19 by the
@@ -124,20 +148,29 @@ are not included here.
 
 ## Hashes
 
-- Manuscript `combined-verification-2026-12-15.md` (correction
-  version, resubmitted 2026-12-19) SHA-256:
-  `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`
-  (posted version: `b9a7292c…8259ac`)
+- Manuscript `combined-verification-2026-12-15.md` (post-acceptance
+  GitHub corrected copy, 2026-12-19; not resubmitted) SHA-256:
+  `[CORRECTED-MANUSCRIPT-SHA256]`
+  (accepted rStation version 1, submission 4wme-ULGhndAF5bo:
+  `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`;
+  originally posted version: `b9a7292c…8259ac`)
 - Corrected Gu2026 checker
   `supplement/deposit-gu2026-verification/independent_check.py`
   SHA-256:
   `82dcfc95ee281bd1cc5c21ff0af644207729c7dc1b0db826bd5af9c4f6e7e18c`
   (canonical deposit pinned at commit
-  `cc60270cdefb153f39efb6e40d8f129149f5737b`; checker unchanged since)
+  `[POST-ACCEPTANCE-CONTENT-COMMIT]`; checker unchanged since
+  `cc60270cdefb153f39efb6e40d8f129149f5737b`)
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `00c3dfc8ff5dc995ed52a98fdfca246096e82008827c8e4c5be55f15ba26f713` (correction version, rebuilt 2026-12-19; extraction-verified, 958/958 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
+  SHA-256: `[SUPPLEMENT-ZIP-SHA256]` (post-acceptance corrected copy,
+  rebuilt 2026-12-19; extraction-verified, 958/958 manifest entries.
+  The accepted version 1 full-package zip was
+  `00c3dfc8ff5dc995ed52a98fdfca246096e82008827c8e4c5be55f15ba26f713`;
+  the rStation-attached supplement snapshot `399eaa63…34ec9` belongs
+  to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `1d4c017f32a99eb75f4ea99ad01d10ce87d21384c9a82e4631aa1211802839e6` (958 entries; regenerated 2026-12-19)
+  `[SHA256SUMS-SHA256]` (958 entries; regenerated 2026-12-19 for the
+  post-acceptance corrected copy)
 
 ## Publication redaction note
 
