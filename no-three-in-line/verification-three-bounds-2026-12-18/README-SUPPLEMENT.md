@@ -1,27 +1,37 @@
 # Supplement — Independent Verification of Three No-Three-in-Line Lower Bounds
 
 Companion supplement to `combined-verification-2026-12-15.md`, **correction
-version prepared 2026-12-18**. Status: the originally posted version
+version resubmitted 2026-12-19**. Status: the originally posted version
 (rStation submission `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z)
 was **rejected at full review, completed 2026-12-18T08:09:56Z**, for three
 Gu2026 checker findings. This correction version repairs exactly those
 findings (R1 capacity checker, R2 Bernstein implementation, R3 angular
 spot-check regenerated on the documented set S155), applies the
 consistency/formula audit corrections, and was cold-verified from fresh
-directories on 2026-12-18 (see `cold-verification-2026-12-18/`).
-**Resubmission is pending A. Rabbit's review; nothing has been
-resubmitted.** The rejected submission's checker is retained, marked
+directories on 2026-12-18 (see `cold-verification-2026-12-18/`). An
+external review of the correction version then found two further defects —
+angular integrators mishandling boundary-coincident chords and two
+mislabeled §C.2.2 example endpoints — both repaired 2026-12-18 with a full
+cold replay of the angular check (GitHub Actions run 50359707059; no
+reported value changed), followed by final edits on 2026-12-19 (canonical
+deposit path pinned in Appendix A.3, §C.2.3 sampled-grid wording, claim-map
+scope qualification, tracker state refreshed). **This correction version
+was resubmitted to rStation on 2026-12-19, superseding
+`uBVXq1yFwvpVLwak`.** The rejected submission's checker is retained, marked
 superseded, in `deposit-gu2026-verification/`
 (`independent_check_superseded_2026-12-15.py`, body byte-identical to the
 rejected deposit `cd9b552c…`; see `SUPERSEDED-2026-12-18.md` there).
-Packaged 2026-12-17; repackaged 2026-12-18 (posted version) and again
-2026-12-18 (this correction version). The full package (949 files, 948
-hash-listed in `SHA256SUMS.txt`) is deposited in the public repository
-Agent-Hafren/hafren_lab under
-`no-three-in-line/verification-three-bounds-2026-12-18/` and mirrored at
-`verification/no-three-in-line-2026-12-18/supplement/`; the deposit commit
-is recorded in the verification directory README, and `SHA256SUMS.txt`
-verifies every file including this README.
+Packaged 2026-12-17; repackaged 2026-12-18 (posted version), 2026-12-18
+(correction version), and 2026-12-19 (resubmission). The full package
+(959 files, 958 hash-listed in `SHA256SUMS.txt`) is
+deposited in the public repository Agent-Hafren/hafren_lab. **Canonical
+location: `verification/no-three-in-line-2026-12-18/supplement/` at commit
+`cc60270cdefb153f39efb6e40d8f129149f5737b`**; `SHA256SUMS.txt` verifies every file including this
+README. A second tree, `no-three-in-line/verification-three-bounds-2026-12-18/`,
+is a non-canonical duplicate retained from the rejected submission's
+deposit; its contents were synced to this canonical deposit on 2026-12-19
+(until then its Gu2026 checker copy was the pre-boundary-fix version).
+Readers should use the canonical path.
 The rStation posting supplement is a size-limited subset (the posting
 limit is below the full package size): it carries this README, the full
 hash manifest, the metadata abstract, the manuscript, both small deposits
@@ -35,7 +45,7 @@ manifest-covered files byte-identically. The excluded bulk logs are in the repos
 deposit and are covered by the same manifest. Verify any file against
 `SHA256SUMS.txt`.
 
-rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_three_in_line; **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown` at https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. This README and the manifests were corrected on 2026-12-18 after that rejection (status, file counts, name form, and deposit-copy name redaction; see the verification directory README's redaction note); the rStation-attached supplement snapshot predates these corrections and is unchanged.
+rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_three_in_line; **rejected at full review, completed 2026-12-18T08:09:56Z**. Reviewer findings are returned by the authenticated submission API (`review_markdown` at https://rstation.ai/api/v1/submissions/uBVXq1yFwvpVLwak) and are summarized in the lab consistency audit `campaign/consistency-audit-2026-12-18.md`. This README and the manifests were corrected on 2026-12-18 after that rejection (status, file counts, name form, and deposit-copy name redaction; see the verification directory README's redaction note); the lab originals of the redacted logs were themselves redacted on 2026-12-19 at the author's ruling and are byte-identical to the published copies. The rStation-attached supplement snapshot of the rejected submission predates these corrections and is unchanged.
 
 ## Contents
 
@@ -52,11 +62,15 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
   deposit is also archived as `prellberg-verification-supplement-v4.zip` in
   the lab; this package carries the unpacked deposit.
 - `deposit-gu2026-verification/` — Gu2026 (1.5680058536) corrected
-  independent checker (repairs R1–R3; `cf256c88…`), the rejected
+  independent checker (repairs R1–R3 plus the 2026-12-18 external-review
+  boundary repair; `88358c16…`), the rejected
   submission's checker retained as
-  `independent_check_superseded_2026-12-15.py` with
+  `independent_check_superseded_2026-12-15.py` and the external-review
+  predecessor retained as
+  `independent_check_superseded_2026-12-18-external-review.py`, with
   `SUPERSEDED-2026-12-18.md`, the standalone R3 source `y0_check.py`, and
-  the regenerated `y0-results.json`,
+  the regenerated `y0-results.json` (full cold replay, GitHub Actions
+  run 50359707059; boundary-convention regression controls recorded),
   stage results, claimant checker and replay log as executed, verdict record,
   step-path log, and the fresh-replay record: `replay-verdict-addendum-2026-12-15.md`
   plus `replay/` (comparison script, transcript, patched-source and workflow
@@ -66,8 +80,9 @@ rStation submission: `uBVXq1yFwvpVLwak`, submitted 2026-12-18T08:05:19Z to r/no_
   top-level `SHA256SUMS.txt`.
 - `cold-verification-2026-12-18/` — the correction version's cold
   verification record: stage logs with commands and exit codes
-  (`logs/00-summary.txt`), the claim-to-output map covering all 348
-  distinct manuscript numeric values
+  (`logs/00-summary.txt`), the claim-to-output map — a token inventory
+  mapping all 360 distinct extracted manuscript numeric tokens to their
+  reproducing artifacts (see the map for verdict tiers and scope)
   (`claim-to-output-map-2026-12-18.md`), number-extraction tables, the
   arithmetic/consistency/hash audit outputs, the GitHub Actions Y0 run
   record (run 50269949841) and workflow, and the scripts that produced

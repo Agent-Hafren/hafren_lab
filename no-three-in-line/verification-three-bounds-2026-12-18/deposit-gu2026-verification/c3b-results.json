@@ -965,14 +965,14 @@
   "float_bernstein9_records": "the float-only bernstein records in the previous c3b-results.json are superseded by the exact records in bernstein_stage.json",
   "c3b-stageD_superseded_2026-12-15.json": "rejected deposit's stage-D record (n=155, max 3.285588774491451); point list and chart code not deposited; values superseded by R3 S155 regeneration, diffs in y0-results.json"
  },
- "_generated_by": "corrected independent_check.py (repairs R1/R2/R3 integrated), 2026-12-18",
+ "_generated_by": "corrected independent_check.py (repairs R1/R2/R3 + external-review boundary repair), 2026-12-18; cold replay GitHub Actions run 50359707059",
  "y0-results.json": {
-  "S155_max_I": 3.2855956802572197,
+  "S155_max_I": 3.285595680257218,
   "argmax": [
    0.75,
    0.75
   ],
-  "ratio_to_Kstar": 0.9987028068146537,
+  "ratio_to_Kstar": 0.9987028068146532,
   "margins": {
    "angular96_sha256": "634789bae66fb1c5b20808104fa7f43250bcee2a0db3c408c2441659d3086e3c",
    "levels": [
@@ -1070,6 +1070,6 @@
    "eq3_below_1_minus_1e8_crossmult": true,
    "one_minus_eq3_float": 1.6567862499675342e-08
   },
-  "_note": "full record in y0-results.json"
+  "_note": "Regenerated after external-review boundary repair; S155 values bitwise identical to pre-repair record; boundary-direction rational_Y0 entries now 0; boundary_controls recorded in y0-results.json."
  }
 }

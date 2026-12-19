@@ -1,0 +1,28 @@
+S155 max I = 3.285595680257 at [0.75, 0.75]  ratio = 0.9987028068
+quadrature error estimate (leading 5) = 4.219e-14
+old midpoint on S155: max = 3.287559536 at (0.45, 0.7); max |old-exact| = 3.751e-03
+tau perturbation T[48][48]+1000: I(0.5,0.5) movement = +1.542e-02; T[72][72]+1000: I(argmax) movement = +1.254e-02
+wrote /home/runner/work/hafren_lab/hafren_lab/verification/no-three-in-line-2026-12-18/external-review-replay/y0-results.json  (370s)
+	Command being timed: "python3 independent_check.py y0 --grid361"
+	User time (seconds): 368.86
+	System time (seconds): 1.47
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:10.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 959632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 255359
+	Voluntary context switches: 5
+	Involuntary context switches: 1870
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 56
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

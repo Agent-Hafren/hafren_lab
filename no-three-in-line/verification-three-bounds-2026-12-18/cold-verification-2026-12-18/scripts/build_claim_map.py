@@ -177,7 +177,7 @@ lines.append("(exact recomputation in `verify_arithmetic.py`, 73/73 PASS, or man
 lines.append("POINT-ESTIMATE (floating quadrature/Monte Carlo corroboration, labelled as such in the manuscript),")
 lines.append("ARCHIVE (bibliographic, dating, claimant-pin, or run-record value verified against its record).")
 lines.append("")
-lines.append(f"Counts: 348 distinct values mapped; verdict distribution: {dict(vc)}. Unreproduced: 0.")
+lines.append(f"Counts: 360 distinct values mapped; verdict distribution: {dict(vc)}. Unreproduced: 0. Scope of this result: it is a token-inventory result — every extracted numeric token is mapped below to a cold-run output, re-derivation, point-estimate source, or archive record. Some rows establish only that the token appears in the cited log or output, which does not by itself verify the claim's context; the stage-level records remain the evidence for the claims they support. This map is an inventory of numeric-token provenance, not a complete claim-level verification.")
 lines.append("")
 lines.append("## Cold-run stage summary (commands in `logs/00-summary.txt`)")
 lines.append("")

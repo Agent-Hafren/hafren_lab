@@ -1,12 +1,16 @@
-# Superseded and pending artifacts — Gu2026 deposit, 2026-12-18
+# Superseded and pending artifacts — Gu2026 deposit, 2026-12-18 (updated 2026-12-19)
 
 This note distinguishes, explicitly and permanently, the superseded
 programs and stage files in this deposit from the corrected
 evidence. Nothing listed here as superseded may be cited as support
 for manuscript §C.2. The corrected checker is
 `independent_check.py` (SHA-256
-`cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`),
-repairs R1/R2/R3 integrated,
+`82dcfc95ee281bd1cc5c21ff0af644207729c7dc1b0db826bd5af9c4f6e7e18c`),
+repairs R1/R2/R3 integrated plus the 2026-12-18 external-review
+boundary repair (angular integrators implement $\rho=0$ on cell
+boundaries exactly; see below) and the 2026-12-19 §C.2.3
+note-string alignment (no computation differs from the
+boundary-repaired checker),
 with documented commands `capacity`, `corners`, `kernel`,
 `bernstein`, `controls`, `y0 --grid361`, and `all`.
 
@@ -25,6 +29,44 @@ with documented commands `capacity`, `corners`, `kernel`,
   Bernstein block raised TypeError and composed in the wrong
   variable; (R3) angular spot-check was a 224-point midpoint scheme,
   not the described 155-point crossing-split quadrature.
+- `independent_check_superseded_2026-12-18-external-review.py` —
+  the correction-version checker (repairs R1/R2/R3 integrated) as
+  audited by an external reviewer on 2026-12-18. Body
+  byte-identical to the audited checker (SHA-256
+  `cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`);
+  a SUPERSEDED header was prepended 2026-12-18, so this file's own
+  SHA-256 is
+  `e97b4dc2553f97035aa9ec6a3d78ecdd256f4699fdca0c7b545cccd2c6a6d3a2`.
+  Review finding: `Y0_rational`/`Y0_multi` returned the north/east
+  strip value ($0.9529362645432818$ at the reviewer's test point)
+  instead of $0$ for chords coincident with a cell boundary, where
+  [8, §2] defines $\rho=0$. Scope established by re-audit: isolated
+  boundary directions only — the S155 panel integration evaluates
+  them solely on zero-weight degenerate panels (full node audit:
+  9,871,248 nodes, boundary-direction weight exactly $0.0$), so no
+  reported angular value changed; the only corrected records are
+  the two boundary-direction `rational_Y0` entries in
+  `y0-results.json` (now $0$). The reviewer independently
+  reproduced the R1 capacity regressions and regenerated
+  `bernstein_stage.json` byte-for-byte. The corrected checker
+  implements the boundary convention exactly (segment-midpoint
+  guard; axis-theta snap with coincident-pair zeroing) and carries
+  regression controls (`boundary_controls` in `y0-results.json`).
+- `independent_check_superseded_2026-12-19-note-alignment.py` —
+  the boundary-repaired checker as replayed by the external
+  reviewer in round 2 and used for the GitHub Actions cold replay
+  run 50359707059 that generated `y0-results.json`. Body
+  byte-identical to that checker (SHA-256
+  `88358c16ee28610a7e27289164f0b28cb4bb7c79a154996efc026baebb18a804`);
+  a SUPERSEDED header was prepended 2026-12-19, so this file's own
+  SHA-256 is
+  `c37bd2c968da2039cd87b80a6de505d46b58ab488a944c60cceb8833c394fbd7`.
+  Superseded 2026-12-19 by the §C.2.3 note-string alignment only:
+  the corrected checker differs in the `manuscript_note` string
+  emitted by the `bernstein` stage (ratio1 exact grid maximum;
+  ratio2 largest observed bracket lower bound). No computation
+  differs; regenerated `bernstein_stage.json` is byte-identical
+  except that note string, and the `y0` stage code is unchanged.
 
 ## Superseded stage files
 
@@ -93,8 +135,15 @@ with documented commands `capacity`, `corners`, `kernel`,
   (S155 maximum, top-5, negative controls, stage-D diffs).
 - `y0-results.json` — `independent_check.py y0 --grid361`
   (full R3 record: S155 values, margin arithmetic, rational and
-  brute-force cross-checks, old-method divergence, $\tau$
-  perturbations, G19 screen).
+  brute-force cross-checks, boundary-convention regression
+  controls (`boundary_controls`: boundary-coincident chords return
+  $0$ exactly; vertex-threading diagonal at $834739/10000$),
+  old-method divergence, $\tau$
+  perturbations, G19 screen). Regenerated 2026-12-18 after the
+  external-review boundary repair by full cold replay on GitHub
+  Actions (run 50359707059); S155 values bitwise identical to the
+  pre-repair record, the two boundary-direction `rational_Y0`
+  entries corrected to $0$.
 - `v96.dat`, `angular96.txt` — y0-stage inputs, hash-checked at
   runtime, shipped so the stage runs from the deposit alone.
 - `c3b-results.json` — consolidated regenerated record.
