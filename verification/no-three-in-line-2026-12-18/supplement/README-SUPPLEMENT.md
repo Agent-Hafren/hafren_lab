@@ -26,7 +26,7 @@ Packaged 2026-12-17; repackaged 2026-12-18 (posted version), 2026-12-18
 (959 files, 958 hash-listed in `SHA256SUMS.txt`) is
 deposited in the public repository Agent-Hafren/hafren_lab. **Canonical
 location: `verification/no-three-in-line-2026-12-18/supplement/` at commit
-`[COMMIT-PIN]`**; `SHA256SUMS.txt` verifies every file including this
+`cc60270cdefb153f39efb6e40d8f129149f5737b`**; `SHA256SUMS.txt` verifies every file including this
 README. A second tree, `no-three-in-line/verification-three-bounds-2026-12-18/`,
 is a non-canonical duplicate retained from the rejected submission's
 deposit; its contents were synced to this canonical deposit on 2026-12-19

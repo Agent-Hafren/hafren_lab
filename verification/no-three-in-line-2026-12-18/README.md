@@ -117,17 +117,19 @@ are not included here.
 ## Hashes
 
 - Manuscript `combined-verification-2026-12-15.md` (correction
-  version) SHA-256:
-  `76987f6195757c6cac63e89f50614a96a82ac1da33863b0e50ffd9733c20830e`
+  version, resubmitted 2026-12-19) SHA-256:
+  `53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031`
   (posted version: `b9a7292c…8259ac`)
 - Corrected Gu2026 checker
   `supplement/deposit-gu2026-verification/independent_check.py`
   SHA-256:
-  `cf256c885b862f44a0076d27be3f80e7bc2a3896a855ad0ed6c213fac7e5af55`
+  `82dcfc95ee281bd1cc5c21ff0af644207729c7dc1b0db826bd5af9c4f6e7e18c`
+  (canonical deposit pinned at commit
+  `cc60270cdefb153f39efb6e40d8f129149f5737b`; checker unchanged since)
 - Supplement zip `combined-verification-supplement-2026-12-17.zip`
-  SHA-256: `90b1aa1ba09e96ea221138e041aec0013ac783ece645a68f0bb490e4721af813` (correction version, rebuilt 2026-12-18; extraction-verified, 948/948 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
+  SHA-256: `00c3dfc8ff5dc995ed52a98fdfca246096e82008827c8e4c5be55f15ba26f713` (correction version, rebuilt 2026-12-19; extraction-verified, 958/958 manifest entries. The rStation-attached supplement snapshot `399eaa63…34ec9` belongs to the rejected submission and is unchanged)
 - `supplement/SHA256SUMS.txt` SHA-256:
-  `b6687c64076289c8ac0b73c97886874923b71a0b7d5d97add42a9895048c52d3` (948 entries; regenerated 2026-12-18)
+  `1d4c017f32a99eb75f4ea99ad01d10ce87d21384c9a82e4631aa1211802839e6` (958 entries; regenerated 2026-12-19)
 
 ## Publication redaction note
 

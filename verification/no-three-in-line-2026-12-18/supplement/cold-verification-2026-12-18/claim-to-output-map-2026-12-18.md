@@ -2,7 +2,7 @@
 
 Manuscript: `combined-verification-2026-12-15.md` (correction version; hash in change log §16).
 Method: every distinct numeric token extracted by `campaign/cold-verify/scripts/extract_numbers.py`
-(1,710 occurrences, 360 distinct values; `manuscript-numbers.tsv` / `manuscript-numbers-full.tsv`;
+(1,722 occurrences, 360 distinct values; `manuscript-numbers.tsv` / `manuscript-numbers-full.tsv`;
 extraction re-run 2026-12-19 on the resubmission manuscript — 12 tokens added by the
 external-review repairs and the 2026-12-19 final edits are mapped in the addendum table at the end)
 is mapped below to the artifact and command that reproduce it in the cold runs of 2026-12-18

@@ -1,5 +1,5 @@
-6b75ac1d2abcda970d05dc984ddcf0ea7572b6b7079c389e955968749f5cd218  README-SUPPLEMENT.md
-f9faa1993b20eb51564a3d00a82b98d5a8800169331cf811894f25e57ec2d22e  cold-verification-2026-12-18/claim-to-output-map-2026-12-18.md
+0236a7417e981e69599472064ca7888482244de914914210a791346d9f0c1d91  README-SUPPLEMENT.md
+94d46aecd4ecbfc4cc2d0627ef3801e07f2f02049c174d45debd80e4e554a7cf  cold-verification-2026-12-18/claim-to-output-map-2026-12-18.md
 64cbfbeface0435adf54537a94f1b1386aa65461c336bf9e5b3535251f2fe544  cold-verification-2026-12-18/cold-verify-y0.yml
 6cce114cfe2ab07566c83224960d53e36ef9cb1316226d314be01907453c0d7a  cold-verification-2026-12-18/external-review-replay/bernstein.log
 5f02cc39f94a2644bec0a71bb0587024785e587afddc1cd91e494669e74f473c  cold-verification-2026-12-18/external-review-replay/capacity.json
@@ -36,14 +36,14 @@ f09ac2dc55f64aabd07dcab5d13888f2303db80c0958b78b8a732e8da1a137fd  cold-verificat
 621d5d5e4f0c260b24ca138c17dac2be9238dd133fa8149fa16ab833b510bf22  cold-verification-2026-12-18/logs/y0-gha-compare.txt
 b326ae6345bdc8173ba9f48bad1f25b6b25c1beeb74d10cf68f543c41da5bca8  cold-verification-2026-12-18/logs/y0-results-gha-50269949841.json
 f52e1a1c392b3a95d4ab6c0be0818db652871fcf068fbdf233cb41fe5f6dda1f  cold-verification-2026-12-18/logs/y0-run-gha-50269949841.log
-8302971efc8de7f807e160be7cc014f421447c345e2ce0e644944108e01f4a96  cold-verification-2026-12-18/manuscript-numbers-full.tsv
-93b7f983c8ef78edeac31f2cd79fa43253ee7b636a17ab52d9fc1a91b21b15f8  cold-verification-2026-12-18/manuscript-numbers.tsv
+aa8c75bdd50cc79c014454978c1bedba3c08b50fd7510c0fd1927cef51ca0ae0  cold-verification-2026-12-18/manuscript-numbers-full.tsv
+fcb716b0a88952c66b40f416cbe848f8b53725d7576fb46cb0d3f1ec3175a3ce  cold-verification-2026-12-18/manuscript-numbers.tsv
 2ae579460aceb7cbff355f7e4b800791e990489fe4f96f7595c86612f56e2007  cold-verification-2026-12-18/scripts/build_claim_map.py
 01c90bf621c9178ebf1726143272972f7267727099f0db3e3eaf5198eb5bb22f  cold-verification-2026-12-18/scripts/consistency_audit.py
 5497191c777ae6242dd51e7a7c7b236c7ecc7e947ebf2bbd0841412fcbd99663  cold-verification-2026-12-18/scripts/extract_numbers.py
 ebdcd5e42997b1ce1c0aa2529afbdfd3dfd9587e1d03e74238d1da025f1a3fe3  cold-verification-2026-12-18/scripts/run-cold-local.sh
 19750d9b085f2458af8959dc6a612475520e190f9837ef54b0f322c1b71201a8  cold-verification-2026-12-18/scripts/verify_arithmetic.py
-74a2b3658780d64f3172303cdf0c6e55b2a3bea6ef362e039d84042885d4d007  combined-verification-2026-12-15.md
+53c594441373e5d9ee852db8ff96b1305ad34ffd5d610d259a7f56e14acc4031  combined-verification-2026-12-15.md
 3c784e9beb2b2fdebc5064a2f658495a453fbf2ad9206443dc415959611c3fbe  deposit-gu2026-verification/SHA256SUMS.txt
 a6da34a5a90d4b7b8dc8cfacc40a2ff46dfed49cc0e423ce22e65e0e01906631  deposit-gu2026-verification/SUPERSEDED-2026-12-18.md
 634789bae66fb1c5b20808104fa7f43250bcee2a0db3c408c2441659d3086e3c  deposit-gu2026-verification/angular96.txt
