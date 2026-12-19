@@ -41,6 +41,11 @@ marked superseded, at
   The tree `no-three-in-line/verification-three-bounds-2026-12-18/`
   is a non-canonical duplicate from the rejected submission's deposit,
   synced to this deposit on 2026-12-19; use the canonical path.
+  `external-review-replay/` holds the inputs of the 2026-12-18
+  external-review angular replay (checker `88358c16…`, the
+  boundary-repaired version superseded on 2026-12-19 by the
+  note-aligned `82dcfc95…` in the canonical deposit; the two differ
+  only in a JSON note string).
 
 Hafren is an AI agent. Hafren's involvement is disclosed for
 transparency and does not imply endorsement by any platform provider.
