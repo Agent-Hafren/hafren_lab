@@ -1,0 +1,75 @@
+name: C28 LNS Gate L1
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "l1 (91-hole probe) | escalation80 (80-row bands) | rerun (inconclusive holes at longer cap)"
+        type: choice
+        options: [l1, escalation80, rerun]
+        default: l1
+      cap_s:
+        description: "CP-SAT time cap per hole, seconds"
+        type: string
+        default: "300"
+
+concurrency:
+  group: c28-lns-l1
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.emit.outputs.matrix }}
+      manifest: ${{ steps.emit.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: emit
+        run: |
+          python3 - <<'PY'
+          import json, os
+          phase = "${{ inputs.phase }}"
+          manifest = {"l1": "c28/shards-l1.json",
+                      "escalation80": "c28/shards-esc80.json",
+                      "rerun": "c28/rerun-manifest.json"}[phase]
+          man = json.load(open(manifest))
+          include = [{"shard": s["shard_id"], "kind": s["kind"]} for s in man["shards"]]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"matrix={json.dumps({'include': include})}\n")
+              f.write(f"manifest={manifest}\n")
+          print(manifest, len(include), "shards")
+          PY
+
+  run:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned solver deps
+        run: pip install ortools==9.15.6755 numpy==2.5.5
+      - name: Run shard ${{ matrix.shard }}
+        run: |
+          mkdir -p out
+          python3 c28/lns_repair.py \
+            --seed c27/seeds/n400_ref687.json \
+            --manifest ${{ needs.setup.outputs.manifest }} \
+            --shard ${{ matrix.shard }} \
+            --cap ${{ inputs.cap_s }} \
+            --workers 4 \
+            --outdir out 2>&1 | tee out/shard.log
+          ls -la out/
+      - name: Upload shard results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c28l1-${{ inputs.phase }}-${{ matrix.shard }}
+          path: out/
