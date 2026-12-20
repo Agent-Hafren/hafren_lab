@@ -1,0 +1,808 @@
+{
+ "phase": "l1",
+ "n": 400,
+ "seed": "c27/seeds/n400_ref687.json",
+ "cap_s_per_hole": 300,
+ "shards": [
+  {
+   "shard_id": "B0",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b00",
+     "rows": [
+      0,
+      39
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B1",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b01",
+     "rows": [
+      40,
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B2",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b02",
+     "rows": [
+      80,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B3",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b03",
+     "rows": [
+      120,
+      159
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B4",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b04",
+     "rows": [
+      160,
+      199
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B5",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b05",
+     "rows": [
+      200,
+      239
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B6",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b06",
+     "rows": [
+      240,
+      279
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B7",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b07",
+     "rows": [
+      280,
+      319
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B8",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b08",
+     "rows": [
+      320,
+      359
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "B9",
+   "kind": "band40",
+   "holes": [
+    {
+     "hole_id": "band-b09",
+     "rows": [
+      360,
+      399
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O0",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y004",
+     "rows": [
+      2,
+      6
+     ]
+    },
+    {
+     "hole_id": "onerow-y043",
+     "rows": [
+      41,
+      45
+     ]
+    },
+    {
+     "hole_id": "onerow-y049",
+     "rows": [
+      47,
+      51
+     ]
+    },
+    {
+     "hole_id": "onerow-y054",
+     "rows": [
+      52,
+      56
+     ]
+    },
+    {
+     "hole_id": "onerow-y057",
+     "rows": [
+      55,
+      59
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O1",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y062",
+     "rows": [
+      60,
+      64
+     ]
+    },
+    {
+     "hole_id": "onerow-y067",
+     "rows": [
+      65,
+      69
+     ]
+    },
+    {
+     "hole_id": "onerow-y071",
+     "rows": [
+      69,
+      73
+     ]
+    },
+    {
+     "hole_id": "onerow-y074",
+     "rows": [
+      72,
+      76
+     ]
+    },
+    {
+     "hole_id": "onerow-y079",
+     "rows": [
+      77,
+      81
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O2",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y089",
+     "rows": [
+      87,
+      91
+     ]
+    },
+    {
+     "hole_id": "onerow-y094",
+     "rows": [
+      92,
+      96
+     ]
+    },
+    {
+     "hole_id": "onerow-y106",
+     "rows": [
+      104,
+      108
+     ]
+    },
+    {
+     "hole_id": "onerow-y107",
+     "rows": [
+      105,
+      109
+     ]
+    },
+    {
+     "hole_id": "onerow-y108",
+     "rows": [
+      106,
+      110
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O3",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y114",
+     "rows": [
+      112,
+      116
+     ]
+    },
+    {
+     "hole_id": "onerow-y116",
+     "rows": [
+      114,
+      118
+     ]
+    },
+    {
+     "hole_id": "onerow-y119",
+     "rows": [
+      117,
+      121
+     ]
+    },
+    {
+     "hole_id": "onerow-y121",
+     "rows": [
+      119,
+      123
+     ]
+    },
+    {
+     "hole_id": "onerow-y122",
+     "rows": [
+      120,
+      124
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O4",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y124",
+     "rows": [
+      122,
+      126
+     ]
+    },
+    {
+     "hole_id": "onerow-y125",
+     "rows": [
+      123,
+      127
+     ]
+    },
+    {
+     "hole_id": "onerow-y127",
+     "rows": [
+      125,
+      129
+     ]
+    },
+    {
+     "hole_id": "onerow-y134",
+     "rows": [
+      132,
+      136
+     ]
+    },
+    {
+     "hole_id": "onerow-y137",
+     "rows": [
+      135,
+      139
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O5",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y141",
+     "rows": [
+      139,
+      143
+     ]
+    },
+    {
+     "hole_id": "onerow-y145",
+     "rows": [
+      143,
+      147
+     ]
+    },
+    {
+     "hole_id": "onerow-y152",
+     "rows": [
+      150,
+      154
+     ]
+    },
+    {
+     "hole_id": "onerow-y153",
+     "rows": [
+      151,
+      155
+     ]
+    },
+    {
+     "hole_id": "onerow-y154",
+     "rows": [
+      152,
+      156
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O6",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y155",
+     "rows": [
+      153,
+      157
+     ]
+    },
+    {
+     "hole_id": "onerow-y157",
+     "rows": [
+      155,
+      159
+     ]
+    },
+    {
+     "hole_id": "onerow-y160",
+     "rows": [
+      158,
+      162
+     ]
+    },
+    {
+     "hole_id": "onerow-y161",
+     "rows": [
+      159,
+      163
+     ]
+    },
+    {
+     "hole_id": "onerow-y163",
+     "rows": [
+      161,
+      165
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O7",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y164",
+     "rows": [
+      162,
+      166
+     ]
+    },
+    {
+     "hole_id": "onerow-y167",
+     "rows": [
+      165,
+      169
+     ]
+    },
+    {
+     "hole_id": "onerow-y176",
+     "rows": [
+      174,
+      178
+     ]
+    },
+    {
+     "hole_id": "onerow-y179",
+     "rows": [
+      177,
+      181
+     ]
+    },
+    {
+     "hole_id": "onerow-y184",
+     "rows": [
+      182,
+      186
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O8",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y187",
+     "rows": [
+      185,
+      189
+     ]
+    },
+    {
+     "hole_id": "onerow-y190",
+     "rows": [
+      188,
+      192
+     ]
+    },
+    {
+     "hole_id": "onerow-y191",
+     "rows": [
+      189,
+      193
+     ]
+    },
+    {
+     "hole_id": "onerow-y192",
+     "rows": [
+      190,
+      194
+     ]
+    },
+    {
+     "hole_id": "onerow-y201",
+     "rows": [
+      199,
+      203
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O9",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y207",
+     "rows": [
+      205,
+      209
+     ]
+    },
+    {
+     "hole_id": "onerow-y213",
+     "rows": [
+      211,
+      215
+     ]
+    },
+    {
+     "hole_id": "onerow-y215",
+     "rows": [
+      213,
+      217
+     ]
+    },
+    {
+     "hole_id": "onerow-y216",
+     "rows": [
+      214,
+      218
+     ]
+    },
+    {
+     "hole_id": "onerow-y225",
+     "rows": [
+      223,
+      227
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O10",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y227",
+     "rows": [
+      225,
+      229
+     ]
+    },
+    {
+     "hole_id": "onerow-y230",
+     "rows": [
+      228,
+      232
+     ]
+    },
+    {
+     "hole_id": "onerow-y234",
+     "rows": [
+      232,
+      236
+     ]
+    },
+    {
+     "hole_id": "onerow-y238",
+     "rows": [
+      236,
+      240
+     ]
+    },
+    {
+     "hole_id": "onerow-y239",
+     "rows": [
+      237,
+      241
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O11",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y240",
+     "rows": [
+      238,
+      242
+     ]
+    },
+    {
+     "hole_id": "onerow-y243",
+     "rows": [
+      241,
+      245
+     ]
+    },
+    {
+     "hole_id": "onerow-y248",
+     "rows": [
+      246,
+      250
+     ]
+    },
+    {
+     "hole_id": "onerow-y249",
+     "rows": [
+      247,
+      251
+     ]
+    },
+    {
+     "hole_id": "onerow-y251",
+     "rows": [
+      249,
+      253
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O12",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y252",
+     "rows": [
+      250,
+      254
+     ]
+    },
+    {
+     "hole_id": "onerow-y253",
+     "rows": [
+      251,
+      255
+     ]
+    },
+    {
+     "hole_id": "onerow-y260",
+     "rows": [
+      258,
+      262
+     ]
+    },
+    {
+     "hole_id": "onerow-y262",
+     "rows": [
+      260,
+      264
+     ]
+    },
+    {
+     "hole_id": "onerow-y264",
+     "rows": [
+      262,
+      266
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O13",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y266",
+     "rows": [
+      264,
+      268
+     ]
+    },
+    {
+     "hole_id": "onerow-y268",
+     "rows": [
+      266,
+      270
+     ]
+    },
+    {
+     "hole_id": "onerow-y269",
+     "rows": [
+      267,
+      271
+     ]
+    },
+    {
+     "hole_id": "onerow-y291",
+     "rows": [
+      289,
+      293
+     ]
+    },
+    {
+     "hole_id": "onerow-y293",
+     "rows": [
+      291,
+      295
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O14",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y298",
+     "rows": [
+      296,
+      300
+     ]
+    },
+    {
+     "hole_id": "onerow-y299",
+     "rows": [
+      297,
+      301
+     ]
+    },
+    {
+     "hole_id": "onerow-y302",
+     "rows": [
+      300,
+      304
+     ]
+    },
+    {
+     "hole_id": "onerow-y307",
+     "rows": [
+      305,
+      309
+     ]
+    },
+    {
+     "hole_id": "onerow-y315",
+     "rows": [
+      313,
+      317
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O15",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y329",
+     "rows": [
+      327,
+      331
+     ]
+    },
+    {
+     "hole_id": "onerow-y333",
+     "rows": [
+      331,
+      335
+     ]
+    },
+    {
+     "hole_id": "onerow-y342",
+     "rows": [
+      340,
+      344
+     ]
+    },
+    {
+     "hole_id": "onerow-y352",
+     "rows": [
+      350,
+      354
+     ]
+    },
+    {
+     "hole_id": "onerow-y357",
+     "rows": [
+      355,
+      359
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "O16",
+   "kind": "onerow-batch",
+   "holes": [
+    {
+     "hole_id": "onerow-y375",
+     "rows": [
+      373,
+      377
+     ]
+    }
+   ]
+  }
+ ],
+ "holes_total": 91
+}
