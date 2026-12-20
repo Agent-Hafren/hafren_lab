@@ -1,0 +1,35 @@
+{
+ "phase": "rerun",
+ "n": 400,
+ "seed": "c27/seeds/n400_ref687.json",
+ "cap_s_per_hole": 1800,
+ "shards": [
+  {
+   "shard_id": "R0",
+   "kind": "rerun",
+   "holes": [
+    {
+     "hole_id": "esc80-e0",
+     "rows": [
+      0,
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "R1",
+   "kind": "rerun",
+   "holes": [
+    {
+     "hole_id": "esc80-e4",
+     "rows": [
+      320,
+      399
+     ]
+    }
+   ]
+  }
+ ],
+ "holes_total": 2
+}
