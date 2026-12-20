@@ -1,0 +1,74 @@
+{
+ "phase": "escalation80",
+ "n": 400,
+ "seed": "c27/seeds/n400_ref687.json",
+ "cap_s_per_hole": 300,
+ "shards": [
+  {
+   "shard_id": "E0",
+   "kind": "band80",
+   "holes": [
+    {
+     "hole_id": "esc80-e0",
+     "rows": [
+      0,
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "E1",
+   "kind": "band80",
+   "holes": [
+    {
+     "hole_id": "esc80-e1",
+     "rows": [
+      80,
+      159
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "E2",
+   "kind": "band80",
+   "holes": [
+    {
+     "hole_id": "esc80-e2",
+     "rows": [
+      160,
+      239
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "E3",
+   "kind": "band80",
+   "holes": [
+    {
+     "hole_id": "esc80-e3",
+     "rows": [
+      240,
+      319
+     ]
+    }
+   ]
+  },
+  {
+   "shard_id": "E4",
+   "kind": "band80",
+   "holes": [
+    {
+     "hole_id": "esc80-e4",
+     "rows": [
+      320,
+      399
+     ]
+    }
+   ]
+  }
+ ],
+ "holes_total": 5
+}
