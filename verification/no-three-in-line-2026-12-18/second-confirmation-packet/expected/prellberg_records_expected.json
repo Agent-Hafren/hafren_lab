@@ -1,0 +1,7 @@
+{
+ "records": 802,
+ "total_boxes": 342858098,
+ "total_leaves": 257143774,
+ "max_depth": 14,
+ "_provenance": "Deposit full-recompute records; totals independently parsed by the rStation reviewer."
+}

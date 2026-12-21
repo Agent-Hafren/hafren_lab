@@ -1,0 +1,18 @@
+{
+ "mass": "6120099/4000000",
+ "max_numerator": 669569,
+ "sum": 61200990,
+ "height_maxima": {
+  "1": "3966091/2000000",
+  "2": "1242399/1000000",
+  "3": "5430253/6000000",
+  "4": "2714657/4000000",
+  "5": "10717047/20000000",
+  "6": "520381/1200000"
+ },
+ "tail_h_ge_7": "669569/700000",
+ "K_grid_max": 0.989451667,
+ "K_uniform_1.30_control": 1.027568035,
+ "K_scaled_1.56_control": 1.028549466,
+ "_provenance": "Deposit cold-verification log p135-independent.log (2026-12-18) and manuscript section A; mass and six maxima also reproduced by the rStation reviewer by separate integer/rational calculation."
+}
